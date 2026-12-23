@@ -1,10 +1,20 @@
 import { siteConfig } from "@/lib/site";
 
-const items = [
+type AnnouncementItem = {
+  text: string;
+  visibility: string;
+  allowWrap?: boolean;
+};
+
+const items: AnnouncementItem[] = [
   { text: "TICA & CFA Registered Cattery", visibility: "" },
   { text: `Reg # ${siteConfig.registrations.tica}`, visibility: "hidden xl:inline-flex" },
   { text: "Health-Tested Devon Rex & Sphynx", visibility: "hidden md:inline-flex" },
-  { text: `No Scammers: Only contact @${siteConfig.domain}`, visibility: "" },
+  {
+    text: `No Scammers: Only contact @${siteConfig.domain}`,
+    visibility: "",
+    allowWrap: true,
+  },
 ];
 
 export function AnnouncementBar() {
@@ -22,7 +32,7 @@ export function AnnouncementBar() {
                   ◆
                 </span>
               ) : null}
-              <span className="whitespace-nowrap">{item.text}</span>
+              <span className={item.allowWrap ? "" : "whitespace-nowrap"}>{item.text}</span>
             </span>
           ))}
         </p>
