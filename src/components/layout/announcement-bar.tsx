@@ -1,0 +1,32 @@
+import { siteConfig } from "@/lib/site";
+
+const items = [
+  { text: "TICA & CFA Registered Cattery", visibility: "" },
+  { text: `Reg # ${siteConfig.registrations.tica}`, visibility: "hidden xl:inline-flex" },
+  { text: "Health-Tested Devon Rex & Sphynx", visibility: "hidden md:inline-flex" },
+  { text: `No Scammers: Only contact @${siteConfig.domain}`, visibility: "" },
+];
+
+export function AnnouncementBar() {
+  return (
+    <div className="relative bg-espresso text-ivory">
+      <div className="shell flex min-h-9 items-center justify-center py-2">
+        <p className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-center text-[9px] uppercase tracking-[0.16em] text-ivory/75 sm:text-[9.5px] sm:tracking-[0.2em]">
+          {items.map((item, index) => (
+            <span
+              key={item.text}
+              className={`items-center gap-2.5 ${item.visibility || "inline-flex"}`}
+            >
+              {index > 0 ? (
+                <span aria-hidden="true" className="text-champagne/70">
+                  ◆
+                </span>
+              ) : null}
+              <span className="whitespace-nowrap">{item.text}</span>
+            </span>
+          ))}
+        </p>
+      </div>
+    </div>
+  );
+}

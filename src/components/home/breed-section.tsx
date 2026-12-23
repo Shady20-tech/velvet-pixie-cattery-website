@@ -1,0 +1,85 @@
+import Link from "next/link";
+
+import { MediaFrame } from "@/components/ui/media-frame";
+import { Reveal } from "@/components/ui/reveal";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { breeds } from "@/lib/content";
+
+export function BreedSection() {
+  return (
+    <section className="border-y border-stone bg-alabaster/40 py-20 sm:py-24 lg:py-28">
+      <div className="shell">
+        <Reveal>
+          <SectionHeading
+            eyebrow="The breeds"
+            title={
+              <>
+                Two breeds, one <em className="italic text-plum">standard</em> of care.
+              </>
+            }
+            lead="Devon Rex and Sphynx look nothing alike and need almost the same things: warmth, company, and a home that treats skin and ears as part of the weekly routine."
+          />
+        </Reveal>
+
+        <div className="mt-14 grid gap-10 lg:grid-cols-2 lg:gap-12">
+          {breeds.map((breed, index) => (
+            <Reveal key={breed.slug} delay={index * 120}>
+              <article className="flex h-full flex-col border border-stone bg-ivory">
+                <MediaFrame
+                  label={`${breed.name} portrait`}
+                  aspect="landscape"
+                  tone={index === 0 ? "champagne" : "plum"}
+                  className="[&>div]:border-0"
+                />
+                <div className="flex flex-1 flex-col p-7 sm:p-9">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h3 className="text-[1.9rem] leading-none text-espresso">{breed.name}</h3>
+                    <span className="text-[9.5px] uppercase tracking-[0.22em] text-espresso-muted">
+                      0{index + 1}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-[10px] uppercase tracking-[0.24em] text-champagne">
+                    {breed.latin}
+                  </p>
+                  <p className="mt-5 text-[0.925rem] leading-relaxed text-espresso-muted">
+                    {breed.summary}
+                  </p>
+
+                  <dl className="mt-7 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-stone pt-6">
+                    {breed.traits.map((trait) => (
+                      <div key={trait.label}>
+                        <dt className="text-[9px] uppercase tracking-[0.2em] text-espresso-muted/80">
+                          {trait.label}
+                        </dt>
+                        <dd className="mt-1 text-[13px] text-espresso-soft">{trait.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  <div className="mt-7 flex flex-wrap gap-2">
+                    {breed.care.map((item) => (
+                      <span
+                        key={item}
+                        className="border border-stone px-3 py-1.5 text-[10.5px] uppercase tracking-[0.14em] text-espresso-muted"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+
+                  <Link
+                    href="/care-guides"
+                    className="mt-8 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-plum transition-colors hover:text-plum-deep"
+                  >
+                    <span className="link-underline">{breed.name} care guides</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

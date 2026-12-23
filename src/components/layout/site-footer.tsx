@@ -1,0 +1,127 @@
+import Link from "next/link";
+
+import { Logo } from "@/components/ui/logo";
+import { Ornament } from "@/components/ui/ornament";
+import { footerNav, siteConfig } from "@/lib/site";
+
+const contactRows = [
+  { label: "Adoptions & waitlist", email: siteConfig.emails.adoptions },
+  { label: "Health & records", email: siteConfig.emails.health },
+  { label: "General & press", email: siteConfig.emails.hello },
+];
+
+export function SiteFooter() {
+  return (
+    <footer className="relative overflow-hidden bg-espresso text-ivory">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-40 top-0 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle_at_center,rgba(92,61,78,0.55),transparent_65%)]"
+      />
+      <div className="shell relative">
+        <div className="grid gap-14 border-b border-ivory/10 py-16 lg:grid-cols-[1.1fr_1.9fr] lg:gap-20 lg:py-20">
+          <div>
+            <Logo tone="inverse" />
+            <p className="mt-6 max-w-sm text-sm leading-relaxed text-ivory/60">
+              A TICA &amp; CFA registered cattery raising Devon Rex and Sphynx kittens underfoot —
+              health-tested parents, honest contracts, and adopters who stay in touch.
+            </p>
+
+            <ul className="mt-8 space-y-4">
+              {contactRows.map((row) => (
+                <li key={row.email}>
+                  <span className="block text-[9px] uppercase tracking-[0.2em] text-ivory/40">
+                    {row.label}
+                  </span>
+                  <a
+                    href={`mailto:${row.email}`}
+                    className="mt-1 inline-block text-[13px] text-ivory/75 transition-colors hover:text-ivory"
+                  >
+                    {row.email}
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-8 flex flex-wrap gap-2.5">
+              {(["TICA", "CFA"] as const).map((registry) => (
+                <span
+                  key={registry}
+                  className="border border-ivory/20 px-3.5 py-2 text-[9.5px] uppercase tracking-[0.22em] text-ivory/70"
+                >
+                  {registry} Registered
+                  <span className="ml-2 text-champagne/80">
+                    #
+                    {registry === "TICA"
+                      ? siteConfig.registrations.tica
+                      : siteConfig.registrations.cfa}
+                  </span>
+                </span>
+              ))}
+              <span className="border border-ivory/20 px-3.5 py-2 text-[9.5px] uppercase tracking-[0.22em] text-ivory/70">
+                Health Tested Parents
+              </span>
+            </div>
+
+            <div className="mt-8 flex gap-5">
+              {siteConfig.socials.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="link-underline text-[10px] uppercase tracking-[0.2em] text-ivory/60 transition-colors hover:text-ivory"
+                >
+                  {social.label}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid gap-10 sm:grid-cols-3">
+            {footerNav.map((group) => (
+              <nav key={group.title} aria-label={group.title}>
+                <h2 className="text-[9.5px] font-medium uppercase tracking-[0.26em] text-champagne">
+                  {group.title}
+                </h2>
+                <ul className="mt-5 space-y-3">
+                  {group.links.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        className="text-[13px] text-ivory/65 transition-colors hover:text-ivory"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
+        </div>
+
+        <div className="border-b border-ivory/10 py-8">
+          <div className="flex items-start gap-3">
+            <span aria-hidden="true" className="mt-1.5 text-[10px] text-champagne">
+              ◆
+            </span>
+            <p className="max-w-4xl text-[11.5px] leading-relaxed text-ivory/50">
+              <span className="uppercase tracking-[0.18em] text-ivory/75">Scam warning:</span>{" "}
+              Velvet Pixie Cattery only writes from @{siteConfig.domain}. We never request deposits
+              through social media DMs, cash apps, or gift cards, and we never ship a kitten without
+              a signed contract and a video call. Verify any offer with us before sending money.
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-col items-center gap-5 py-9 text-center">
+          <Ornament className="text-champagne/50" />
+          <p className="text-[10px] uppercase tracking-[0.22em] text-ivory/40">
+            © {new Date().getFullYear()} {siteConfig.name} · All rights reserved ·{" "}
+            {siteConfig.location.region}
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
