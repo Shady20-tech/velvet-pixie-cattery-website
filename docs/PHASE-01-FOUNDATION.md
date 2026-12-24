@@ -435,3 +435,22 @@ the floor — going smaller would undo the low-vision work in Phase 2.5.
 JavaScript saw empty sections. The hiding rule is now scoped to `html.js`, a class the inline
 script adds before first paint; no-JS readers get every section immediately. The inline script also
 sets the text-scale attribute, which is why `<html>` carries `suppressHydrationWarning`.
+
+---
+
+# Phase 2.7 — Real breeder photo and application-page copy
+
+Status: **complete**
+
+- **Hero photo is live.** `public/images/hero-breeder.jpg` (1024×1024) now sits in the homepage
+  hero: the breeder holding two Devon Rex and one Sphynx. `siteConfig.media.heroBreederPhoto` has
+  `placeholder: false`, so the "photo slot" caption is replaced by the real one. The old
+  `hero-breeder-slot.png` placeholder was deleted.
+- **`/apply` cleaned for public use.** Removed the "Preview only — wired to Supabase and Resend in
+  Phase 4" notice and the "Online submissions open in Phase 4" line, plus the disabled
+  *Submit application* button that the line explained. The single primary action is now
+  *Email your application*, with the reassurance "read and answered personally, usually within
+  three business days". The `<form>` is wrapped in `InertForm` so pressing Enter does not reload
+  the page before Phase 4 wires a backend.
+- **Step 2 of "What happens next"** now reads: "If it is a fit, we will reach out to you with more
+  information and details on available kittens and litters."

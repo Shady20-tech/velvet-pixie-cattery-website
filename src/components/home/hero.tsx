@@ -125,7 +125,7 @@ export function Hero() {
             <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rotate-45 bg-champagne" />
             {heroPhoto.placeholder
               ? "Real breeder photo slot — our own cats, never stock imagery"
-              : "Our breeder at home with one of our own cats — never stock imagery"}
+              : "Our breeder at home with three of her own cats — never stock imagery"}
           </figcaption>
         </figure>
       </div>

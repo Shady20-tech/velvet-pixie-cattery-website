@@ -47,17 +47,12 @@ export const siteConfig = {
     secondary: { label: "View Available Kittens", href: "/kittens" },
   },
   media: {
-    /**
-     * The hero photograph. Drop the real breeder photo into `public/images/`,
-     * point `src` at it (4:5 portrait, ideally 1200×1500) and set
-     * `placeholder: false` — the "photo slot" caption then disappears by itself.
-     */
     heroBreederPhoto: {
-      src: "/images/hero-breeder-slot.png",
-      alt: "Reserved frame for a real photograph of the Velvet Pixie breeder holding one of her Devon Rex and Sphynx cats",
-      width: 960,
-      height: 1200,
-      placeholder: true,
+      src: "/images/hero-breeder.jpg",
+      alt: "The Velvet Pixie breeder holding three of her cats — two Devon Rex and one Sphynx",
+      width: 1024,
+      height: 1024,
+      placeholder: false,
     },
   },
 } as const;

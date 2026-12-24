@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { PageIntro } from "@/components/ui/page-intro";
+import { InertForm } from "@/components/forms/inert-form";
 import { Reveal } from "@/components/ui/reveal";
 import { createMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
@@ -25,7 +26,7 @@ const readiness = [
 
 const nextSteps = [
   "We read your application personally — usually within three business days.",
-  "If it is a fit, we schedule a video call to meet the cattery and the litter.",
+  "If it is a fit, we will reach out to you with more information and details on available kittens and litters.",
   "You receive the contract and health guarantee to review before any reservation.",
 ];
 
@@ -54,27 +55,7 @@ export default function ApplyPage() {
       <section className="py-16 sm:py-20">
         <div className="shell grid gap-12 lg:grid-cols-[1.35fr_0.65fr] lg:gap-16">
           <Reveal>
-            <div
-              role="status"
-              className="mb-8 flex items-start gap-3 border border-champagne/50 bg-alabaster/60 p-5"
-            >
-              <span aria-hidden="true" className="mt-1 text-[0.8125rem] text-plum">
-                ◆
-              </span>
-              <p className="text-[0.9375rem] leading-relaxed text-espresso-muted">
-                <span className="uppercase tracking-[0.16em] text-espresso">Preview only:</span>{" "}
-                this form is wired to Supabase and Resend in Phase 4. Until then, please email{" "}
-                <a
-                  href={`mailto:${siteConfig.emails.adoptions}`}
-                  className="link-underline text-plum"
-                >
-                  {siteConfig.emails.adoptions}
-                </a>{" "}
-                with the same details and we will reply personally.
-              </p>
-            </div>
-
-            <form className="border border-stone bg-ivory p-7 sm:p-9">
+            <InertForm className="border border-stone bg-ivory p-7 sm:p-9">
               <div className="mb-8 flex items-baseline justify-between gap-4 border-b border-stone pb-5">
                 <h2 className="text-[1.5rem] text-espresso">Tell us about your home</h2>
                 <span className="text-[0.8125rem] uppercase tracking-[0.2em] text-espresso-muted">
@@ -221,26 +202,19 @@ export default function ApplyPage() {
                 </span>
               </label>
 
-              <div className="mt-8 flex flex-col gap-3 border-t border-stone pt-6 sm:flex-row sm:items-center">
-                <button
-                  type="submit"
-                  disabled
-                  aria-describedby="submit-note"
-                  className="inline-flex cursor-not-allowed items-center justify-center rounded-[2px] bg-plum/40 px-7 py-3.5 text-[0.8125rem] font-medium uppercase tracking-[0.18em] text-ivory"
-                >
-                  Submit application
-                </button>
+              <div className="mt-8 flex flex-col gap-4 border-t border-stone pt-6 sm:flex-row sm:items-center">
                 <a
                   href={`mailto:${siteConfig.emails.adoptions}?subject=Kitten%20application`}
-                  className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-espresso/25 px-7 py-3.5 text-[0.8125rem] font-medium uppercase tracking-[0.18em] text-espresso transition-colors hover:border-espresso hover:bg-espresso hover:text-ivory"
+                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[2px] bg-plum px-7 py-3.5 text-[0.8125rem] font-medium uppercase tracking-[0.18em] text-ivory transition-colors hover:bg-plum-deep"
                 >
-                  Email us instead →
+                  Email your application →
                 </a>
-                <p id="submit-note" className="text-[0.8125rem] leading-relaxed text-espresso-muted">
-                  Online submissions open in Phase 4.
+                <p className="text-[0.8125rem] leading-relaxed text-espresso-muted">
+                  Every application is read and answered personally, usually within three business
+                  days.
                 </p>
               </div>
-            </form>
+            </InertForm>
           </Reveal>
 
           <Reveal delay={120} className="space-y-8">
