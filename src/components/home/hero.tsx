@@ -3,6 +3,8 @@ import Image from "next/image";
 import { ButtonLink } from "@/components/ui/button-link";
 import { siteConfig } from "@/lib/site";
 
+const heroPhoto = siteConfig.media.heroBreederPhoto;
+
 const assurances = [
   "HCM & DNA-tested parents",
   "Raised underfoot, never caged",
@@ -105,10 +107,10 @@ export function Hero() {
               className="absolute -bottom-5 -left-5 -top-5 right-5 border border-stone-deep/60"
             />
             <Image
-              src="/images/hero-breeder-slot.png"
-              alt="Reserved frame for a real photograph of the Velvet Pixie breeder holding one of her Devon Rex and Sphynx cats"
-              width={960}
-              height={1200}
+              src={heroPhoto.src}
+              alt={heroPhoto.alt}
+              width={heroPhoto.width}
+              height={heroPhoto.height}
               priority
               sizes="(min-width: 1024px) 44vw, 92vw"
               className="relative h-auto w-full border border-stone object-cover"
@@ -116,7 +118,9 @@ export function Hero() {
           </div>
           <figcaption className="mt-6 flex items-start gap-2 border-t border-stone pt-5 text-[10.5px] uppercase leading-relaxed tracking-[0.16em] text-espresso-muted">
             <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rotate-45 bg-champagne" />
-            Real breeder photo slot — our own cats, never stock imagery
+            {heroPhoto.placeholder
+              ? "Real breeder photo slot — our own cats, never stock imagery"
+              : "Our breeder at home with one of our own cats — never stock imagery"}
           </figcaption>
         </figure>
       </div>
