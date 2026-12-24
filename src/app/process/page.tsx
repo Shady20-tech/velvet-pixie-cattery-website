@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { ButtonLink } from "@/components/ui/button-link";
+import { DocumentPreview } from "@/components/ui/document-preview";
 import { Ornament } from "@/components/ui/ornament";
 import { PageCta } from "@/components/ui/page-cta";
 import { PageIntro } from "@/components/ui/page-intro";
@@ -199,6 +200,13 @@ export default function ProcessPage() {
               documents as PDFs — no application required.
             </p>
             <div className="flex flex-wrap gap-3">
+              <DocumentPreview
+                href="/documents/sample-health-report.pdf"
+                title="Sample health screening report"
+                note={`Sample document — a layout example, not a veterinary record. Real reports for a specific cat are sent as a PDF from ${siteConfig.emails.health}.`}
+              >
+                View sample health report
+              </DocumentPreview>
               <ButtonLink href={`mailto:${siteConfig.emails.health}`} variant="outline">
                 Request the contract
               </ButtonLink>
