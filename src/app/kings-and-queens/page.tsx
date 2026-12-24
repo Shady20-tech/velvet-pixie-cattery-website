@@ -8,7 +8,7 @@ import { PhaseNote } from "@/components/ui/phase-note";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { createMetadata } from "@/lib/seo";
-import { siteConfig } from "@/lib/site";
+import { publishedValue, siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = createMetadata({
   title: "Kings & Queens",
@@ -52,15 +52,15 @@ export default function KingsAndQueensPage() {
     <>
       <PageIntro
         path="/kings-and-queens"
-        tone="mauve"
+        tone="mulberry"
         eyebrow="The cattery"
         breadcrumb="Home"
         title="Kings &amp; Queens"
         lead="The cats behind every litter. Each profile will carry their pedigree, registration, health screening dates and an honest temperament note — because you should know exactly what you are bringing home."
         aside={
           <div className="flex flex-wrap gap-3">
-            <RegistryBadge registry="TICA" registration={siteConfig.registrations.tica} />
-            <RegistryBadge registry="CFA" registration={siteConfig.registrations.cfa} />
+            <RegistryBadge registry="TICA" registration={publishedValue(siteConfig.registrations.tica)} />
+            <RegistryBadge registry="CFA" registration={publishedValue(siteConfig.registrations.cfa)} />
           </div>
         }
       />

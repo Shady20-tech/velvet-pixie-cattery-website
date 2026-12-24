@@ -4,7 +4,7 @@ import { catteryPrinciples } from "@/lib/content";
 
 export function CatteryIntro() {
   return (
-    <section className="border-b border-stone/70 bg-sand/50 py-20 sm:py-24 lg:py-28">
+    <section className="border-b border-stone/70 bg-sand py-20 sm:py-24 lg:py-28">
       <div className="shell grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
         <Reveal>
           <SectionHeading

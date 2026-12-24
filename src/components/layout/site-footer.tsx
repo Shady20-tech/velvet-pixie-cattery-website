@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { Logo } from "@/components/ui/logo";
 import { Ornament } from "@/components/ui/ornament";
-import { footerNav, siteConfig } from "@/lib/site";
+import { footerNav, publishedValue, siteConfig } from "@/lib/site";
 
 const contactRows = [
   { label: "Adoptions & waitlist", email: siteConfig.emails.adoptions },
@@ -12,7 +12,7 @@ const contactRows = [
 
 export function SiteFooter() {
   return (
-    <footer className="relative overflow-hidden bg-espresso text-ivory">
+    <footer className="relative overflow-hidden bg-aubergine text-ivory">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-40 top-0 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle_at_center,rgba(92,61,78,0.55),transparent_65%)]"
@@ -49,12 +49,6 @@ export function SiteFooter() {
                   className="border border-ivory/20 px-3.5 py-2 text-[0.8125rem] uppercase tracking-[0.22em] text-ivory/85"
                 >
                   {registry} Registered
-                  <span className="ml-2 text-champagne">
-                    #
-                    {registry === "TICA"
-                      ? siteConfig.registrations.tica
-                      : siteConfig.registrations.cfa}
-                  </span>
                 </span>
               ))}
               <span className="border border-ivory/20 px-3.5 py-2 text-[0.8125rem] uppercase tracking-[0.22em] text-ivory/85">
@@ -118,7 +112,7 @@ export function SiteFooter() {
           <Ornament className="text-champagne/50" />
           <p className="text-[0.8125rem] uppercase tracking-[0.22em] text-ivory/80">
             © {new Date().getFullYear()} {siteConfig.name} · All rights reserved ·{" "}
-            {siteConfig.location.region}
+            {publishedValue(siteConfig.location.region) ?? siteConfig.location.country}
           </p>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { siteConfig } from "@/lib/site";
+import { publishedValue, siteConfig } from "@/lib/site";
 
 type PageMetadataInput = {
   title: string;
@@ -68,13 +68,14 @@ export function organizationJsonLd() {
       "@type": "Place",
       address: {
         "@type": "PostalAddress",
-        addressRegion: siteConfig.location.region,
         addressCountry: siteConfig.location.countryCode,
       },
     },
     address: {
       "@type": "PostalAddress",
-      addressRegion: siteConfig.location.region,
+      ...(publishedValue(siteConfig.location.region)
+        ? { addressRegion: publishedValue(siteConfig.location.region) }
+        : {}),
       addressCountry: siteConfig.location.countryCode,
     },
     areaServed: {
@@ -110,9 +111,15 @@ export function organizationJsonLd() {
     ],
     sameAs: siteConfig.socials.map((social) => social.href),
     identifier: [
-      { "@type": "PropertyValue", name: "TICA registration", value: siteConfig.registrations.tica },
-      { "@type": "PropertyValue", name: "CFA registration", value: siteConfig.registrations.cfa },
-    ],
+      { registry: "TICA", value: publishedValue(siteConfig.registrations.tica) },
+      { registry: "CFA", value: publishedValue(siteConfig.registrations.cfa) },
+    ]
+      .filter((entry) => entry.value)
+      .map((entry) => ({
+        "@type": "PropertyValue",
+        name: `${entry.registry} registration`,
+        value: entry.value,
+      })),
   };
 }
 

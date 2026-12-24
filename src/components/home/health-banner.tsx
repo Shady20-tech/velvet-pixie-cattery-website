@@ -13,7 +13,7 @@ export function HealthBanner() {
   return (
     <section
       aria-labelledby="health-banner-title"
-      className="relative overflow-hidden bg-plum-deep text-ivory"
+      className="relative overflow-hidden bg-moss text-ivory"
     >
       <div
         aria-hidden="true"
@@ -21,7 +21,7 @@ export function HealthBanner() {
       />
       <div className="shell relative grid gap-9 py-12 sm:py-14 lg:grid-cols-[1.4fr_auto] lg:items-center lg:gap-16">
         <div>
-          <p className="eyebrow text-champagne">Health testing</p>
+          <p className="eyebrow text-champagne-light">Health testing</p>
           <h2
             id="health-banner-title"
             className="mt-3 max-w-2xl text-[clamp(1.55rem,3.2vw,2.45rem)] leading-[1.12] text-ivory"

@@ -46,13 +46,13 @@ export default function ProcessPage() {
     <>
       <PageIntro
         path="/process"
-        tone="sage"
+        tone="moss"
         eyebrow="Adoption"
         breadcrumb="Home"
         title="Our process, guarantee &amp; contract"
         lead="A kitten is a fifteen-year decision. Our process is designed to slow the beginning down so the rest is easy: apply, talk, read the contract, then reserve."
         aside={
-          <div className="border border-stone bg-ivory/80 p-6">
+          <div className="border border-stone bg-ivory p-6">
             <p className="eyebrow eyebrow-muted">At a glance</p>
             <dl className="mt-4 space-y-3 text-[0.9375rem]">
               <div className="flex justify-between gap-4 border-b border-stone pb-3">
@@ -111,7 +111,7 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      <section className="border-y border-stone bg-alabaster/40 py-16 sm:py-20">
+      <section className="border-y border-stone bg-sand/60 py-16 sm:py-20">
         <div className="shell grid gap-12 lg:grid-cols-2 lg:gap-20">
           <Reveal>
             <SectionHeading
@@ -164,7 +164,7 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      <section id="health-guarantee" className="scroll-mt-28 py-16 sm:py-20 lg:py-24">
+      <section id="health-guarantee" className="scroll-mt-28 bg-sage/50 py-16 sm:py-20 lg:py-24">
         <div className="shell">
           <Reveal className="flex flex-col items-center text-center">
             <Ornament className="text-gold-ink" />

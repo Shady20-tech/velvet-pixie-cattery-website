@@ -38,7 +38,7 @@ export default function ReviewsPage() {
     <>
       <PageIntro
         path="/reviews"
-        tone="blush"
+        tone="clay"
         eyebrow="Adopters"
         breadcrumb="Home"
         title="Reviews from our families"

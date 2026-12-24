@@ -50,13 +50,13 @@ export default function KittensPage() {
     <>
       <PageIntro
         path="/kittens"
-        tone="blush"
+        tone="clay"
         eyebrow="Available kittens"
         breadcrumb="Home"
         title="Available kittens &amp; the waitlist"
         lead="A litter is published here only when it is confirmed, thriving and photographed. Until then, the waitlist is the honest answer — and it is open."
         aside={
-          <div className="border border-champagne/50 bg-ivory/80 p-5">
+          <div className="border border-champagne/50 bg-ivory p-5">
             <p className="text-[0.8125rem] uppercase tracking-[0.22em] text-espresso-muted">
               Current status
             </p>
@@ -124,7 +124,7 @@ export default function KittensPage() {
         </div>
       </section>
 
-      <section id="waitlist" className="scroll-mt-28 border-y border-stone bg-alabaster/40 py-16 sm:py-20">
+      <section id="waitlist" className="scroll-mt-28 border-y border-stone bg-mauve/60 py-16 sm:py-20">
         <div className="shell">
           <SectionHeading
             eyebrow="The waitlist"

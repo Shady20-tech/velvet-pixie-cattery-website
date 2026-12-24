@@ -7,7 +7,7 @@
 --------------------------------------------------------------------------- */
 @theme {
   --color-ivory: #faf8f5;
-  --color-alabaster: #f3eee7;
+  --color-alabaster: #f1eae0;
   --color-espresso: #1e1b18;
   --color-espresso-soft: #3b342e;
   --color-espresso-muted: #5a534b;
@@ -19,19 +19,27 @@
      surfaces use gold-ink: 6:1 on ivory instead of 2.3:1. */
   --color-gold-ink: #7a5a2e;
   --color-champagne-soft: #e6d8be;
-  --color-stone: #e8e2d9;
-  --color-stone-deep: #d8cec1;
+  --color-stone: #e4dbcf;
+  --color-stone-deep: #d3c7b7;
 
-  /* Section washes — one per page hero, all tested for AA body contrast. */
-  --color-blush: #f7e8e6;
-  --color-rose: #d9a8ae;
-  --color-rose-ink: #8a4a56;
-  --color-sage: #e6ebe0;
-  --color-sage-ink: #4d6350;
-  --color-sand: #f4e9d8;
-  --color-mauve: #ede1e9;
-  --color-mauve-ink: #6b4a63;
+  /* Dusty mid washes — deeper than a pastel, still light enough for body copy. */
+  --color-blush: #ead8d3;
+  --color-rose: #cf9aa1;
+  --color-rose-ink: #7f414d;
+  --color-sage: #dce2d2;
+  --color-sage-ink: #435440;
+  --color-sand: #eaddc7;
+  --color-mauve: #e2d5e0;
+  --color-mauve-ink: #61415a;
   --color-champagne-light: #dcc09a;
+
+  /* Deep bands — heroes and feature strips. Ivory type on every one. */
+  --color-aubergine: #3a2632;
+  --color-mulberry: #5a3346;
+  --color-clay: #6b4433;
+  --color-cocoa: #44342a;
+  --color-moss: #44513a;
+  --color-storm: #3c4650;
 
   --font-display: var(--font-cormorant), "Cormorant Garamond", "Times New Roman", serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -96,7 +104,7 @@
   }
 
   body {
-    background-color: var(--color-ivory);
+    background-color: var(--color-alabaster);
     color: var(--color-espresso);
     font-family: var(--font-sans);
     font-size: 1rem;

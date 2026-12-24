@@ -77,7 +77,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${cormorant.variable} ${inter.variable}`}
     >
-      <body className="flex min-h-dvh flex-col bg-ivory text-espresso">
+      <body className="flex min-h-dvh flex-col bg-alabaster text-espresso">
         <script
           // Flags JS for the reveal animation and restores the text-size choice
           // before first paint.

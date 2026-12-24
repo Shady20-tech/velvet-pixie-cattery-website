@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
-type Variant = "primary" | "outline" | "quiet";
+type Variant = "primary" | "outline" | "quiet" | "gold";
 type Tone = "default" | "inverse";
 
 const base =
@@ -14,6 +14,7 @@ const variants: Record<Variant, string> = {
     "border border-espresso/25 px-7 py-3.5 text-espresso hover:border-espresso hover:bg-espresso hover:text-ivory",
   quiet:
     "border border-ivory/35 px-7 py-3.5 text-ivory hover:border-ivory hover:bg-ivory hover:text-espresso",
+  gold: "bg-champagne px-7 py-3.5 text-espresso hover:bg-champagne-light hover:shadow-[0_16px_30px_-20px_rgba(0,0,0,0.8)]",
 };
 
 type ButtonLinkProps = {

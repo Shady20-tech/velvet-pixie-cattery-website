@@ -25,7 +25,7 @@ export function PageCta({
   note,
 }: PageCtaProps) {
   return (
-    <section className="border-t border-stone bg-alabaster">
+    <section className="border-t border-stone bg-sand/70">
       <div className="shell py-16 sm:py-20">
         <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
           <div>

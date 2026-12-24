@@ -35,7 +35,7 @@ export default function ApplyPage() {
     <>
       <PageIntro
         path="/apply"
-        tone="plum"
+        tone="aubergine"
         eyebrow="Adoption"
         breadcrumb="Home"
         title="Kitten application"

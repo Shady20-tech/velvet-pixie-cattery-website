@@ -4,6 +4,15 @@
  * owner supplies verified registration numbers and location details.
  */
 
+/**
+ * Placeholder details (registration numbers, state) stay off the page until a
+ * real value replaces them, so no "[PLACEHOLDER]" text ever reaches a visitor.
+ */
+export function publishedValue(value: string): string | null {
+  const trimmed = value.trim();
+  return trimmed.startsWith("[PLACEHOLDER") ? null : trimmed;
+}
+
 export const siteConfig = {
   name: "Velvet Pixie Cattery",
   shortName: "Velvet Pixie",

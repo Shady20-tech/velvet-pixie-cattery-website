@@ -23,14 +23,14 @@ export default function CareGuidesPage() {
     <>
       <PageIntro
         path="/care-guides"
-        tone="sage"
+        tone="storm"
         eyebrow="Resources"
         breadcrumb="Home"
         title="Care guides"
         lead="Hairless and curly-coated cats are not low-maintenance — they are different maintenance. These guides cover the weekly routines, the seasonal problems and the questions adopters actually ask."
       />
 
-      <section aria-labelledby="by-breed" className="border-y border-stone bg-alabaster/40 py-14">
+      <section aria-labelledby="by-breed" className="border-y border-stone bg-blush/60 py-14">
         <div className="shell">
           <h2 id="by-breed" className="eyebrow">
             Choose by breed

@@ -467,3 +467,74 @@ Status: **complete**
   dropped from `robots.ts` disallow rules (only `/api/` remains disallowed).
 - Both were removed from `footerNav` and from `routes`, so the sitemap now lists nine URLs and the
   footer "Resources" column has three links. The site prerenders 16 pages instead of 18.
+
+---
+
+# Phase 2.9 — Deep palette, no placeholder text
+
+Status: **complete**
+
+## 1. Why the site read "bright and plain"
+
+Phase 2.6 tinted the page heroes with pastel washes (#f7e8e6 and friends) sitting on near-white
+ivory. At full-page scale the washes were too close to white to register, so every screen looked
+like the same pale sheet. The fix was to stop using pastels as the main colour and start using
+deep, muted tones as bands.
+
+## 2. The palette now has two halves
+
+**Deep bands** — heroes, health strips, the closing CTA, the footer. Ivory type on all of them,
+champagne-light for accents and eyebrows.
+
+| Token | Value | Ivory on it | Champagne-light on it |
+| --- | --- | --- | --- |
+| `aubergine` | `#3a2632` | 13.18:1 | 8.02:1 |
+| `mulberry` | `#5a3346` | 9.92:1 | 6.03:1 |
+| `clay` | `#6b4433` | 7.92:1 | 4.82:1 |
+| `cocoa` | `#44342a` | 11.19:1 | 6.81:1 |
+| `moss` | `#44513a` | 7.98:1 | 4.85:1 |
+| `storm` | `#3c4650` | 9.07:1 | 5.52:1 |
+
+**Dusty mid washes** — section backgrounds inside the light half of each page. Deeper than the old
+pastels, still light enough for espresso body copy.
+
+| Token | Old | New |
+| --- | --- | --- |
+| `blush` | `#f7e8e6` | `#ead8d3` |
+| `sage` | `#e6ebe0` | `#dce2d2` |
+| `sand` | `#f4e9d8` | `#eaddc7` |
+| `mauve` | `#ede1e9` | `#e2d5e0` |
+
+The page ground also moved from ivory (`#faf8f5`) to alabaster (`#f1eae0`), so ivory cards read as
+raised panels instead of blending into the page.
+
+## 3. Hero assignments
+
+| Page | Band |
+| --- | --- |
+| Home | aubergine → mulberry gradient |
+| Kings & Queens | mulberry |
+| Available Kittens | clay |
+| Past Litters | cocoa |
+| Our Process | moss |
+| Care Guides | storm |
+| Apply | aubergine |
+| Reviews | clay |
+| FAQ | cocoa |
+
+Body rhythm on the homepage: moss health band → tinted registry strip → sand cattery intro → ivory
+breeds → mauve kings & queens → alabaster steps → blush kittens → sage reviews → aubergine closing
+CTA → aubergine footer.
+
+## 4. Placeholder text removed
+
+`publishedValue()` in `src/lib/site.ts` returns `null` while a value still starts with
+`[PLACEHOLDER`, so the "Reg #" line, the announcement-bar segment, the footer registration suffix,
+the Kings & Queens badge subtitle and the JSON-LD identifier disappear until a real number is
+entered. The footer now shows the country instead of a placeholder state, and `addressRegion` is
+omitted from the schema entirely. No page contains the string `PLACEHOLDER` any more.
+
+## 5. Hero caption removed
+
+The figure under the homepage hero no longer carries the "our breeder at home" caption. The photo
+stands on its own inside its champagne frame.

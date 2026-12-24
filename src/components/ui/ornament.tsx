@@ -19,20 +19,24 @@ export function Ornament({ className = "" }: { className?: string }) {
 
 type RegistryBadgeProps = {
   registry: "TICA" | "CFA";
-  registration: string;
+  registration: string | null;
   note?: string;
 };
 
 export function RegistryBadge({ registry, registration, note }: RegistryBadgeProps) {
   return (
-    <div className="flex items-center gap-3 border border-stone px-3.5 py-2.5">
+    <div className="flex items-center gap-3 border border-stone bg-ivory px-3.5 py-2.5">
       <span className="font-display text-[1rem] tracking-[0.08em] text-espresso">{registry}</span>
       <span aria-hidden="true" className="h-7 w-px bg-stone-deep" />
       <span className="flex flex-col">
         <span className="text-[0.8125rem] uppercase tracking-[0.22em] text-espresso-muted">
           {note ?? "Registered"}
         </span>
-        <span className="mt-1 text-[0.8125rem] tracking-[0.08em] text-espresso-soft">{registration}</span>
+        {registration ? (
+          <span className="mt-1 text-[0.8125rem] tracking-[0.08em] text-espresso-soft">
+            {registration}
+          </span>
+        ) : null}
       </span>
     </div>
   );

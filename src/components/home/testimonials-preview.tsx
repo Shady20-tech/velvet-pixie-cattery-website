@@ -5,7 +5,7 @@ import { testimonialSlots } from "@/lib/content";
 
 export function TestimonialsPreview() {
   return (
-    <section className="border-y border-sage-ink/20 bg-sage/40 py-20 sm:py-24 lg:py-28">
+    <section className="border-y border-sage-ink/20 bg-sage py-20 sm:py-24 lg:py-28">
       <div className="shell">
         <Reveal>
           <SectionHeading

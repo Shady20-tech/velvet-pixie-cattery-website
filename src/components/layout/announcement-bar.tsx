@@ -1,4 +1,4 @@
-import { siteConfig } from "@/lib/site";
+import { publishedValue, siteConfig } from "@/lib/site";
 
 type AnnouncementItem = {
   text: string;
@@ -6,9 +6,13 @@ type AnnouncementItem = {
   allowWrap?: boolean;
 };
 
+const ticaRegistration = publishedValue(siteConfig.registrations.tica);
+
 const items: AnnouncementItem[] = [
   { text: "TICA & CFA Registered Cattery", visibility: "" },
-  { text: `Reg # ${siteConfig.registrations.tica}`, visibility: "hidden xl:inline-flex" },
+  ...(ticaRegistration
+    ? [{ text: `Reg # ${ticaRegistration}`, visibility: "hidden xl:inline-flex" }]
+    : []),
   { text: "Health-Tested Devon Rex & Sphynx", visibility: "hidden md:inline-flex" },
   {
     text: `No Scammers: Only contact @${siteConfig.domain}`,
@@ -19,7 +23,7 @@ const items: AnnouncementItem[] = [
 
 export function AnnouncementBar() {
   return (
-    <div className="relative bg-espresso text-ivory">
+    <div className="relative bg-aubergine text-ivory">
       <div className="shell flex min-h-9 items-center justify-center py-2">
         <p className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-center text-[0.8125rem] uppercase leading-relaxed tracking-[0.12em] text-ivory/85 sm:tracking-[0.14em]">
           {items.map((item, index) => (
