@@ -23,6 +23,7 @@ export default function CareGuidesPage() {
     <>
       <PageIntro
         path="/care-guides"
+        tone="sage"
         eyebrow="Resources"
         breadcrumb="Home"
         title="Care guides"

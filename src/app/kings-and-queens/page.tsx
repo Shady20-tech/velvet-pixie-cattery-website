@@ -52,6 +52,7 @@ export default function KingsAndQueensPage() {
     <>
       <PageIntro
         path="/kings-and-queens"
+        tone="mauve"
         eyebrow="The cattery"
         breadcrumb="Home"
         title="Kings &amp; Queens"

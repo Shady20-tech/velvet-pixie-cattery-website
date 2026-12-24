@@ -80,7 +80,7 @@ export function SiteFooter() {
           <div className="grid gap-10 sm:grid-cols-3">
             {footerNav.map((group) => (
               <nav key={group.title} aria-label={group.title}>
-                <h2 className="text-[0.8125rem] font-medium uppercase tracking-[0.26em] text-champagne">
+                <h2 className="text-[0.8125rem] font-medium uppercase tracking-[0.26em] text-champagne-light">
                   {group.title}
                 </h2>
                 <ul className="mt-5 space-y-3">

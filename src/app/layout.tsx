@@ -70,13 +70,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
+    <html
+      lang="en"
+      // The inline script below adds the `js` class and the text-scale attribute
+      // before hydration; that is the intended pattern, not a mismatch.
+      suppressHydrationWarning
+      className={`${cormorant.variable} ${inter.variable}`}
+    >
       <body className="flex min-h-dvh flex-col bg-ivory text-espresso">
         <script
-          // Restores the reader's text-size choice before first paint.
+          // Flags JS for the reveal animation and restores the text-size choice
+          // before first paint.
           dangerouslySetInnerHTML={{
             __html:
-              'try{var s=localStorage.getItem("vp-text-scale");if(s==="large"||s==="xlarge"){document.documentElement.setAttribute("data-text-scale",s)}}catch(e){}',
+              'document.documentElement.classList.add("js");try{var s=localStorage.getItem("vp-text-scale");if(s==="large"||s==="xlarge"){document.documentElement.setAttribute("data-text-scale",s)}}catch(e){}',
           }}
         />
         <a href="#main" className="skip-link">

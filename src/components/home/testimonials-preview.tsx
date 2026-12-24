@@ -5,7 +5,7 @@ import { testimonialSlots } from "@/lib/content";
 
 export function TestimonialsPreview() {
   return (
-    <section className="bg-ivory py-20 sm:py-24 lg:py-28">
+    <section className="border-y border-sage-ink/20 bg-sage/40 py-20 sm:py-24 lg:py-28">
       <div className="shell">
         <Reveal>
           <SectionHeading
@@ -44,7 +44,7 @@ export function TestimonialsPreview() {
                       <svg
                         aria-hidden="true"
                         viewBox="0 0 24 24"
-                        className="h-9 w-9 text-plum/25"
+                        className="h-9 w-9 text-plum/45"
                         fill="none"
                         stroke="currentColor"
                         strokeWidth="1"

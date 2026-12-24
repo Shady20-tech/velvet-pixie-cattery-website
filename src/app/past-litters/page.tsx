@@ -29,6 +29,7 @@ export default function PastLittersPage() {
     <>
       <PageIntro
         path="/past-litters"
+        tone="sand"
         eyebrow="The archive"
         breadcrumb="Home"
         title="Past litters"

@@ -14,11 +14,16 @@ const assurances = [
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden">
+    <section className="relative overflow-hidden border-b border-rose/40">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_85%_-10%,rgba(198,167,122,0.16),transparent_55%),radial-gradient(90%_70%_at_0%_10%,rgba(92,61,78,0.07),transparent_60%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(152deg,#f7e8e6_0%,#faf8f5_44%,#f4e9d8_100%)]"
       />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_88%_-10%,rgba(198,167,122,0.3),transparent_55%),radial-gradient(80%_70%_at_-5%_15%,rgba(92,61,78,0.12),transparent_62%)]"
+      />
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,#8a4a56,#c6a77a_50%,#4d6350)]" />
       <div className="shell relative grid gap-16 pb-16 pt-12 sm:pt-16 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:gap-16 lg:pb-24">
         <div className="animate-fade-up">
           <p className="eyebrow flex items-center gap-3">
@@ -31,7 +36,7 @@ export function Hero() {
             <span className="font-display italic text-plum"> Companions</span>
           </h1>
 
-          <p className="mt-7 max-w-xl text-[1.0625rem] leading-relaxed text-espresso-muted">
+          <p className="mt-7 max-w-xl text-[1rem] leading-relaxed text-espresso-muted">
             Health-tested, home-raised kittens from a small registered cattery in the United States.
             Every parent is cardiac-scanned and DNA-panelled, every adoption is agreed in writing, and
             every family gets a breeder who answers the email five years later.

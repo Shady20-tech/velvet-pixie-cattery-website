@@ -371,3 +371,67 @@ Rules that follow from this:
    dark section — pass `tone="inverse"` instead.
 4. **Keep sizes in rem.** A `text-[13px]` utility silently ignores the text-size control.
 5. **`noUncheckedIndexedAccess`** is on: index lookups into `as const` arrays need a fallback.
+
+---
+
+# Phase 2.6 — Colour system and per-page hero identity
+
+Status: **complete** · Requested by the owner: the site read too plain, and every hero should
+carry its own colour. Type was pulled back to a normal scale at the same time.
+
+## 1. The palette
+
+Five section washes, each with a matching "ink" for text on that wash. Every ink/wash pair was
+measured and passes WCAG AA for body text.
+
+| Token | Value | Ink for text | Measured |
+| --- | --- | --- | --- |
+| `blush` | `#f7e8e6` | `rose-ink #8a4a56` | 5.52:1 |
+| `sage` | `#e6ebe0` | `sage-ink #4d6350` | 5.39:1 |
+| `sand` | `#f4e9d8` | `gold-ink #7a5a2e` | 5.25:1 |
+| `mauve` | `#ede1e9` | `mauve-ink #6b4a63` | 5.94:1 |
+| `plum-deep` | `#452e3a` | `champagne-light #dcc09a` | 6.3:1 |
+
+`espresso-muted` (body copy) sits at 5.97–6.36:1 on every wash, so paragraphs never drop below AA.
+
+## 2. Page heroes
+
+`PageIntro` takes a `tone`. Each tone sets the wash, the accent bar, the radial glows, the eyebrow
+colour and the border — one prop, no per-page CSS.
+
+| Page | Tone |
+| --- | --- |
+| Home | blush → ivory → sand gradient, tri-colour hairline |
+| `/kings-and-queens` | mauve |
+| `/kittens` | blush |
+| `/past-litters` | sand |
+| `/process` | sage |
+| `/care-guides` | sage |
+| `/apply` | plum (dark hero, light type) |
+| `/reviews` | blush |
+| `/faq` | sand |
+| `/accessibility` | mauve |
+
+`/apply` is deliberately the only dark hero: it is the one page where the reader is committing,
+so it gets the heaviest colour in the system.
+
+## 3. Colour in the body, not just the headers
+
+- **Registry strip** — five cells, five washes, each icon chip tinted to match.
+- **Home sections** — sand (cattery intro), mauve (kings & queens), blush (kittens), sage
+  (reviews), sand→blush gradient (closing CTA).
+- **Adoption steps** — numbered chips cycle rose → sage → gold → mauve, with a matching hover tint.
+- **Breed cards** — 4px top rule, mauve for the first breed, rose for the second.
+- **Footer headings** — `champagne-light` on espresso (6.3:1) instead of champagne (4.1:1).
+
+## 4. Type back to normal
+
+`body` is 16px/1.65 and lead paragraphs are 16px (both were 17px). Labels stay at 13px, which is
+the floor — going smaller would undo the low-vision work in Phase 2.5.
+
+## 5. Bug fixed while in here
+
+`Reveal` used to render `data-reveal="hidden"` with CSS `opacity: 0`, so a visitor without
+JavaScript saw empty sections. The hiding rule is now scoped to `html.js`, a class the inline
+script adds before first paint; no-JS readers get every section immediately. The inline script also
+sets the text-scale attribute, which is why `<html>` carries `suppressHydrationWarning`.

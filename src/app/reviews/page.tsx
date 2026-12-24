@@ -38,12 +38,13 @@ export default function ReviewsPage() {
     <>
       <PageIntro
         path="/reviews"
+        tone="blush"
         eyebrow="Adopters"
         breadcrumb="Home"
         title="Reviews from our families"
         lead="We would rather publish six real reviews than sixty manufactured ones. Every review here will be tied to a completed adoption and shown exactly as it was written."
         aside={
-          <div className="border border-champagne/50 bg-ivory/80 p-6">
+          <div className="border border-champagne/70 bg-ivory p-6">
             <p className="text-[0.8125rem] uppercase tracking-[0.22em] text-espresso-muted">Status</p>
             <p className="mt-2 font-display text-[1.6rem] leading-tight text-espresso">
               Collecting verified reviews

@@ -6,7 +6,7 @@ import { adoptionIncludes } from "@/lib/content";
 
 export function KittensPreview() {
   return (
-    <section className="py-20 sm:py-24 lg:py-28">
+    <section className="border-b border-rose/30 bg-blush/40 py-20 sm:py-24 lg:py-28">
       <div className="shell">
         <Reveal>
           <SectionHeading

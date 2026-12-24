@@ -62,7 +62,7 @@ export function TextSizeControl() {
         title={`Text size: ${current.name} — click for ${next.name.toLowerCase()}`}
         className="flex min-h-11 items-center gap-2 rounded-[2px] border border-stone-deep bg-ivory px-3.5 py-2 text-espresso shadow-[0_10px_30px_-22px_rgba(30,27,24,0.8)] transition-colors hover:border-plum hover:text-plum"
       >
-        <span aria-hidden="true" className="font-display text-[1.0625rem] leading-none">
+        <span aria-hidden="true" className="font-display text-[1rem] leading-none">
           {current.label}
         </span>
         <span className="text-[0.75rem] font-semibold uppercase tracking-[0.12em]">Text size</span>

@@ -50,6 +50,7 @@ export default function KittensPage() {
     <>
       <PageIntro
         path="/kittens"
+        tone="blush"
         eyebrow="Available kittens"
         breadcrumb="Home"
         title="Available kittens &amp; the waitlist"

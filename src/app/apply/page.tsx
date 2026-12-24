@@ -34,12 +34,13 @@ export default function ApplyPage() {
     <>
       <PageIntro
         path="/apply"
+        tone="plum"
         eyebrow="Adoption"
         breadcrumb="Home"
         title="Kitten application"
         lead="This is an application, not an order form. There is no fee to submit, no payment is requested here, and every answer is read by a person."
         aside={
-          <div className="border border-stone bg-ivory/80 p-6">
+          <div className="border border-champagne/70 bg-ivory p-6 shadow-[0_20px_40px_-32px_rgba(30,27,24,0.6)]">
             <p className="eyebrow eyebrow-muted">Response time</p>
             <p className="mt-3 font-display text-[2rem] leading-none text-espresso">3 business days</p>
             <p className="mt-3 text-[0.9375rem] leading-relaxed text-espresso-muted">

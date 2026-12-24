@@ -39,6 +39,11 @@ lives in `docs/PHASE-01-FOUNDATION.md` — read it before starting any new phase
 - Brand assets live in `public/brand/`, photography slots in `public/images/`, and downloadable
   documents in `public/documents/`. Never ship stock photos, invented cat names or invented
   testimonials — empty slots stay visibly labelled as slots.
+- Colour system (Phase 2.6): five washes — `blush`, `sage`, `sand`, `mauve`, `plum-deep` — each
+  with a matching ink (`rose-ink`, `sage-ink`, `gold-ink`, `mauve-ink`, `champagne-light`). Page
+  heroes pick one via `<PageIntro tone="...">`; do not hand-roll a hero background.
+- Reveal animations are hidden only under `html.js`, added by the inline script in the root layout,
+  so no-JS visitors still see every section.
 - Type and contrast rules (Phase 2.5): all font sizes are rem, never px — `html[data-text-scale]`
   only scales rem. Nothing below 0.8125rem (13px); body copy 1.0625rem. `text-champagne` is
   decorative only; gold text on light surfaces uses `text-gold-ink`. No opacity modifiers on body

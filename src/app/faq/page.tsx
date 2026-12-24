@@ -20,6 +20,7 @@ export default function FaqPage() {
     <>
       <PageIntro
         path="/faq"
+        tone="sand"
         eyebrow="Questions"
         breadcrumb="Home"
         title="Frequently asked questions"

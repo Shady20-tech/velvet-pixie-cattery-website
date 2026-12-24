@@ -6,7 +6,7 @@ import { parentsPreview } from "@/lib/content";
 
 export function ParentsPreview() {
   return (
-    <section className="border-y border-stone bg-ivory py-20 sm:py-24 lg:py-28">
+    <section className="border-y border-mauve-ink/20 bg-mauve/40 py-20 sm:py-24 lg:py-28">
       <div className="shell">
         <Reveal>
           <SectionHeading

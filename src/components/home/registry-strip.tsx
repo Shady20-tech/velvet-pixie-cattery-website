@@ -32,7 +32,7 @@ function VerificationIcon({ icon }: { icon: NonNullable<VerificationItem["icon"]
     <svg
       aria-hidden="true"
       viewBox="0 0 20 20"
-      className="h-5 w-5 text-plum"
+      className="h-5 w-5"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.2"
@@ -44,15 +44,33 @@ function VerificationIcon({ icon }: { icon: NonNullable<VerificationItem["icon"]
   );
 }
 
+const washes = [
+  "bg-blush",
+  "bg-sage",
+  "bg-sand",
+  "bg-mauve",
+  "bg-ivory",
+] as const;
+
+const chipTones = [
+  "border-rose-ink/30 bg-rose/25 text-rose-ink",
+  "border-sage-ink/30 bg-sage-ink/10 text-sage-ink",
+  "border-gold-ink/30 bg-gold-ink/10 text-gold-ink",
+  "border-mauve-ink/30 bg-mauve-ink/10 text-mauve-ink",
+  "border-plum/30 bg-plum/10 text-plum",
+] as const;
+
 export function RegistryStrip() {
   return (
     <section aria-label="Registry and verification" className="border-b border-stone bg-ivory">
       <div className="shell py-10 sm:py-12">
         <div className="grid grid-cols-1 gap-px bg-stone sm:grid-cols-2 lg:grid-cols-5">
-          {verifications.map((item) => (
+          {verifications.map((item, index) => (
             <div
               key={item.key}
-              className="flex items-start gap-2.5 bg-ivory px-4 py-5 transition-colors duration-300 last:sm:col-span-2 last:lg:col-span-1 hover:bg-alabaster/70"
+              className={`flex items-start gap-2.5 px-4 py-5 transition-colors duration-300 last:sm:col-span-2 last:lg:col-span-1 ${
+                washes[index % washes.length]
+              }`}
             >
               {item.image ? (
                 <Image
@@ -63,7 +81,11 @@ export function RegistryStrip() {
                   className="h-9 w-9 shrink-0 rounded-full border border-stone object-cover"
                 />
               ) : (
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-stone bg-alabaster/60">
+                <span
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border ${
+                    chipTones[index % chipTones.length]
+                  }`}
+                >
                   <VerificationIcon icon={item.icon ?? "shield"} />
                 </span>
               )}

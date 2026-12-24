@@ -40,7 +40,7 @@ export function SectionHeading({
         </h2>
         {lead ? (
           <p
-            className={`mt-5 text-[1.0625rem] leading-relaxed ${
+            className={`mt-5 text-[1rem] leading-relaxed ${
               tone === "inverse" ? "text-ivory/85" : "text-espresso-muted"
             }`}
           >

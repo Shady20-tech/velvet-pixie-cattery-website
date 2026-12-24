@@ -51,6 +51,7 @@ export default function AccessibilityPage() {
     <>
       <PageIntro
         path="/accessibility"
+        tone="mauve"
         eyebrow="Accessibility"
         breadcrumb="Home"
         title="Readable by design"

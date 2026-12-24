@@ -24,7 +24,11 @@ export function BreedSection() {
         <div className="mt-14 grid gap-10 lg:grid-cols-2 lg:gap-12">
           {breeds.map((breed, index) => (
             <Reveal key={breed.slug} delay={index * 120}>
-              <article className="flex h-full flex-col border border-stone bg-ivory">
+              <article
+                className={`flex h-full flex-col border border-stone bg-ivory ${
+                  index % 2 === 0 ? "border-t-4 border-t-mauve-ink" : "border-t-4 border-t-rose-ink"
+                }`}
+              >
                 <MediaFrame
                   label={`${breed.name} portrait`}
                   aspect="landscape"

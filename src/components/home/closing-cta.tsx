@@ -4,7 +4,7 @@ import { siteConfig } from "@/lib/site";
 
 export function ClosingCta() {
   return (
-    <section className="relative overflow-hidden border-t border-stone bg-alabaster">
+    <section className="relative overflow-hidden border-t border-champagne/60 bg-[linear-gradient(160deg,#f4e9d8_0%,#faf8f5_55%,#f7e8e6_100%)]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-40 left-1/2 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_center,rgba(198,167,122,0.2),transparent_65%)]"
@@ -16,7 +16,7 @@ export function ClosingCta() {
             Start with an application,
             <br className="hidden sm:block" /> not a payment.
           </h2>
-          <p className="mx-auto mt-6 max-w-xl text-[1.0625rem] leading-relaxed text-espresso-muted">
+          <p className="mx-auto mt-6 max-w-xl text-[1rem] leading-relaxed text-espresso-muted">
             Tell us about your home and what you are hoping for. We reply to every application
             personally — usually within three business days.
           </p>
