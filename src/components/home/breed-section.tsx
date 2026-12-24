@@ -34,24 +34,24 @@ export function BreedSection() {
                 <div className="flex flex-1 flex-col p-7 sm:p-9">
                   <div className="flex items-baseline justify-between gap-4">
                     <h3 className="text-[1.9rem] leading-none text-espresso">{breed.name}</h3>
-                    <span className="text-[9.5px] uppercase tracking-[0.22em] text-espresso-muted">
+                    <span className="text-[0.8125rem] uppercase tracking-[0.22em] text-espresso-muted">
                       0{index + 1}
                     </span>
                   </div>
-                  <p className="mt-1 text-[10px] uppercase tracking-[0.24em] text-champagne">
+                  <p className="mt-1 text-[0.8125rem] uppercase tracking-[0.24em] text-gold-ink">
                     {breed.latin}
                   </p>
-                  <p className="mt-5 text-[0.925rem] leading-relaxed text-espresso-muted">
+                  <p className="mt-5 text-[1rem] leading-relaxed text-espresso-muted">
                     {breed.summary}
                   </p>
 
                   <dl className="mt-7 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-stone pt-6">
                     {breed.traits.map((trait) => (
                       <div key={trait.label}>
-                        <dt className="text-[9px] uppercase tracking-[0.2em] text-espresso-muted/80">
+                        <dt className="text-[0.8125rem] uppercase tracking-[0.2em] text-espresso-muted">
                           {trait.label}
                         </dt>
-                        <dd className="mt-1 text-[13px] text-espresso-soft">{trait.value}</dd>
+                        <dd className="mt-1 text-[0.9375rem] text-espresso-soft">{trait.value}</dd>
                       </div>
                     ))}
                   </dl>
@@ -60,7 +60,7 @@ export function BreedSection() {
                     {breed.care.map((item) => (
                       <span
                         key={item}
-                        className="border border-stone px-3 py-1.5 text-[10.5px] uppercase tracking-[0.14em] text-espresso-muted"
+                        className="border border-stone px-3 py-1.5 text-[0.8125rem] uppercase tracking-[0.14em] text-espresso-muted"
                       >
                         {item}
                       </span>
@@ -70,14 +70,14 @@ export function BreedSection() {
                   <div className="mt-auto flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-stone pt-6">
                     <Link
                       href={`/care-guides#${breed.slug}`}
-                      className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-plum transition-colors hover:text-plum-deep"
+                      className="inline-flex items-center gap-2 text-[0.8125rem] uppercase tracking-[0.18em] text-plum transition-colors hover:text-plum-deep"
                     >
                       <span className="link-underline">{breed.name} care guide</span>
                       <span aria-hidden="true">→</span>
                     </Link>
                     <Link
                       href="/kings-and-queens"
-                      className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-espresso-muted transition-colors hover:text-espresso"
+                      className="inline-flex items-center gap-2 text-[0.8125rem] uppercase tracking-[0.18em] text-espresso-muted transition-colors hover:text-espresso"
                     >
                       <span className="link-underline">{breed.name} parent profiles</span>
                       <span aria-hidden="true">→</span>

@@ -28,7 +28,7 @@ export function HealthBanner() {
           >
             100% HCM Echocardiogram &amp; DNA Health-Tested Parents
           </h2>
-          <p className="mt-4 max-w-2xl text-[0.925rem] leading-relaxed text-ivory/70">
+          <p className="mt-4 max-w-2xl text-[1rem] leading-relaxed text-ivory/85">
             Every breeding cat is scanned by a cardiologist and DNA-panelled before pairing, then
             re-screened annually. Before you apply, read exactly what one of our reports contains.
           </p>
@@ -36,7 +36,7 @@ export function HealthBanner() {
             {checks.map((check) => (
               <li
                 key={check}
-                className="border border-ivory/25 px-3 py-1.5 text-[10px] uppercase tracking-[0.14em] text-ivory/75"
+                className="border border-ivory/25 px-3 py-1.5 text-[0.8125rem] uppercase tracking-[0.14em] text-ivory/85"
               >
                 {check}
               </li>

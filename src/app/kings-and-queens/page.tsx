@@ -78,12 +78,12 @@ export default function KingsAndQueensPage() {
                 <article className="flex h-full flex-col border border-stone bg-ivory">
                   <MediaFrame label={`${parent.breed} ${parent.role}`} aspect="portrait" tone="plum" />
                   <div className="flex flex-1 flex-col p-5">
-                    <span className="text-[9px] uppercase tracking-[0.22em] text-champagne">
+                    <span className="text-[0.8125rem] uppercase tracking-[0.22em] text-gold-ink">
                       {parent.role}
                     </span>
                     <h3 className="mt-2 text-[1.25rem] leading-snug text-espresso">{parent.name}</h3>
-                    <p className="mt-1 text-[12px] text-espresso-muted">{parent.breed}</p>
-                    <p className="mt-4 border-t border-stone pt-3 text-[11px] uppercase tracking-[0.14em] text-espresso-muted">
+                    <p className="mt-1 text-[0.9375rem] text-espresso-muted">{parent.breed}</p>
+                    <p className="mt-4 border-t border-stone pt-3 text-[0.8125rem] uppercase tracking-[0.14em] text-espresso-muted">
                       {parent.tests}
                     </p>
                   </div>
@@ -118,11 +118,11 @@ export default function KingsAndQueensPage() {
           <div className="mt-12 grid gap-px bg-stone md:grid-cols-2">
             {screening.map((item, index) => (
               <Reveal key={item.title} delay={index * 70} className="bg-ivory p-7 sm:p-8">
-                <span className="font-display text-[11px] tracking-[0.3em] text-champagne">
+                <span className="font-display text-[0.8125rem] tracking-[0.3em] text-gold-ink">
                   0{index + 1}
                 </span>
                 <h3 className="mt-3 text-[1.25rem] text-espresso">{item.title}</h3>
-                <p className="mt-2.5 text-[0.875rem] leading-relaxed text-espresso-muted">
+                <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-espresso-muted">
                   {item.detail}
                 </p>
               </Reveal>

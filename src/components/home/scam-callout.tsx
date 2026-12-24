@@ -21,14 +21,14 @@ export function ScamCallout() {
             >
               One domain. One inbox. <em className="italic text-plum">No exceptions.</em>
             </h2>
-            <p className="mt-4 text-[0.95rem] leading-relaxed text-espresso-muted">
+            <p className="mt-4 text-[1rem] leading-relaxed text-espresso-muted">
               Cat scams copy real catteries, steal their photos and rush you into a deposit. Slow is
               safe. If anything feels off, stop and verify with us directly before sending money.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
               <a
                 href={`mailto:${siteConfig.emails.hello}`}
-                className="text-[11px] uppercase tracking-[0.16em] text-plum underline decoration-champagne decoration-1 underline-offset-4 transition-colors hover:text-plum-deep"
+                className="text-[0.8125rem] uppercase tracking-[0.16em] text-plum underline decoration-champagne decoration-1 underline-offset-4 transition-colors hover:text-plum-deep"
               >
                 {siteConfig.emails.hello}
               </a>
@@ -40,7 +40,7 @@ export function ScamCallout() {
             {rules.map((rule) => (
               <li
                 key={rule}
-                className="flex items-start gap-3 border border-stone bg-ivory px-4 py-3 text-[12.5px] leading-relaxed text-espresso-soft"
+                className="flex items-start gap-3 border border-stone bg-ivory px-4 py-3 text-[0.9375rem] leading-relaxed text-espresso-soft"
               >
                 <svg
                   aria-hidden="true"

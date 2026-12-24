@@ -44,11 +44,11 @@ export default function ReviewsPage() {
         lead="We would rather publish six real reviews than sixty manufactured ones. Every review here will be tied to a completed adoption and shown exactly as it was written."
         aside={
           <div className="border border-champagne/50 bg-ivory/80 p-6">
-            <p className="text-[9.5px] uppercase tracking-[0.22em] text-espresso-muted">Status</p>
+            <p className="text-[0.8125rem] uppercase tracking-[0.22em] text-espresso-muted">Status</p>
             <p className="mt-2 font-display text-[1.6rem] leading-tight text-espresso">
               Collecting verified reviews
             </p>
-            <p className="mt-2 text-[12px] leading-relaxed text-espresso-muted">
+            <p className="mt-2 text-[0.9375rem] leading-relaxed text-espresso-muted">
               The post-adoption review form opens in Phase 4.
             </p>
           </div>
@@ -70,11 +70,11 @@ export default function ReviewsPage() {
           <div className="mt-12 grid gap-px bg-stone md:grid-cols-3">
             {policy.map((item, index) => (
               <Reveal key={item.title} delay={index * 80} className="bg-ivory p-7 sm:p-8">
-                <span className="font-display text-[11px] tracking-[0.3em] text-champagne">
+                <span className="font-display text-[0.8125rem] tracking-[0.3em] text-gold-ink">
                   0{index + 1}
                 </span>
                 <h3 className="mt-3 text-[1.2rem] text-espresso">{item.title}</h3>
-                <p className="mt-2.5 text-[0.85rem] leading-relaxed text-espresso-muted">
+                <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-espresso-muted">
                   {item.detail}
                 </p>
               </Reveal>
@@ -96,13 +96,13 @@ export default function ReviewsPage() {
                 delay={slot * 80}
                 className="flex min-h-[13rem] flex-col justify-between border border-dashed border-stone-deep bg-alabaster/40 p-7"
               >
-                <span className="text-[9.5px] uppercase tracking-[0.22em] text-espresso-muted">
+                <span className="text-[0.8125rem] uppercase tracking-[0.22em] text-espresso-muted">
                   Verified review slot
                 </span>
-                <p className="font-display text-[1.35rem] leading-snug text-espresso/40">
+                <p className="font-display text-[1.35rem] leading-snug text-espresso-muted">
                   “Reserved for an adopter&apos;s own words.”
                 </p>
-                <span className="text-[10px] uppercase tracking-[0.18em] text-espresso-muted/70">
+                <span className="text-[0.8125rem] uppercase tracking-[0.18em] text-espresso-muted">
                   Awaiting review
                 </span>
               </Reveal>

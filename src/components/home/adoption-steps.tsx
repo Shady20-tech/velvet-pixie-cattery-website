@@ -29,13 +29,13 @@ export function AdoptionSteps() {
               className="group relative flex flex-col bg-ivory p-7 transition-colors duration-500 hover:bg-ivory/60"
             >
               <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-champagne/70 font-display text-[13px] text-plum">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-champagne/70 font-display text-[0.9375rem] text-plum">
                   {step.number}
                 </span>
                 <span aria-hidden="true" className="h-px flex-1 bg-stone" />
               </div>
               <h3 className="mt-5 text-[1.15rem] leading-snug text-espresso">{step.title}</h3>
-              <p className="mt-3 text-[0.85rem] leading-relaxed text-espresso-muted">
+              <p className="mt-3 text-[0.9375rem] leading-relaxed text-espresso-muted">
                 {step.summary}
               </p>
             </Reveal>

@@ -31,7 +31,7 @@ export function PageIntro({ eyebrow, title, lead, aside, breadcrumb, path }: Pag
               {title}
             </h1>
             {lead ? (
-              <p className="mt-6 max-w-xl text-[1.02rem] leading-relaxed text-espresso-muted">
+              <p className="mt-6 max-w-xl text-[1.0625rem] leading-relaxed text-espresso-muted">
                 {lead}
               </p>
             ) : null}

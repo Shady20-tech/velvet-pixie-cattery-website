@@ -22,7 +22,7 @@ export function FaqList({ items = faqs, className = "" }: FaqListProps) {
               <span className="absolute h-4 w-px bg-plum transition-transform duration-300 group-open:rotate-90 group-open:opacity-0" />
             </span>
           </summary>
-          <div className="max-w-2xl pb-6 text-[0.925rem] leading-relaxed text-espresso-muted">
+          <div className="max-w-2xl pb-6 text-[1rem] leading-relaxed text-espresso-muted">
             {item.answer}
           </div>
         </details>

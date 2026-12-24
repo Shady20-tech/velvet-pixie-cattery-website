@@ -21,7 +21,7 @@ export function AnnouncementBar() {
   return (
     <div className="relative bg-espresso text-ivory">
       <div className="shell flex min-h-9 items-center justify-center py-2">
-        <p className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-center text-[9px] uppercase tracking-[0.16em] text-ivory/75 sm:text-[9.5px] sm:tracking-[0.2em]">
+        <p className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-center text-[0.8125rem] uppercase leading-relaxed tracking-[0.12em] text-ivory/85 sm:tracking-[0.14em]">
           {items.map((item, index) => (
             <span
               key={item.text}

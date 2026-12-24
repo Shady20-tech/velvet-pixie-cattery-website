@@ -38,14 +38,14 @@ export default function CareGuidesPage() {
             {breeds.map((breed) => (
               <article key={breed.slug} id={breed.slug} className="scroll-mt-28 bg-ivory p-7">
                 <h3 className="text-[1.5rem] leading-none text-espresso">{breed.name}</h3>
-                <p className="mt-2 text-[10px] uppercase tracking-[0.22em] text-champagne">
+                <p className="mt-2 text-[0.8125rem] uppercase tracking-[0.22em] text-gold-ink">
                   {breed.latin}
                 </p>
                 <ul className="mt-5 grid gap-2">
                   {breed.care.map((item) => (
                     <li
                       key={item}
-                      className="flex items-center gap-2.5 text-[12.5px] text-espresso-soft"
+                      className="flex items-center gap-2.5 text-[0.9375rem] text-espresso-soft"
                     >
                       <span aria-hidden="true" className="h-1 w-1 shrink-0 rotate-45 bg-champagne" />
                       {item}
@@ -54,7 +54,7 @@ export default function CareGuidesPage() {
                 </ul>
                 <Link
                   href="/kings-and-queens"
-                  className="mt-6 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-plum transition-colors hover:text-plum-deep"
+                  className="mt-6 inline-flex items-center gap-2 text-[0.8125rem] uppercase tracking-[0.18em] text-plum transition-colors hover:text-plum-deep"
                 >
                   <span className="link-underline">{breed.name} parent profiles</span>
                   <span aria-hidden="true">→</span>
@@ -74,18 +74,18 @@ export default function CareGuidesPage() {
                 <h2 className="mt-4 max-w-xl text-[clamp(1.7rem,3vw,2.5rem)] leading-[1.1] text-espresso">
                   {featured.title}
                 </h2>
-                <p className="mt-5 max-w-xl text-[0.95rem] leading-relaxed text-espresso-muted">
+                <p className="mt-5 max-w-xl text-[1rem] leading-relaxed text-espresso-muted">
                   {featured.summary}
                 </p>
-                <p className="mt-6 text-[10px] uppercase tracking-[0.22em] text-espresso-muted">
+                <p className="mt-6 text-[0.8125rem] uppercase tracking-[0.22em] text-espresso-muted">
                   {featured.readTime} read · publishing in Phase 2
                 </p>
               </div>
               <div className="border-l border-champagne/50 pl-6">
-                <p className="text-[9.5px] uppercase tracking-[0.22em] text-champagne">
+                <p className="text-[0.8125rem] uppercase tracking-[0.22em] text-gold-ink">
                   Why it matters
                 </p>
-                <p className="mt-3 text-[13px] leading-relaxed text-espresso-soft">
+                <p className="mt-3 text-[0.9375rem] leading-relaxed text-espresso-soft">
                   Skin oils, ear wax and body heat behave differently on a cat without a full coat.
                   A five-minute weekly routine prevents most of the problems adopters bring to us.
                 </p>
@@ -109,18 +109,18 @@ export default function CareGuidesPage() {
                 className="group flex flex-col bg-ivory p-7 transition-colors duration-500 hover:bg-alabaster/60"
               >
                 <div className="flex items-center justify-between gap-4">
-                  <span className="text-[9px] uppercase tracking-[0.22em] text-plum">
+                  <span className="text-[0.8125rem] uppercase tracking-[0.22em] text-plum">
                     {guide.category}
                   </span>
-                  <span className="text-[9px] uppercase tracking-[0.18em] text-espresso-muted">
+                  <span className="text-[0.8125rem] uppercase tracking-[0.18em] text-espresso-muted">
                     {guide.readTime}
                   </span>
                 </div>
                 <h3 className="mt-4 text-[1.25rem] leading-snug text-espresso">{guide.title}</h3>
-                <p className="mt-3 flex-1 text-[0.85rem] leading-relaxed text-espresso-muted">
+                <p className="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-espresso-muted">
                   {guide.summary}
                 </p>
-                <span className="mt-6 text-[9.5px] uppercase tracking-[0.2em] text-espresso-muted/70">
+                <span className="mt-6 text-[0.8125rem] uppercase tracking-[0.2em] text-espresso-muted">
                   Full guide · Phase 2
                 </span>
               </Reveal>

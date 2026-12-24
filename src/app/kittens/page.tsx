@@ -56,13 +56,13 @@ export default function KittensPage() {
         lead="A litter is published here only when it is confirmed, thriving and photographed. Until then, the waitlist is the honest answer — and it is open."
         aside={
           <div className="border border-champagne/50 bg-ivory/80 p-5">
-            <p className="text-[9.5px] uppercase tracking-[0.22em] text-espresso-muted">
+            <p className="text-[0.8125rem] uppercase tracking-[0.22em] text-espresso-muted">
               Current status
             </p>
             <p className="mt-2 font-display text-[1.6rem] leading-tight text-espresso">
               No kittens available
             </p>
-            <p className="mt-2 text-[12px] leading-relaxed text-espresso-muted">
+            <p className="mt-2 text-[0.9375rem] leading-relaxed text-espresso-muted">
               Waitlist open · applications reviewed weekly
             </p>
           </div>
@@ -73,7 +73,7 @@ export default function KittensPage() {
         <div className="shell grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-16">
           <Reveal>
             <div className="border border-stone bg-ivory p-8 sm:p-10">
-              <span className="inline-flex items-center gap-2 border border-champagne/50 px-3 py-1.5 text-[9.5px] uppercase tracking-[0.22em] text-plum">
+              <span className="inline-flex items-center gap-2 border border-champagne/50 px-3 py-1.5 text-[0.8125rem] uppercase tracking-[0.22em] text-plum">
                 <span
                   aria-hidden="true"
                   className="h-1.5 w-1.5 animate-soft-pulse rounded-full bg-plum"
@@ -83,7 +83,7 @@ export default function KittensPage() {
               <h2 className="mt-6 text-[clamp(1.7rem,3vw,2.4rem)] leading-[1.1] text-espresso">
                 Nothing available today — which is exactly how we prefer it.
               </h2>
-              <p className="mt-5 max-w-xl text-[0.95rem] leading-relaxed text-espresso-muted">
+              <p className="mt-5 max-w-xl text-[1rem] leading-relaxed text-espresso-muted">
                 We do not list kittens before they are stable, and we never list more kittens than
                 we can raise well. When a litter arrives, available kittens appear here with photos,
                 sex, colour, temperament notes and status: available, on hold, or reserved.
@@ -109,7 +109,7 @@ export default function KittensPage() {
               <h3 className="text-[1.15rem] text-espresso">Every kitten leaves with</h3>
               <ul className="mt-4 space-y-2.5">
                 {adoptionIncludes.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-[12.5px] text-espresso-soft">
+                  <li key={item} className="flex items-start gap-2.5 text-[0.9375rem] text-espresso-soft">
                     <span
                       aria-hidden="true"
                       className="mt-1.5 h-1 w-1 shrink-0 rotate-45 bg-champagne"
@@ -141,7 +141,7 @@ export default function KittensPage() {
                   {step.number}
                 </span>
                 <h3 className="mt-4 text-[1.15rem] text-espresso">{step.title}</h3>
-                <p className="mt-2.5 text-[0.85rem] leading-relaxed text-espresso-muted">
+                <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-espresso-muted">
                   {step.detail}
                 </p>
               </Reveal>

@@ -54,11 +54,11 @@ export function MediaFrame({
           <path d="M28.5 20.5 32 8.5l-8.2 5" />
           <path d="M16.5 23.5h.01M23.5 23.5h.01" strokeWidth="1.4" strokeLinecap="round" />
         </svg>
-        <span className="absolute left-4 top-4 text-[10px] uppercase tracking-[0.26em] text-espresso-muted">
+        <span className="absolute left-4 top-4 text-[0.8125rem] uppercase tracking-[0.26em] text-espresso-muted">
           {label}
         </span>
         {showNote ? (
-          <span className="absolute bottom-4 left-4 right-4 text-[10px] uppercase tracking-[0.26em] text-espresso-muted/70">
+          <span className="absolute bottom-4 left-4 right-4 text-[0.8125rem] uppercase tracking-[0.26em] text-espresso-muted">
             Photography reserved
           </span>
         ) : null}

@@ -4,6 +4,7 @@ import { Cormorant_Garamond, Inter } from "next/font/google";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { TextSizeControl } from "@/components/a11y/text-size-control";
 import { siteConfig } from "@/lib/site";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
@@ -71,10 +72,14 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
       <body className="flex min-h-dvh flex-col bg-ivory text-espresso">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-plum focus:px-5 focus:py-3 focus:text-[11px] focus:uppercase focus:tracking-[0.18em] focus:text-ivory"
-        >
+        <script
+          // Restores the reader's text-size choice before first paint.
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{var s=localStorage.getItem("vp-text-scale");if(s==="large"||s==="xlarge"){document.documentElement.setAttribute("data-text-scale",s)}}catch(e){}',
+          }}
+        />
+        <a href="#main" className="skip-link">
           Skip to content
         </a>
         <AnnouncementBar />
@@ -83,6 +88,7 @@ export default function RootLayout({
           {children}
         </main>
         <SiteFooter />
+        <TextSizeControl />
         <script
           type="application/ld+json"
           // Organization + WebSite graph for SEO/AEO/GEO discovery.

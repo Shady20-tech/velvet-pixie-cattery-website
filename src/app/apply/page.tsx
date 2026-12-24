@@ -13,8 +13,8 @@ export const metadata: Metadata = createMetadata({
 });
 
 const inputClass =
-  "w-full border border-stone bg-ivory px-4 py-3 text-[13.5px] text-espresso transition-colors placeholder:text-espresso-muted/55 focus:border-plum focus:outline-none";
-const labelClass = "mb-2 block text-[9.5px] uppercase tracking-[0.2em] text-espresso-muted";
+  "w-full border border-stone bg-ivory px-4 py-3 text-[0.9375rem] text-espresso transition-colors placeholder:text-espresso-muted focus:border-plum focus:outline-none";
+const labelClass = "mb-2 block text-[0.8125rem] uppercase tracking-[0.2em] text-espresso-muted";
 
 const readiness = [
   "An indoor-only home",
@@ -42,7 +42,7 @@ export default function ApplyPage() {
           <div className="border border-stone bg-ivory/80 p-6">
             <p className="eyebrow eyebrow-muted">Response time</p>
             <p className="mt-3 font-display text-[2rem] leading-none text-espresso">3 business days</p>
-            <p className="mt-3 text-[12px] leading-relaxed text-espresso-muted">
+            <p className="mt-3 text-[0.9375rem] leading-relaxed text-espresso-muted">
               Applications are reviewed weekly. If you have not heard from us, check your spam
               folder before emailing.
             </p>
@@ -57,10 +57,10 @@ export default function ApplyPage() {
               role="status"
               className="mb-8 flex items-start gap-3 border border-champagne/50 bg-alabaster/60 p-5"
             >
-              <span aria-hidden="true" className="mt-1 text-[10px] text-plum">
+              <span aria-hidden="true" className="mt-1 text-[0.8125rem] text-plum">
                 ◆
               </span>
-              <p className="text-[12.5px] leading-relaxed text-espresso-muted">
+              <p className="text-[0.9375rem] leading-relaxed text-espresso-muted">
                 <span className="uppercase tracking-[0.16em] text-espresso">Preview only:</span>{" "}
                 this form is wired to Supabase and Resend in Phase 4. Until then, please email{" "}
                 <a
@@ -76,7 +76,7 @@ export default function ApplyPage() {
             <form className="border border-stone bg-ivory p-7 sm:p-9">
               <div className="mb-8 flex items-baseline justify-between gap-4 border-b border-stone pb-5">
                 <h2 className="text-[1.5rem] text-espresso">Tell us about your home</h2>
-                <span className="text-[9px] uppercase tracking-[0.2em] text-espresso-muted">
+                <span className="text-[0.8125rem] uppercase tracking-[0.2em] text-espresso-muted">
                   * required
                 </span>
               </div>
@@ -207,7 +207,7 @@ export default function ApplyPage() {
                 </div>
               </div>
 
-              <label className="mt-7 flex items-start gap-3 text-[12px] leading-relaxed text-espresso-muted">
+              <label className="mt-7 flex items-start gap-3 text-[0.9375rem] leading-relaxed text-espresso-muted">
                 <input
                   type="checkbox"
                   name="acknowledgement"
@@ -225,17 +225,17 @@ export default function ApplyPage() {
                   type="submit"
                   disabled
                   aria-describedby="submit-note"
-                  className="inline-flex cursor-not-allowed items-center justify-center rounded-[2px] bg-plum/40 px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.18em] text-ivory"
+                  className="inline-flex cursor-not-allowed items-center justify-center rounded-[2px] bg-plum/40 px-7 py-3.5 text-[0.8125rem] font-medium uppercase tracking-[0.18em] text-ivory"
                 >
                   Submit application
                 </button>
                 <a
                   href={`mailto:${siteConfig.emails.adoptions}?subject=Kitten%20application`}
-                  className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-espresso/25 px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.18em] text-espresso transition-colors hover:border-espresso hover:bg-espresso hover:text-ivory"
+                  className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-espresso/25 px-7 py-3.5 text-[0.8125rem] font-medium uppercase tracking-[0.18em] text-espresso transition-colors hover:border-espresso hover:bg-espresso hover:text-ivory"
                 >
                   Email us instead →
                 </a>
-                <p id="submit-note" className="text-[11px] leading-relaxed text-espresso-muted">
+                <p id="submit-note" className="text-[0.8125rem] leading-relaxed text-espresso-muted">
                   Online submissions open in Phase 4.
                 </p>
               </div>
@@ -248,10 +248,10 @@ export default function ApplyPage() {
               <ol className="mt-5 space-y-5">
                 {nextSteps.map((step, index) => (
                   <li key={step} className="flex gap-4">
-                    <span className="font-display text-[13px] tracking-[0.2em] text-champagne">
+                    <span className="font-display text-[0.9375rem] tracking-[0.2em] text-gold-ink">
                       0{index + 1}
                     </span>
-                    <p className="text-[12.5px] leading-relaxed text-espresso-muted">{step}</p>
+                    <p className="text-[0.9375rem] leading-relaxed text-espresso-muted">{step}</p>
                   </li>
                 ))}
               </ol>
@@ -261,7 +261,7 @@ export default function ApplyPage() {
               <h2 className="text-[1.15rem] text-espresso">Before you apply</h2>
               <ul className="mt-5 space-y-3">
                 {readiness.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-[12.5px] text-espresso-soft">
+                  <li key={item} className="flex items-start gap-2.5 text-[0.9375rem] text-espresso-soft">
                     <span
                       aria-hidden="true"
                       className="mt-1.5 h-1 w-1 shrink-0 rotate-45 bg-champagne"
@@ -274,9 +274,9 @@ export default function ApplyPage() {
 
             <div className="border border-stone p-7">
               <h2 className="text-[1.15rem] text-espresso">Where to write</h2>
-              <ul className="mt-5 space-y-3 text-[12px]">
+              <ul className="mt-5 space-y-3 text-[0.9375rem]">
                 <li>
-                  <span className="block text-[9px] uppercase tracking-[0.18em] text-espresso-muted">
+                  <span className="block text-[0.8125rem] uppercase tracking-[0.18em] text-espresso-muted">
                     Applications
                   </span>
                   <a
@@ -287,7 +287,7 @@ export default function ApplyPage() {
                   </a>
                 </li>
                 <li>
-                  <span className="block text-[9px] uppercase tracking-[0.18em] text-espresso-muted">
+                  <span className="block text-[0.8125rem] uppercase tracking-[0.18em] text-espresso-muted">
                     Health &amp; records
                   </span>
                   <a
@@ -298,7 +298,7 @@ export default function ApplyPage() {
                   </a>
                 </li>
                 <li>
-                  <span className="block text-[9px] uppercase tracking-[0.18em] text-espresso-muted">
+                  <span className="block text-[0.8125rem] uppercase tracking-[0.18em] text-espresso-muted">
                     General
                   </span>
                   <a

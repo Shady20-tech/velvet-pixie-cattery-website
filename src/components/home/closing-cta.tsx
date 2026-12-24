@@ -16,7 +16,7 @@ export function ClosingCta() {
             Start with an application,
             <br className="hidden sm:block" /> not a payment.
           </h2>
-          <p className="mx-auto mt-6 max-w-xl text-[0.975rem] leading-relaxed text-espresso-muted">
+          <p className="mx-auto mt-6 max-w-xl text-[1.0625rem] leading-relaxed text-espresso-muted">
             Tell us about your home and what you are hoping for. We reply to every application
             personally — usually within three business days.
           </p>
@@ -26,7 +26,7 @@ export function ClosingCta() {
               Join the waitlist
             </ButtonLink>
           </div>
-          <p className="mt-8 text-[11px] uppercase tracking-[0.18em] text-espresso-muted">
+          <p className="mt-8 text-[0.8125rem] uppercase tracking-[0.18em] text-espresso-muted">
             Or write to{" "}
             <a
               href={`mailto:${siteConfig.emails.adoptions}`}

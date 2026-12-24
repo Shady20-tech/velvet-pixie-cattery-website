@@ -56,10 +56,10 @@ export function SiteHeader() {
     >
       <div className="shell flex items-center justify-between gap-6">
         <div className={`transition-all duration-500 ${scrolled ? "py-3.5" : "py-5"}`}>
-          <Logo />
+          <Logo priority />
         </div>
 
-        <nav aria-label="Primary" className="hidden items-center gap-5 xl:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-4 2xl:gap-5 xl:flex">
           {mainNav.map((item) => {
             const active = isActive(pathname, item.href);
             return (
@@ -68,7 +68,7 @@ export function SiteHeader() {
                 href={item.href}
                 data-active={active}
                 aria-current={active ? "page" : undefined}
-                className={`link-underline whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.14em] transition-colors duration-300 ${
+                className={`link-underline whitespace-nowrap text-[0.75rem] font-semibold uppercase tracking-[0.1em] transition-colors duration-300 ${
                   active ? "text-plum" : "text-espresso-soft hover:text-plum"
                 }`}
               >
@@ -81,7 +81,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-3">
           <Link
             href="/apply"
-            className="hidden items-center gap-2 whitespace-nowrap rounded-[2px] bg-plum px-5 py-3 text-[10px] font-medium uppercase tracking-[0.16em] text-ivory transition-colors duration-300 hover:bg-plum-deep md:inline-flex"
+            className="hidden items-center gap-2 whitespace-nowrap rounded-[2px] bg-plum px-5 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-ivory transition-colors duration-300 hover:bg-plum-deep md:inline-flex"
           >
             Apply for a Kitten
           </Link>
@@ -127,7 +127,7 @@ export function SiteHeader() {
                   }`}
                 >
                   <span className="font-display text-2xl">{item.label}</span>
-                  <span className="hidden max-w-[45%] text-right text-[9.5px] uppercase leading-snug tracking-[0.2em] text-espresso-muted sm:block">
+                  <span className="hidden max-w-[45%] text-right text-[0.8125rem] uppercase leading-snug tracking-[0.2em] text-espresso-muted sm:block">
                     {item.summary}
                   </span>
                 </Link>
@@ -138,11 +138,11 @@ export function SiteHeader() {
           <div className="mt-7 flex flex-col gap-4">
             <Link
               href="/apply"
-              className="inline-flex items-center justify-center rounded-[2px] bg-plum px-6 py-4 text-[11px] font-medium uppercase tracking-[0.18em] text-ivory"
+              className="inline-flex items-center justify-center rounded-[2px] bg-plum px-6 py-4 text-[0.8125rem] font-medium uppercase tracking-[0.18em] text-ivory"
             >
               Apply for a Kitten
             </Link>
-            <div className="text-[11px] leading-relaxed text-espresso-muted">
+            <div className="text-[0.8125rem] leading-relaxed text-espresso-muted">
               <p className="uppercase tracking-[0.2em]">Adoptions</p>
               <a
                 href={`mailto:${siteConfig.emails.adoptions}`}

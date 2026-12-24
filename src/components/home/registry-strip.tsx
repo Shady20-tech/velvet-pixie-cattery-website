@@ -68,10 +68,10 @@ export function RegistryStrip() {
                 </span>
               )}
               <span className="min-w-0">
-                <span className="block min-h-[2.2em] text-[10px] uppercase leading-snug tracking-[0.12em] text-espresso">
+                <span className="block min-h-[2.2em] text-[0.8125rem] uppercase leading-snug tracking-[0.12em] text-espresso">
                   {item.label}
                 </span>
-                <span className="mt-1 block text-[10px] leading-snug text-espresso-muted">
+                <span className="mt-1 block text-[0.8125rem] leading-snug text-espresso-muted">
                   {item.detail}
                 </span>
               </span>

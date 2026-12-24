@@ -16,7 +16,7 @@ export function HealthBand() {
           <h2 className="mt-5 text-[clamp(2rem,4vw,3.2rem)] leading-[1.05] text-ivory">
             A guarantee you can read <em className="italic text-champagne-soft">before</em> you pay.
           </h2>
-          <p className="mt-6 max-w-md text-[0.95rem] leading-relaxed text-ivory/70">
+          <p className="mt-6 max-w-md text-[1rem] leading-relaxed text-ivory/85">
             Health claims are easy to make and hard to verify. Ours are written into the adoption
             contract, supported by veterinary records, and explained in plain language.
           </p>
@@ -39,7 +39,7 @@ export function HealthBand() {
             >
               <Ornament className="mb-5 text-champagne/50" />
               <h3 className="text-[1.1rem] leading-snug text-ivory">{point.title}</h3>
-              <p className="mt-2.5 text-[0.85rem] leading-relaxed text-ivory/70">{point.detail}</p>
+              <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-ivory/85">{point.detail}</p>
             </Reveal>
           ))}
         </div>

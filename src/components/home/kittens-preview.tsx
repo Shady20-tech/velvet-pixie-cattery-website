@@ -23,14 +23,14 @@ export function KittensPreview() {
 
         <div className="mt-14 grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-stretch">
           <Reveal className="relative border border-stone bg-alabaster/50 p-8 sm:p-10">
-            <span className="inline-flex items-center gap-2 border border-champagne/50 bg-ivory px-3 py-1.5 text-[9.5px] uppercase tracking-[0.22em] text-plum">
+            <span className="inline-flex items-center gap-2 border border-champagne/50 bg-ivory px-3 py-1.5 text-[0.8125rem] uppercase tracking-[0.22em] text-plum">
               <span aria-hidden="true" className="h-1.5 w-1.5 animate-soft-pulse rounded-full bg-plum" />
               Waitlist open
             </span>
             <h3 className="mt-6 max-w-md text-[1.7rem] leading-snug text-espresso">
               Join the waitlist before the next litter is announced.
             </h3>
-            <p className="mt-4 max-w-md text-[0.925rem] leading-relaxed text-espresso-muted">
+            <p className="mt-4 max-w-md text-[1rem] leading-relaxed text-espresso-muted">
               Waitlist families are contacted in order and matched by household and temperament.
               There is no fee to apply, and you can pause your place at any time before a
               reservation is signed.
@@ -38,7 +38,7 @@ export function KittensPreview() {
 
             <ul className="mt-7 grid gap-2.5 sm:grid-cols-2">
               {adoptionIncludes.slice(0, 4).map((item) => (
-                <li key={item} className="flex items-start gap-2 text-[12.5px] text-espresso-soft">
+                <li key={item} className="flex items-start gap-2 text-[0.9375rem] text-espresso-soft">
                   <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rotate-45 bg-champagne" />
                   {item}
                 </li>
@@ -58,13 +58,13 @@ export function KittensPreview() {
             <div className="grid gap-4 pt-10">
               <MediaFrame label="Litter 02" aspect="square" tone="stone" />
               <div className="border border-stone p-5">
-                <p className="text-[9.5px] uppercase tracking-[0.22em] text-espresso-muted">
+                <p className="text-[0.8125rem] uppercase tracking-[0.22em] text-espresso-muted">
                   Current status
                 </p>
                 <p className="mt-2 font-display text-[1.35rem] leading-tight text-espresso">
                   Waitlist only
                 </p>
-                <p className="mt-2 text-[12px] leading-relaxed text-espresso-muted">
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-espresso-muted">
                   Live kitten listings arrive with the cattery database in Phase 4.
                 </p>
               </div>

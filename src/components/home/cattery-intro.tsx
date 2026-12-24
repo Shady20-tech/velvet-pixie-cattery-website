@@ -16,7 +16,7 @@ export function CatteryIntro() {
             }
             lead="We are deliberately small. One litter at a time, raised in the middle of family life, so every kitten leaves us already used to people, noise and being handled."
           />
-          <div className="mt-8 space-y-4 border-l border-champagne/60 pl-5 text-[0.925rem] leading-relaxed text-espresso-muted">
+          <div className="mt-8 space-y-4 border-l border-champagne/60 pl-5 text-[1rem] leading-relaxed text-espresso-muted">
             <p>
               Breeding is a responsibility before it is anything else. Our cats are screened, our
               contracts are specific, and our adopters are chosen rather than processed.
@@ -35,11 +35,11 @@ export function CatteryIntro() {
               delay={index * 90}
               className="group bg-ivory p-7 transition-colors duration-500 hover:bg-alabaster/70 sm:p-8"
             >
-              <span className="font-display text-[11px] tracking-[0.3em] text-champagne">
+              <span className="font-display text-[0.8125rem] tracking-[0.3em] text-gold-ink">
                 0{index + 1}
               </span>
               <h3 className="mt-4 text-[1.35rem] leading-snug text-espresso">{principle.title}</h3>
-              <p className="mt-3 text-[0.875rem] leading-relaxed text-espresso-muted">
+              <p className="mt-3 text-[0.9375rem] leading-relaxed text-espresso-muted">
                 {principle.detail}
               </p>
             </Reveal>

@@ -25,7 +25,7 @@ export function TestimonialsPreview() {
             <Reveal key={slot.id} delay={index * 90}>
               <article className="flex h-full flex-col border border-stone bg-alabaster/30">
                 <div className="relative aspect-[4/3] border-b border-stone bg-gradient-to-br from-plum/10 via-ivory to-champagne/20">
-                  <span className="absolute left-4 top-4 text-[9px] uppercase tracking-[0.22em] text-espresso-muted">
+                  <span className="absolute left-4 top-4 text-[0.8125rem] uppercase tracking-[0.22em] text-espresso-muted">
                     {slot.format === "video" ? "Video slot" : "Photo slot"}
                   </span>
                   <span className="absolute inset-0 flex items-center justify-center">
@@ -55,24 +55,24 @@ export function TestimonialsPreview() {
                       </svg>
                     )}
                   </span>
-                  <span className="absolute bottom-4 left-4 right-4 text-[9px] uppercase tracking-[0.2em] text-espresso-muted/70">
+                  <span className="absolute bottom-4 left-4 right-4 text-[0.8125rem] uppercase tracking-[0.2em] text-espresso-muted">
                     Photography reserved
                   </span>
                 </div>
 
                 <div className="flex flex-1 flex-col p-6">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-champagne">
+                    <span className="text-[0.8125rem] uppercase tracking-[0.2em] text-gold-ink">
                       {slot.household}
                     </span>
-                    <span className="text-[9px] uppercase tracking-[0.18em] text-espresso-muted">
+                    <span className="text-[0.8125rem] uppercase tracking-[0.18em] text-espresso-muted">
                       {slot.breed}
                     </span>
                   </div>
-                  <p className="mt-4 text-[0.9rem] leading-relaxed text-espresso-muted">
+                  <p className="mt-4 text-[0.9375rem] leading-relaxed text-espresso-muted">
                     {slot.note}
                   </p>
-                  <p className="mt-auto pt-5 text-[9.5px] uppercase tracking-[0.18em] text-espresso-muted/70">
+                  <p className="mt-auto pt-5 text-[0.8125rem] uppercase tracking-[0.18em] text-espresso-muted">
                     Verified adoption · publishing in Phase 4
                   </p>
                 </div>

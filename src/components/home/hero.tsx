@@ -31,7 +31,7 @@ export function Hero() {
             <span className="font-display italic text-plum"> Companions</span>
           </h1>
 
-          <p className="mt-7 max-w-xl text-[1.02rem] leading-relaxed text-espresso-muted">
+          <p className="mt-7 max-w-xl text-[1.0625rem] leading-relaxed text-espresso-muted">
             Health-tested, home-raised kittens from a small registered cattery in the United States.
             Every parent is cardiac-scanned and DNA-panelled, every adoption is agreed in writing, and
             every family gets a breeder who answers the email five years later.
@@ -54,10 +54,10 @@ export function Hero() {
                 className="h-9 w-9 rounded-full border border-stone object-cover"
               />
               <span className="flex flex-col">
-                <span className="text-[10px] uppercase tracking-[0.18em] text-espresso">
+                <span className="text-[0.8125rem] uppercase tracking-[0.18em] text-espresso">
                   TICA Registered
                 </span>
-                <span className="text-[10px] tracking-[0.06em] text-espresso-muted">
+                <span className="text-[0.8125rem] tracking-[0.06em] text-espresso-muted">
                   Reg # {siteConfig.registrations.tica}
                 </span>
               </span>
@@ -71,10 +71,10 @@ export function Hero() {
                 className="h-9 w-9 rounded-full border border-stone object-cover"
               />
               <span className="flex flex-col">
-                <span className="text-[10px] uppercase tracking-[0.18em] text-espresso">
+                <span className="text-[0.8125rem] uppercase tracking-[0.18em] text-espresso">
                   CFA Registered
                 </span>
-                <span className="text-[10px] tracking-[0.06em] text-espresso-muted">
+                <span className="text-[0.8125rem] tracking-[0.06em] text-espresso-muted">
                   Reg # {siteConfig.registrations.cfa}
                 </span>
               </span>
@@ -83,11 +83,11 @@ export function Hero() {
 
           <ul className="mt-8 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
             {assurances.map((item) => (
-              <li key={item} className="flex items-center gap-2.5 text-[12.5px] text-espresso-soft">
+              <li key={item} className="flex items-center gap-2.5 text-[0.9375rem] text-espresso-soft">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 12 12"
-                  className="h-2.5 w-2.5 shrink-0 text-champagne"
+                  className="h-2.5 w-2.5 shrink-0 text-gold-ink"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="1.6"
@@ -116,7 +116,7 @@ export function Hero() {
               className="relative h-auto w-full border border-stone object-cover"
             />
           </div>
-          <figcaption className="mt-6 flex items-start gap-2 border-t border-stone pt-5 text-[10.5px] uppercase leading-relaxed tracking-[0.16em] text-espresso-muted">
+          <figcaption className="mt-6 flex items-start gap-2 border-t border-stone pt-5 text-[0.8125rem] uppercase leading-relaxed tracking-[0.16em] text-espresso-muted">
             <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rotate-45 bg-champagne" />
             {heroPhoto.placeholder
               ? "Real breeder photo slot — our own cats, never stock imagery"

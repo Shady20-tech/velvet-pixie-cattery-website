@@ -26,13 +26,13 @@ type RegistryBadgeProps = {
 export function RegistryBadge({ registry, registration, note }: RegistryBadgeProps) {
   return (
     <div className="flex items-center gap-3 border border-stone px-3.5 py-2.5">
-      <span className="font-display text-[15px] tracking-[0.08em] text-espresso">{registry}</span>
+      <span className="font-display text-[1rem] tracking-[0.08em] text-espresso">{registry}</span>
       <span aria-hidden="true" className="h-7 w-px bg-stone-deep" />
       <span className="flex flex-col">
-        <span className="text-[9px] uppercase tracking-[0.22em] text-espresso-muted">
+        <span className="text-[0.8125rem] uppercase tracking-[0.22em] text-espresso-muted">
           {note ?? "Registered"}
         </span>
-        <span className="mt-1 text-[11px] tracking-[0.08em] text-espresso-soft">{registration}</span>
+        <span className="mt-1 text-[0.8125rem] tracking-[0.08em] text-espresso-soft">{registration}</span>
       </span>
     </div>
   );

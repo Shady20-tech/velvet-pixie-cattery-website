@@ -285,3 +285,89 @@ backdrop/Escape/button. `/documents/sample-health-report.pdf` → 200.
 3. Keep the three inboxes (`adoptions@`, `health@`, `hello@`) as the only contact channels; the
    scam callout copy depends on it.
 4. Do not add pricing, "buy" language, or star ratings until real data exists.
+
+---
+
+# Phase 2.5 — Brand logo, type scale and accessibility pass
+
+Status: **complete** · Requested by the owner: use the supplied logo, and make every text
+readable for visitors with low vision.
+
+## 1. Logo implementation
+
+| Asset | How it is used |
+| --- | --- |
+| `public/brand/velvet-pixie-logo.png` | Source of truth: Sphynx head, gold ribbon, "VELVET PIXIE / CATTERY" wordmark, near-white ground |
+| `public/brand/velvet-pixie-mark.png` | Cropped head + ribbon only (560×560), used in the header and footer |
+| `public/brand/velvet-pixie-logo-256.png` | Embedded in the OG image |
+| `src/app/icon.png`, `src/app/apple-icon.png` | Favicon / touch icon, generated from the logo |
+
+The header keeps a **text** wordmark next to the mark on purpose: at a 44–48px header height the
+wordmark baked into the logo would render around 6px tall, which fails the whole point of this
+phase. The mark is decorative (`alt=""`) because the surrounding link already carries
+`aria-label="Velvet Pixie Cattery — home"`.
+
+The logo's ground is near-white, so the header uses `mix-blend-multiply` to dissolve it into the
+ivory header. The footer is dark, so the inverse tone sits the mark on an ivory tile instead —
+multiply on a dark background would go muddy.
+
+## 2. Type scale
+
+Every `text-[Npx]` utility in `src` was converted to rem so the reader's text-size choice scales
+the entire site. Nothing renders below **13px** any more; body copy starts at **17px**.
+
+| Was | Now | Used for |
+| --- | --- | --- |
+| 9–11.5px | `0.8125rem` (13px) | Micro labels, eyebrows, registry chips |
+| 12–12.5px | `0.875rem` (14px) | Meta rows, captions |
+| 13–13.5px | `0.9375rem` (15px) | Card copy, form fields, footer links |
+| 0.85–0.9rem | `0.9375rem` (15px) | Card body |
+| 0.925–0.95rem | `1rem` (16px) | Secondary body |
+| 0.975–1.02rem | `1.0625rem` (17px) | Lead paragraphs |
+
+`body` is `1.0625rem / 1.65`, `.eyebrow` is `0.8125rem` at `0.22em` tracking with weight 600, and
+the desktop nav is `0.75rem` with `0.1em` tracking (a 13px nav would overflow at the `xl`
+breakpoint).
+
+## 3. Contrast (measured, WCAG 2.1)
+
+| Pair | Before | After |
+| --- | --- | --- |
+| Body copy (`espresso-muted`) on ivory | 5.09:1 | **7.14:1** (`#5a534b`) |
+| Body copy on alabaster | 4.68:1 | **6.56:1** |
+| Gold text on ivory | **2.15:1** (champagne) | **5.95:1** (new `gold-ink` `#7a5a2e`) |
+| Champagne on plum-deep (dark bands) | 5.40:1 | unchanged — decorative gold is still fine on dark |
+| Ivory on plum (buttons) | 8.87:1 | unchanged |
+
+Rules that follow from this:
+
+- `text-champagne` is **decorative only** — rules, ornaments, glyphs. Gold *text* on light
+  surfaces uses `text-gold-ink`.
+- No opacity modifiers on body text (`text-espresso-muted/70`, `text-ivory/60` …). On dark
+  surfaces the floor is `text-ivory/80`; on light surfaces use the solid token.
+
+## 4. Reader controls and keyboard support
+
+- **Text size control** — `src/components/a11y/text-size-control.tsx`, fixed bottom-right. Cycles
+  default → 112.5% → 125%, persisted in `localStorage` under `vp-text-scale`, applied via
+  `html[data-text-scale]`. An inline script in `<body>` restores the choice before first paint so
+  there is no flash.
+  It uses `useSyncExternalStore`, not `useEffect` + `setState` — the repo's lint config rejects
+  synchronous `setState` inside an effect.
+- **Skip link** — `.skip-link` in `globals.css`, always rendered, slides into view on focus,
+  targets `#main`.
+- **Focus ring** — plum outline plus an ivory halo (`box-shadow`), so it stays visible on both
+  ivory and plum surfaces.
+- **Reduced motion** — already respected; reveals stay inert-but-visible without JS.
+- **`/accessibility`** — public page documenting the above, linked from the footer and the
+  sitemap, with an offer to send any document as plain text or large-print PDF.
+
+## 5. Gotchas
+
+1. **Nav width budget.** At 125% the header nav grows ~25%. It still fits from 1280px up, but any
+   new top-level link needs a re-check at `xl` and at `Aa++`.
+2. **Never use `text-champagne` for text on a light background.** Use `text-gold-ink`.
+3. **`mix-blend-multiply` needs a light parent.** Do not reuse the header logo treatment inside a
+   dark section — pass `tone="inverse"` instead.
+4. **Keep sizes in rem.** A `text-[13px]` utility silently ignores the text-size control.
+5. **`noUncheckedIndexedAccess`** is on: index lookups into `as const` arrays need a fallback.

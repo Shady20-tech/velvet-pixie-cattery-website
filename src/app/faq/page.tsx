@@ -33,11 +33,11 @@ export default function FaqPage() {
             <h2 className="mt-4 text-[clamp(1.7rem,3vw,2.4rem)] leading-[1.1] text-espresso">
               Nine questions we are asked most.
             </h2>
-            <p className="mt-5 text-[0.925rem] leading-relaxed text-espresso-muted">
+            <p className="mt-5 text-[1rem] leading-relaxed text-espresso-muted">
               We would rather over-explain than have an adopter surprised later. Nothing here is a
               sales pitch — including the parts about what we cannot guarantee.
             </p>
-            <div className="mt-8 border-t border-stone pt-6 text-[12px] leading-relaxed text-espresso-muted">
+            <div className="mt-8 border-t border-stone pt-6 text-[0.9375rem] leading-relaxed text-espresso-muted">
               <p className="uppercase tracking-[0.18em] text-espresso">Still unsure?</p>
               <p className="mt-2">
                 Write to{" "}

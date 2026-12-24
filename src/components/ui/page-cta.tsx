@@ -34,7 +34,7 @@ export function PageCta({
               {title}
             </h2>
             {description ? (
-              <p className="mt-5 max-w-lg text-[0.95rem] leading-relaxed text-espresso-muted">
+              <p className="mt-5 max-w-lg text-[1rem] leading-relaxed text-espresso-muted">
                 {description}
               </p>
             ) : null}
@@ -49,7 +49,7 @@ export function PageCta({
           </div>
         </div>
         {note ? (
-          <p className="mt-8 border-t border-stone pt-6 text-[11px] uppercase tracking-[0.16em] text-espresso-muted">
+          <p className="mt-8 border-t border-stone pt-6 text-[0.8125rem] uppercase tracking-[0.16em] text-espresso-muted">
             {note}
           </p>
         ) : null}

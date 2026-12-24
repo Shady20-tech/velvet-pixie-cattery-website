@@ -57,7 +57,7 @@ export function DocumentPreview({
         type="button"
         onClick={open}
         aria-haspopup="dialog"
-        className={`group inline-flex items-center justify-center gap-2.5 rounded-[2px] px-6 py-3.5 text-[11px] font-medium uppercase tracking-[0.18em] transition-all duration-300 ease-out ${tones[tone]} ${className}`}
+        className={`group inline-flex items-center justify-center gap-2.5 rounded-[2px] px-6 py-3.5 text-[0.8125rem] font-medium uppercase tracking-[0.18em] transition-all duration-300 ease-out ${tones[tone]} ${className}`}
       >
         <span>{children}</span>
         <svg
@@ -92,14 +92,14 @@ export function DocumentPreview({
               href={href}
               target="_blank"
               rel="noreferrer"
-              className="border border-stone px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-espresso-muted transition-colors hover:border-espresso hover:text-espresso"
+              className="border border-stone px-3 py-2 text-[0.8125rem] uppercase tracking-[0.16em] text-espresso-muted transition-colors hover:border-espresso hover:text-espresso"
             >
               Open
             </a>
             <a
               href={href}
               download
-              className="border border-stone px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-espresso-muted transition-colors hover:border-espresso hover:text-espresso"
+              className="border border-stone px-3 py-2 text-[0.8125rem] uppercase tracking-[0.16em] text-espresso-muted transition-colors hover:border-espresso hover:text-espresso"
             >
               Download
             </a>
@@ -131,7 +131,7 @@ export function DocumentPreview({
         />
 
         {note ? (
-          <p className="border-t border-stone px-5 py-3 text-[11px] leading-relaxed text-espresso-muted sm:px-6">
+          <p className="border-t border-stone px-5 py-3 text-[0.8125rem] leading-relaxed text-espresso-muted sm:px-6">
             {note}
           </p>
         ) : null}

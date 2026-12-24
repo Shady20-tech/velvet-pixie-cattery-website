@@ -39,6 +39,12 @@ lives in `docs/PHASE-01-FOUNDATION.md` — read it before starting any new phase
 - Brand assets live in `public/brand/`, photography slots in `public/images/`, and downloadable
   documents in `public/documents/`. Never ship stock photos, invented cat names or invented
   testimonials — empty slots stay visibly labelled as slots.
+- Type and contrast rules (Phase 2.5): all font sizes are rem, never px — `html[data-text-scale]`
+  only scales rem. Nothing below 0.8125rem (13px); body copy 1.0625rem. `text-champagne` is
+  decorative only; gold text on light surfaces uses `text-gold-ink`. No opacity modifiers on body
+  text (`/70`, `/60`); the floor on dark is `text-ivory/80`.
+- The logo lives in `public/brand/` (`velvet-pixie-logo.png` full, `velvet-pixie-mark.png` cropped
+  head for the header/footer). The header keeps a text wordmark next to the mark for legibility.
 - Every page's metadata goes through `createMetadata()` in `src/lib/seo.ts` (returns
   `title: { absolute }` to avoid a doubled brand suffix).
 - Copy rules: this is not an e-commerce site. Use Reserve / Apply / Adoption Application /

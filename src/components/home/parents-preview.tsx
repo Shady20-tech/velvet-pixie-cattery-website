@@ -32,13 +32,13 @@ export function ParentsPreview() {
                   className="[&>div]:border-0"
                 />
                 <div className="flex flex-1 flex-col p-5">
-                  <span className="text-[9px] uppercase tracking-[0.22em] text-champagne">
+                  <span className="text-[0.8125rem] uppercase tracking-[0.22em] text-gold-ink">
                     {parent.breed} · {parent.role}
                   </span>
                   <h3 className="mt-2 text-[1.15rem] leading-snug text-espresso">
                     {parent.registeredName}
                   </h3>
-                  <p className="mt-3 inline-flex w-fit items-center gap-1.5 border border-champagne/60 bg-champagne/10 px-2.5 py-1 text-[9.5px] uppercase tracking-[0.14em] text-espresso-soft">
+                  <p className="mt-3 inline-flex w-fit items-center gap-1.5 border border-champagne/60 bg-champagne/10 px-2.5 py-1 text-[0.8125rem] uppercase tracking-[0.14em] text-espresso-soft">
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 16 16"
@@ -52,7 +52,7 @@ export function ParentsPreview() {
                     </svg>
                     HCM scan · {parent.hcm}
                   </p>
-                  <p className="mt-3 border-t border-stone pt-3 text-[11px] leading-relaxed text-espresso-muted">
+                  <p className="mt-3 border-t border-stone pt-3 text-[0.8125rem] leading-relaxed text-espresso-muted">
                     {parent.panel}
                   </p>
                 </div>

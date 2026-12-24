@@ -53,7 +53,7 @@ export default function ProcessPage() {
         aside={
           <div className="border border-stone bg-ivory/80 p-6">
             <p className="eyebrow eyebrow-muted">At a glance</p>
-            <dl className="mt-4 space-y-3 text-[12.5px]">
+            <dl className="mt-4 space-y-3 text-[0.9375rem]">
               <div className="flex justify-between gap-4 border-b border-stone pb-3">
                 <dt className="text-espresso-muted">Application fee</dt>
                 <dd className="text-espresso">None</dd>
@@ -91,16 +91,16 @@ export default function ProcessPage() {
             {processSteps.map((step, index) => (
               <Reveal key={step.number} as="li" delay={index * 60} className="bg-ivory">
                 <div className="grid gap-5 p-7 sm:grid-cols-[auto_1fr_1.1fr] sm:items-start sm:gap-8 sm:p-9">
-                  <span className="font-display text-[2.2rem] leading-none text-champagne/80">
+                  <span className="font-display text-[2.2rem] leading-none text-gold-ink">
                     {step.number}
                   </span>
                   <div>
                     <h3 className="text-[1.4rem] leading-snug text-espresso">{step.title}</h3>
-                    <p className="mt-2 text-[0.9rem] leading-relaxed text-espresso-soft">
+                    <p className="mt-2 text-[0.9375rem] leading-relaxed text-espresso-soft">
                       {step.summary}
                     </p>
                   </div>
-                  <p className="text-[0.875rem] leading-relaxed text-espresso-muted sm:border-l sm:border-stone sm:pl-8">
+                  <p className="text-[0.9375rem] leading-relaxed text-espresso-muted sm:border-l sm:border-stone sm:pl-8">
                     {step.detail}
                   </p>
                 </div>
@@ -122,12 +122,12 @@ export default function ProcessPage() {
               {adoptionIncludes.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-3 border-b border-stone pb-3 text-[13.5px] text-espresso-soft"
+                  className="flex items-start gap-3 border-b border-stone pb-3 text-[0.9375rem] text-espresso-soft"
                 >
                   <svg
                     aria-hidden="true"
                     viewBox="0 0 12 12"
-                    className="mt-1 h-3 w-3 shrink-0 text-champagne"
+                    className="mt-1 h-3 w-3 shrink-0 text-gold-ink"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="1.5"
@@ -149,11 +149,11 @@ export default function ProcessPage() {
             <div className="mt-8 space-y-6">
               {contractTerms.map((term, index) => (
                 <div key={term.title} className="border-l border-champagne/60 pl-5">
-                  <p className="text-[9.5px] uppercase tracking-[0.24em] text-champagne">
+                  <p className="text-[0.8125rem] uppercase tracking-[0.24em] text-gold-ink">
                     Term 0{index + 1}
                   </p>
                   <h3 className="mt-1.5 text-[1.2rem] text-espresso">{term.title}</h3>
-                  <p className="mt-2 text-[0.875rem] leading-relaxed text-espresso-muted">
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-espresso-muted">
                     {term.detail}
                   </p>
                 </div>
@@ -166,7 +166,7 @@ export default function ProcessPage() {
       <section id="health-guarantee" className="scroll-mt-28 py-16 sm:py-20 lg:py-24">
         <div className="shell">
           <Reveal className="flex flex-col items-center text-center">
-            <Ornament className="text-champagne" />
+            <Ornament className="text-gold-ink" />
             <SectionHeading
               eyebrow="Health guarantee"
               title={
@@ -183,11 +183,11 @@ export default function ProcessPage() {
           <div className="mt-14 grid gap-px bg-stone md:grid-cols-2 lg:grid-cols-3">
             {healthGuaranteePoints.map((point, index) => (
               <Reveal key={point.title} delay={(index % 3) * 80} className="bg-ivory p-7">
-                <span className="font-display text-[11px] tracking-[0.3em] text-champagne">
+                <span className="font-display text-[0.8125rem] tracking-[0.3em] text-gold-ink">
                   0{index + 1}
                 </span>
                 <h3 className="mt-3 text-[1.15rem] leading-snug text-espresso">{point.title}</h3>
-                <p className="mt-2.5 text-[0.85rem] leading-relaxed text-espresso-muted">
+                <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-espresso-muted">
                   {point.detail}
                 </p>
               </Reveal>
@@ -195,7 +195,7 @@ export default function ProcessPage() {
           </div>
 
           <div className="mt-10 flex flex-col gap-4 border border-stone bg-alabaster/50 p-7 sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-xl text-[13px] leading-relaxed text-espresso-muted">
+            <p className="max-w-xl text-[0.9375rem] leading-relaxed text-espresso-muted">
               Want the guarantee and contract before you apply? Email us and we will send both
               documents as PDFs — no application required.
             </p>

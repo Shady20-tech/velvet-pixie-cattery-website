@@ -12,7 +12,7 @@ export default function NotFound() {
         <h1 className="mt-4 text-[clamp(2rem,4.6vw,3.4rem)] leading-[1.05] text-espresso">
           This page has wandered off.
         </h1>
-        <p className="mx-auto mt-5 max-w-md text-[0.95rem] leading-relaxed text-espresso-muted">
+        <p className="mx-auto mt-5 max-w-md text-[1rem] leading-relaxed text-espresso-muted">
           The link may be old, or the page may not exist yet. The kittens are still where you left
           them.
         </p>
@@ -22,7 +22,7 @@ export default function NotFound() {
             Available kittens
           </ButtonLink>
         </div>
-        <p className="mt-8 text-[11px] uppercase tracking-[0.18em] text-espresso-muted">
+        <p className="mt-8 text-[0.8125rem] uppercase tracking-[0.18em] text-espresso-muted">
           Or{" "}
           <Link href="/faq" className="link-underline text-plum">
             read the FAQ
