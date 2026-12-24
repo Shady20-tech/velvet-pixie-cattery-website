@@ -454,3 +454,16 @@ Status: **complete**
   the page before Phase 4 wires a backend.
 - **Step 2 of "What happens next"** now reads: "If it is a fit, we will reach out to you with more
   information and details on available kittens and litters."
+
+---
+
+# Phase 2.8 — Routes removed
+
+Status: **complete**
+
+- **`/accessibility` deleted.** The page went away at the owner's request; the accessibility work
+  itself stays — text-size control, skip link, focus rings, contrast tokens, reduced motion.
+- **`/admin` deleted.** The Phase 5 admin placeholder is gone until the backend exists. It was also
+  dropped from `robots.ts` disallow rules (only `/api/` remains disallowed).
+- Both were removed from `footerNav` and from `routes`, so the sitemap now lists nine URLs and the
+  footer "Resources" column has three links. The site prerenders 16 pages instead of 18.

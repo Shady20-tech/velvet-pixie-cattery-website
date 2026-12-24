@@ -110,8 +110,6 @@ export const footerNav = [
       { label: "Care Guides", href: "/care-guides" },
       { label: "FAQ", href: "/faq" },
       { label: "Health Guarantee", href: "/process#health-guarantee" },
-      { label: "Accessibility", href: "/accessibility" },
-      { label: "Admin", href: "/admin" },
     ],
   },
 ] as const;
@@ -158,5 +156,4 @@ export const routes: RouteDefinition[] = [
   },
   { path: "/reviews", label: "Reviews", priority: 0.6, changeFrequency: "monthly" },
   { path: "/faq", label: "FAQ", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/accessibility", label: "Accessibility", priority: 0.3, changeFrequency: "yearly" },
 ];
