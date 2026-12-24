@@ -44,6 +44,7 @@ export default function ProcessPage() {
   return (
     <>
       <PageIntro
+        path="/process"
         eyebrow="Adoption"
         breadcrumb="Home"
         title="Our process, guarantee &amp; contract"

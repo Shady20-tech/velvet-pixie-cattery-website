@@ -61,7 +61,7 @@ export function organizationJsonLd() {
     alternateName: siteConfig.shortName,
     url: siteConfig.url,
     description: siteConfig.description,
-    logo: absoluteUrl("/icon.svg"),
+    logo: absoluteUrl("/icon.png"),
     image: absoluteUrl("/opengraph-image"),
     email: siteConfig.emails.hello,
     foundingLocation: {
@@ -137,6 +137,19 @@ export function faqJsonLd(items: { question: string; answer: string }[]) {
       "@type": "Question",
       name: item.question,
       acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+}
+
+export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
     })),
   };
 }

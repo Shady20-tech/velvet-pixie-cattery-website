@@ -272,3 +272,145 @@ export const adoptionIncludes: string[] = [
   "Go-home kit with food, blanket and records",
   "Lifetime breeder support",
 ];
+
+
+export type VerificationItem = {
+  key: string;
+  label: string;
+  detail: string;
+  image?: string;
+  icon?: "cardiac" | "dna" | "shield" | "return";
+};
+
+export const verifications: VerificationItem[] = [
+  {
+    key: "tica",
+    label: "TICA Registered",
+    detail: "Cattery & litters",
+    image: "/brand/tica-badge.jpg",
+  },
+  {
+    key: "cfa",
+    label: "CFA Registered",
+    detail: "Cattery & litters",
+    image: "/brand/cfa-badge.jpg",
+  },
+  {
+    key: "hcm",
+    label: "HCM Scanned Annually",
+    detail: "Cardiologist-read echo",
+    icon: "cardiac",
+  },
+  {
+    key: "felv",
+    label: "FeLV / FIV Negative",
+    detail: "Tested before breeding",
+    icon: "shield",
+  },
+  {
+    key: "takeback",
+    label: "Lifetime Take-Back",
+    detail: "Our cats never leave us",
+    icon: "return",
+  },
+];
+
+export type ParentPreview = {
+  role: string;
+  breed: "Devon Rex" | "Sphynx";
+  registeredName: string;
+  hcm: string;
+  panel: string;
+};
+
+export const parentsPreview: ParentPreview[] = [
+  {
+    role: "Stud",
+    breed: "Devon Rex",
+    registeredName: "Registered name pending",
+    hcm: "[Month Year]",
+    panel: "Cardiac + DNA panel",
+  },
+  {
+    role: "Dam",
+    breed: "Devon Rex",
+    registeredName: "Registered name pending",
+    hcm: "[Month Year]",
+    panel: "Cardiac + DNA panel",
+  },
+  {
+    role: "Stud",
+    breed: "Sphynx",
+    registeredName: "Registered name pending",
+    hcm: "[Month Year]",
+    panel: "Cardiac + DNA panel",
+  },
+  {
+    role: "Dam",
+    breed: "Sphynx",
+    registeredName: "Registered name pending",
+    hcm: "[Month Year]",
+    panel: "Cardiac + DNA panel",
+  },
+];
+
+export type AdoptionStep = {
+  number: string;
+  title: string;
+  summary: string;
+};
+
+export const adoptionSteps: AdoptionStep[] = [
+  {
+    number: "01",
+    title: "Submit application",
+    summary: "Ten minutes, no fee, no obligation. Tell us about your home and the cat you hope for.",
+  },
+  {
+    number: "02",
+    title: "Approval & waitlist",
+    summary: "A real conversation, then a place in order once we are both sure it is a fit.",
+  },
+  {
+    number: "03",
+    title: "Weekly updates & vet checks",
+    summary: "Photos, weights and vaccine dates while your kitten grows, plus the contract up front.",
+  },
+  {
+    number: "04",
+    title: "Go home at 12–16 weeks",
+    summary: "Pickup or flight nanny, with records, registration papers and a go-home kit.",
+  },
+];
+
+export type TestimonialSlot = {
+  id: string;
+  household: string;
+  breed: string;
+  format: "photo" | "video";
+  note: string;
+};
+
+export const testimonialSlots: TestimonialSlot[] = [
+  {
+    id: "slot-01",
+    household: "Adopter 01",
+    breed: "Devon Rex",
+    format: "photo",
+    note: "Photo of the family with their kitten, published only after a completed adoption.",
+  },
+  {
+    id: "slot-02",
+    household: "Adopter 02",
+    breed: "Sphynx",
+    format: "video",
+    note: "A 30–60 second clip of the cat at home, filmed by the adopter, not by us.",
+  },
+  {
+    id: "slot-03",
+    household: "Adopter 03",
+    breed: "Devon Rex",
+    format: "photo",
+    note: "The written review is quoted exactly as sent — including anything critical.",
+  },
+];

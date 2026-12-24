@@ -33,6 +33,7 @@ export default function ApplyPage() {
   return (
     <>
       <PageIntro
+        path="/apply"
         eyebrow="Adoption"
         breadcrumb="Home"
         title="Kitten application"

@@ -68,6 +68,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 7rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -91,6 +92,22 @@
 
   p {
     text-wrap: pretty;
+  }
+
+  dialog.document-dialog {
+    margin: auto;
+    max-height: 92dvh;
+    border: 1px solid var(--color-stone);
+    box-shadow: 0 40px 90px -40px rgba(30, 27, 24, 0.55);
+  }
+
+  dialog.document-dialog::backdrop {
+    background-color: rgba(30, 27, 24, 0.72);
+    backdrop-filter: blur(3px);
+  }
+
+  dialog.document-dialog[open] {
+    animation: fade-in 0.22s ease-out;
   }
 
   ::selection {

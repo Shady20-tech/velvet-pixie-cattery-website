@@ -49,6 +49,7 @@ export default function KittensPage() {
   return (
     <>
       <PageIntro
+        path="/kittens"
         eyebrow="Available kittens"
         breadcrumb="Home"
         title="Available kittens &amp; the waitlist"

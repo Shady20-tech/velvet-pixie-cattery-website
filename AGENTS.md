@@ -36,6 +36,9 @@ lives in `docs/PHASE-01-FOUNDATION.md` — read it before starting any new phase
   `.rule`, `.hairline`.
 - Brand, nav, emails, placeholders and sitemap routes are defined in `src/lib/site.ts`. Add a new
   public route to `routes` there, not in `sitemap.ts`.
+- Brand assets live in `public/brand/`, photography slots in `public/images/`, and downloadable
+  documents in `public/documents/`. Never ship stock photos, invented cat names or invented
+  testimonials — empty slots stay visibly labelled as slots.
 - Every page's metadata goes through `createMetadata()` in `src/lib/seo.ts` (returns
   `title: { absolute }` to avoid a doubled brand suffix).
 - Copy rules: this is not an e-commerce site. Use Reserve / Apply / Adoption Application /

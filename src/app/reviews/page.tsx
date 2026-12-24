@@ -37,6 +37,7 @@ export default function ReviewsPage() {
   return (
     <>
       <PageIntro
+        path="/reviews"
         eyebrow="Adopters"
         breadcrumb="Home"
         title="Reviews from our families"

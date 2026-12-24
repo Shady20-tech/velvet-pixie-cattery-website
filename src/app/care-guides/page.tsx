@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { PageCta } from "@/components/ui/page-cta";
 import { PageIntro } from "@/components/ui/page-intro";
 import { PhaseNote } from "@/components/ui/phase-note";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { careGuides } from "@/lib/content";
+import { breeds, careGuides } from "@/lib/content";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createMetadata({
@@ -21,11 +22,48 @@ export default function CareGuidesPage() {
   return (
     <>
       <PageIntro
+        path="/care-guides"
         eyebrow="Resources"
         breadcrumb="Home"
         title="Care guides"
         lead="Hairless and curly-coated cats are not low-maintenance — they are different maintenance. These guides cover the weekly routines, the seasonal problems and the questions adopters actually ask."
       />
+
+      <section aria-labelledby="by-breed" className="border-y border-stone bg-alabaster/40 py-14">
+        <div className="shell">
+          <h2 id="by-breed" className="eyebrow">
+            Choose by breed
+          </h2>
+          <div className="mt-6 grid gap-px bg-stone sm:grid-cols-2">
+            {breeds.map((breed) => (
+              <article key={breed.slug} id={breed.slug} className="scroll-mt-28 bg-ivory p-7">
+                <h3 className="text-[1.5rem] leading-none text-espresso">{breed.name}</h3>
+                <p className="mt-2 text-[10px] uppercase tracking-[0.22em] text-champagne">
+                  {breed.latin}
+                </p>
+                <ul className="mt-5 grid gap-2">
+                  {breed.care.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-center gap-2.5 text-[12.5px] text-espresso-soft"
+                    >
+                      <span aria-hidden="true" className="h-1 w-1 shrink-0 rotate-45 bg-champagne" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href="/kings-and-queens"
+                  className="mt-6 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-plum transition-colors hover:text-plum-deep"
+                >
+                  <span className="link-underline">{breed.name} parent profiles</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="py-16 sm:py-20">
         <div className="shell">

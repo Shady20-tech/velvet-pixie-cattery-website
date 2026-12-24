@@ -1,14 +1,17 @@
 import type { ReactNode } from "react";
 
+import { breadcrumbJsonLd } from "@/lib/seo";
+
 type PageIntroProps = {
   eyebrow: string;
   title: ReactNode;
   lead?: ReactNode;
   aside?: ReactNode;
   breadcrumb?: string;
+  path?: string;
 };
 
-export function PageIntro({ eyebrow, title, lead, aside, breadcrumb }: PageIntroProps) {
+export function PageIntro({ eyebrow, title, lead, aside, breadcrumb, path }: PageIntroProps) {
   return (
     <header className="relative overflow-hidden border-b border-stone bg-alabaster">
       <div
@@ -36,6 +39,19 @@ export function PageIntro({ eyebrow, title, lead, aside, breadcrumb }: PageIntro
           {aside ? <div className="lg:pb-2">{aside}</div> : null}
         </div>
       </div>
+      {path ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(
+              breadcrumbJsonLd([
+                { name: "Home", path: "/" },
+                { name: eyebrow, path },
+              ]),
+            ),
+          }}
+        />
+      ) : null}
     </header>
   );
 }

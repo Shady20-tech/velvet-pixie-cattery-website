@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 
+import { AdoptionSteps } from "@/components/home/adoption-steps";
 import { BreedSection } from "@/components/home/breed-section";
 import { CatteryIntro } from "@/components/home/cattery-intro";
 import { ClosingCta } from "@/components/home/closing-cta";
 import { FaqPreview } from "@/components/home/faq-preview";
-import { HealthBand } from "@/components/home/health-band";
+import { HealthBanner } from "@/components/home/health-banner";
 import { Hero } from "@/components/home/hero";
 import { KittensPreview } from "@/components/home/kittens-preview";
-import { ProcessPreview } from "@/components/home/process-preview";
-import { TrustStrip } from "@/components/home/trust-strip";
+import { ParentsPreview } from "@/components/home/parents-preview";
+import { RegistryStrip } from "@/components/home/registry-strip";
+import { ScamCallout } from "@/components/home/scam-callout";
+import { TestimonialsPreview } from "@/components/home/testimonials-preview";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createMetadata({
@@ -22,12 +25,15 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <TrustStrip />
+      <HealthBanner />
+      <RegistryStrip />
       <CatteryIntro />
       <BreedSection />
+      <ParentsPreview />
+      <AdoptionSteps />
       <KittensPreview />
-      <ProcessPreview />
-      <HealthBand />
+      <TestimonialsPreview />
+      <ScamCallout />
       <FaqPreview />
       <ClosingCta />
     </>

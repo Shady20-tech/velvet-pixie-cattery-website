@@ -1,3 +1,6 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+
 import { ImageResponse } from "next/og";
 
 import { siteConfig } from "@/lib/site";
@@ -6,7 +9,12 @@ export const alt = `${siteConfig.name} — TICA & CFA Registered Devon Rex & Sph
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const logo = await readFile(
+    path.join(process.cwd(), "public", "brand", "velvet-pixie-logo-256.png"),
+  );
+  const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
+
   return new ImageResponse(
     (
       <div
@@ -40,7 +48,10 @@ export default function OpengraphImage() {
             color: "#5C3D4E",
           }}
         >
-          <span>Velvet Pixie Cattery</span>
+          <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+            <img src={logoSrc} alt="" width={64} height={64} style={{ borderRadius: 4 }} />
+            <span>Velvet Pixie Cattery</span>
+          </div>
           <span style={{ color: "#6F665C" }}>TICA &amp; CFA Registered</span>
         </div>
 

@@ -56,7 +56,7 @@ export function BreedSection() {
                     ))}
                   </dl>
 
-                  <div className="mt-7 flex flex-wrap gap-2">
+                  <div className="mt-7 flex flex-wrap gap-2 pb-8">
                     {breed.care.map((item) => (
                       <span
                         key={item}
@@ -67,13 +67,22 @@ export function BreedSection() {
                     ))}
                   </div>
 
-                  <Link
-                    href="/care-guides"
-                    className="mt-8 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-plum transition-colors hover:text-plum-deep"
-                  >
-                    <span className="link-underline">{breed.name} care guides</span>
-                    <span aria-hidden="true">→</span>
-                  </Link>
+                  <div className="mt-auto flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-stone pt-6">
+                    <Link
+                      href={`/care-guides#${breed.slug}`}
+                      className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-plum transition-colors hover:text-plum-deep"
+                    >
+                      <span className="link-underline">{breed.name} care guide</span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                    <Link
+                      href="/kings-and-queens"
+                      className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-espresso-muted transition-colors hover:text-espresso"
+                    >
+                      <span className="link-underline">{breed.name} parent profiles</span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
                 </div>
               </article>
             </Reveal>

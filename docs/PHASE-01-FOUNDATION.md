@@ -189,3 +189,99 @@ Phase 1 intentionally ships **placeholder content only**. Phase 2 should:
 3. Add per-page `FAQPage` / `BreadcrumbList` JSON-LD where the brief calls for it.
 4. Keep the token system, `.shell` layout, and CTA language untouched so later phases stay
    visually consistent.
+
+---
+
+# Phase 2 — High-Trust Homepage & Trust Architecture
+
+Status: **complete** · Repo: `Shady20-tech/velvet-pixie-cattery-website` · Branch: `main`
+
+Goal: a visitor should decide the cattery is real and reachable **within three seconds** — registry,
+health testing, contact address and a face, before any kitten is shown.
+
+## 1. Homepage order (locked)
+
+| # | Section | Component | Job |
+| --- | --- | --- | --- |
+| 1 | Hero | `home/hero.tsx` | Editorial headline, 4:5 breeder-photo frame, dual CTA, TICA/CFA ribbon chips |
+| 2 | Health banner | `home/health-banner.tsx` | "100% HCM Echocardiogram & DNA Health-Tested Parents" + sample-report modal |
+| 3 | Registry strip | `home/registry-strip.tsx` | 5 verifications: TICA, CFA, HCM annual, FeLV/FIV, lifetime take-back |
+| 4 | Cattery intro | `home/cattery-intro.tsx` | Who we are, one litter at a time |
+| 5 | Breeds | `home/breed-section.tsx` | Devon Rex / Sphynx side by side, each linking to its care guide **and** parent profiles |
+| 6 | Kings & Queens | `home/parents-preview.tsx` | 4 cards: breed + role, registered name, HCM scan badge, panel note |
+| 7 | Adoption steps | `home/adoption-steps.tsx` | 4 steps: apply → approve/waitlist → updates & vet checks → home at 12–16 weeks |
+| 8 | Kittens preview | `home/kittens-preview.tsx` | Waitlist-first state while no litter is public |
+| 9 | Testimonials | `home/testimonials-preview.tsx` | Photo / video / written review slots, each tied to a completed adoption |
+| 10 | Scam callout | `home/scam-callout.tsx` | One domain, one inbox; never crypto/gift cards/wire to an individual |
+| 11 | FAQ preview | `home/faq-preview.tsx` | Top objections answered inline |
+| 12 | Closing CTA | `home/closing-cta.tsx` | Apply / waitlist |
+
+`home/trust-strip.tsx` and `home/process-preview.tsx` were replaced by the registry strip and the
+4-step adoption section.
+
+## 2. Assets (`public/`)
+
+| File | Source | Notes |
+| --- | --- | --- |
+| `brand/velvet-pixie-logo.png` | supplied logo (`imgur.com/gJi8Htg`) | 1024×1024, light background — use `mix-blend-multiply` on ivory, never on dark |
+| `brand/velvet-pixie-logo-256.png` | derived | embedded in the OG image as base64 (satori cannot read `/public` paths) |
+| `brand/tica-badge.jpg`, `brand/cfa-badge.jpg` | supplied (`MCIi9gt`, `vWHRS4i`) | show ribbons, cropped to 9×9 circles in hero + registry strip |
+| `images/hero-breeder-slot.png` | generated placeholder | 960×1200 (4:5) plum editorial plate, labelled "Real breeder photo slot" |
+| `documents/sample-health-report.pdf` | generated sample | 1 page, watermarked `SAMPLE`, carries the domain + `health@` address |
+
+App icons come from the real logo: `src/app/icon.png` (512) and `src/app/apple-icon.png` (180).
+`src/app/icon.svg` was removed so the raster logo wins.
+
+**Placeholder policy (do not relax):** no stock photography, no invented cat names, no invented
+testimonials, no invented registration numbers. Empty slots are labelled as slots. The sample PDF is
+banner-stamped "not a veterinary record" because a realistic-looking fake health report is a
+liability, not a trust signal.
+
+## 3. New components / APIs
+
+- `ui/document-preview.tsx` (client) — native `<dialog>` + `showModal()`, PDF in an iframe,
+  Open/Download/Close actions, scroll lock, backdrop-click and Escape to close. Backdrop styling
+  lives in `globals.css` (`dialog.document-dialog::backdrop`), not in Tailwind — the `backdrop:`
+  variant is unreliable across Tailwind v4 versions.
+- `ui/page-intro.tsx` now accepts `path`; when present it emits `BreadcrumbList` JSON-LD via
+  `breadcrumbJsonLd()` (`lib/seo.ts`). All eight interior pages pass it.
+- `lib/content.ts` gained `verifications`, `parentsPreview`, `adoptionSteps`, `testimonialSlots`.
+  Keep placeholder markers (`[Month Year]`, "Registered name pending") until verified data lands.
+- `/care-guides` gained a "Choose by breed" block with `#devon-rex` / `#sphynx` anchors so the home
+  breed cards can deep-link.
+
+## 4. Gotchas added this phase
+
+1. **Anchor offset** — `html { scroll-padding-top: 7rem }` in `globals.css`; without it, in-page
+   links (`/process#health-guarantee`, `/care-guides#sphynx`) land under the sticky header.
+2. **Hero image must be `next/image` with `priority`** — it is the LCP element; `sizes` is
+   `(min-width: 1024px) 44vw, 92vw`.
+3. **PDF iframes** render in Chrome/Firefox/Edge but not on iOS Safari. Always keep the Open and
+   Download links visible next to the preview.
+4. **Registry strip grid** — 5 items: use `grid-cols-1 sm:grid-cols-2 lg:grid-cols-5` with
+   `last:sm:col-span-2 last:lg:col-span-1`, otherwise the `gap-px` stone background leaks as an
+   empty beige cell.
+5. **OG image** — `readFile(process.cwd() + "/public/...")` then inline base64; a relative `src`
+   silently renders nothing in satori.
+
+## 5. Verification
+
+```
+npm run typecheck   # clean
+npm run lint        # clean
+npm run build       # 17 routes prerendered (icon.png + apple-icon.png added)
+```
+
+Manual pass (1440px and 390px): hero, health banner, registry strip, breeds, parents, steps,
+kittens, testimonials, scam callout, FAQ. Sample-report modal opens, renders the PDF, closes on
+backdrop/Escape/button. `/documents/sample-health-report.pdf` → 200.
+
+## 6. Phase 3 starting point
+
+1. Replace `images/hero-breeder-slot.png` and every `MediaFrame` with real cattery photography
+   (`next/image`, 4:5 and 3:4 crops, `alt` text describing the actual cat).
+2. Publish real parent records — registered names, colour codes, scan dates — in
+   `lib/content.ts`, then swap the home preview to read the same data as `/kings-and-queens`.
+3. Keep the three inboxes (`adoptions@`, `health@`, `hello@`) as the only contact channels; the
+   scam callout copy depends on it.
+4. Do not add pricing, "buy" language, or star ratings until real data exists.
