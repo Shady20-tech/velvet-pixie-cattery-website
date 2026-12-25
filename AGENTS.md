@@ -185,3 +185,15 @@ storage — so the site can be shown with working accounts before a project exis
   1152px minus the scrollbar at *every* width — there is no `2xl` headroom to grow into. Eight links
   plus the CTA only fit at 0.72rem type, 12px gaps and a `px-3.5` CTA. Measure at 1280 before adding
   another link; the logo collides with "Home" the moment it overflows.
+
+### Preview hygiene (learned the hard way)
+
+- The demo build goes to `.next-demo` (`NEXT_DIST_DIR` in `scripts/demo/serve.mjs`, honoured by
+  `next.config.ts`). Plain `npm run build` writes `.next`. Keep them apart: rebuilding `.next` while a
+  `next start` serves it makes live pages 404 mid-build, which looks exactly like a broken route.
+- Serving the preview needs two ports here (12000 and 12001). Check what is listening before blaming
+  the app: a leftover `python3 -m http.server` on 12001 once answered `/` with an unrelated page and
+  404'd every route under it.
+- `.display-2` and `.lead` are real component classes in `globals.css` (section heading, intro
+  paragraph). The account pages use them; they were referenced for a while before being defined, so
+  those three pages rendered their headings at body size.

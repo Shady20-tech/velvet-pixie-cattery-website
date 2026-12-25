@@ -16,6 +16,7 @@ const env = {
   NEXT_PUBLIC_SUPABASE_URL: process.env.DEMO_SUPABASE_URL ?? "http://localhost:54321",
   NEXT_PUBLIC_SUPABASE_ANON_KEY: "demo-anon-key",
   SUPABASE_SERVICE_ROLE_KEY: "demo-service-role-key",
+  NEXT_DIST_DIR: ".next-demo",
 };
 
 const args = command === "build" ? ["next", "build"] : ["next", "start", "-p", port];
