@@ -23,7 +23,7 @@ export function Logo({
   return (
     <Link
       href="/"
-      aria-label={`${siteConfig.name} — home`}
+      aria-label={siteConfig.name}
       className={`group flex items-center gap-3 ${ink} ${className}`}
     >
       {/* The supplied logo has a near-white ground: multiply blends it into the
@@ -46,7 +46,7 @@ export function Logo({
       <span className="flex flex-col leading-none">
         <span className="whitespace-nowrap font-display text-[1.5rem] leading-none tracking-[0.01em]">
           Velvet Pixie
-        </span>
+        </span>{" "}
         {showTagline ? (
           <span className={`mt-1.5 text-[0.8125rem] uppercase tracking-[0.3em] ${sub}`}>
             Cattery

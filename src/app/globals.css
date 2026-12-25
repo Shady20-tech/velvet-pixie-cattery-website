@@ -238,6 +238,20 @@
     position: relative;
   }
 
+  /* A link inside running prose must be findable without colour vision
+     (WCAG 1.4.1), so it carries a real underline at rest. */
+  .inline-link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    transition: text-decoration-color 0.25s ease;
+  }
+
+  .inline-link:hover {
+    text-decoration-color: currentColor;
+  }
+
   .link-underline::after {
     content: "";
     position: absolute;

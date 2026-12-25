@@ -8,10 +8,13 @@ import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500"],
   style: ["normal", "italic"],
   variable: "--font-cormorant",
   display: "swap",
+  // Body copy is the mobile LCP element; the display face must not compete with
+  // it for the first two connections. It still loads, just after Inter.
+  preload: false,
 });
 
 const inter = Inter({

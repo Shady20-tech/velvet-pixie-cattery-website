@@ -130,3 +130,29 @@ phase.
   it was built from. `revalidatePath` after writes keeps it honest; `rm -rf .next/cache` fixes a local
   build that looks haunted.
 - `care_guides.published_at` is a full timestamp — slice to `YYYY-MM-DD` before formatting.
+
+### SEO, accessibility and the audits (Phase 6)
+
+- **`createMetadata()` must pass `images`.** Setting `openGraph` in a page's metadata suppresses the
+  file-based `src/app/opengraph-image.tsx`, so the card is only referenced because `createMetadata()`
+  adds it explicitly. Pass `image` for a per-page social card, `article: { published, updated }` for
+  guides.
+- Structured data: `Organization` + `WebSite` in the root layout, `LocalBusiness` on `/` only
+  (`localBusinessJsonLd()`), `FAQPage` on `/faq`, `Article` on guides, `BreadcrumbList` from
+  `<PageIntro path="…">`. Only claim what is true — `publishedValue()` keeps unresolved registration
+  numbers out of the schema.
+- A new public page needs: `createMetadata()`, an entry in `routes` (`src/lib/site.ts`) for the
+  sitemap, an entry in `siteDirectory` for the footer, and a `path` on its `<PageIntro>` for the
+  breadcrumb.
+- Inline links inside a sentence use `.inline-link` (underline at rest, WCAG 1.4.1). Never rely on
+  plum-vs-espresso colour alone.
+- Accessible names must contain the visible text: keep a real space between the logo's two spans and
+  include the visible "Aa" in the text-size button's label.
+- Above-the-fold images are eager, never lazy — a lazy 36 px badge became the LCP element once.
+- Two audit scripts, both worth running before any push that touches content or layout:
+  `npm run audit:site` (needs a running server; checks titles, descriptions, canonicals, `og:image`,
+  JSON-LD, alt text, placeholders, inbound internal links) and `npm run audit:lighthouse`
+  (floors: perf ≥ 90, a11y/BP/SEO = 100).
+- Verification gotcha: `pkill -f "next start"` does not stop the server (the process is
+  `next-server`). Use `for pid in $(pgrep -f next-server); do kill -9 $pid; done`, or you will audit
+  a stale prerender and conclude your fix did nothing.

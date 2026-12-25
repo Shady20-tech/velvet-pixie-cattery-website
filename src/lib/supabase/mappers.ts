@@ -322,5 +322,6 @@ export function mapCareGuide(row: CareGuideRow): Article {
     vetReviewed: row.vet_reviewed,
     takeaways: takeaways.length ? takeaways : takeawaysFromSections(sections),
     sections,
+    coverImage: row.cover_image_url,
   };
 }

@@ -127,6 +127,8 @@ export type Article = {
   vetReviewed: boolean;
   takeaways: string[];
   sections: ArticleSection[];
+  /** Storage URL for the guide's cover, when the breeder uploaded one. */
+  coverImage?: string | null;
 };
 
 export type PlannedGuide = {

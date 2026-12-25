@@ -110,6 +110,9 @@ export function SiteHeader() {
 
       <div
         id="mobile-menu"
+        // Collapsed by max-height, so it has to be pulled out of the tab order
+        // and the accessibility tree while closed.
+        inert={!open}
         className={`overflow-hidden border-t border-stone bg-ivory transition-[max-height,opacity] duration-500 ease-out xl:hidden ${
           open ? "max-h-[calc(100dvh-5rem)] opacity-100" : "max-h-0 opacity-0"
         }`}

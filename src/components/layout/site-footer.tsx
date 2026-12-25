@@ -2,7 +2,8 @@ import Link from "next/link";
 
 import { Logo } from "@/components/ui/logo";
 import { Ornament } from "@/components/ui/ornament";
-import { footerNav, siteConfig } from "@/lib/site";
+import { SocialLinks } from "@/components/ui/social-links";
+import { footerNav, legalNav, siteConfig, siteDirectory } from "@/lib/site";
 
 const contactRows = [
   { label: "Adoptions & waitlist", email: siteConfig.emails.adoptions },
@@ -70,18 +71,11 @@ export function SiteFooter() {
               </span>
             </div>
 
-            <div className="mt-8 flex gap-5">
-              {siteConfig.socials.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="link-underline text-[0.8125rem] uppercase tracking-[0.2em] text-ivory/80 transition-colors hover:text-ivory"
-                >
-                  {social.label}
-                </a>
-              ))}
+            <div className="mt-8">
+              <p className="text-[0.8125rem] uppercase tracking-[0.2em] text-ivory/80">
+                Follow the litters
+              </p>
+              <SocialLinks className="mt-3" />
             </div>
           </div>
 
@@ -108,6 +102,24 @@ export function SiteFooter() {
           </div>
         </div>
 
+        <nav aria-label="All pages" className="border-b border-ivory/10 py-8">
+          <h2 className="text-[0.8125rem] font-medium uppercase tracking-[0.26em] text-champagne-light">
+            Every page on this site
+          </h2>
+          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2.5">
+            {siteDirectory.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="text-[0.875rem] text-ivory/75 transition-colors hover:text-ivory"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
         <div className="border-b border-ivory/10 py-8">
           <div className="flex items-start gap-3">
             <span aria-hidden="true" className="mt-1.5 text-[0.8125rem] text-champagne">
@@ -124,6 +136,26 @@ export function SiteFooter() {
 
         <div className="flex flex-col items-center gap-5 py-9 text-center">
           <Ornament className="text-champagne/50" />
+          <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            {legalNav.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="link-underline text-[0.8125rem] uppercase tracking-[0.18em] text-ivory/80 transition-colors hover:text-ivory"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link
+                href="/contact"
+                className="link-underline text-[0.8125rem] uppercase tracking-[0.18em] text-ivory/80 transition-colors hover:text-ivory"
+              >
+                Contact
+              </Link>
+            </li>
+          </ul>
           <p className="text-[0.8125rem] uppercase tracking-[0.22em] text-ivory/80">
             © {new Date().getFullYear()} {siteConfig.name} · All rights reserved ·{" "}
             {siteConfig.location.display}

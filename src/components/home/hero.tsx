@@ -63,6 +63,9 @@ export function Hero() {
                   alt={`${registry.name} show ribbon`}
                   width={384}
                   height={250}
+                  sizes="36px"
+                  // Above the fold on every breakpoint: never lazy.
+                  loading="eager"
                   className="h-9 w-9 rounded-full border border-champagne-light/50 object-cover"
                 />
                 <span className="flex flex-col">

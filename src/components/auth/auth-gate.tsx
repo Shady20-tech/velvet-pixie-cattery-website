@@ -37,9 +37,9 @@ export function AuthGate({
     return (
       <div className="border border-champagne/60 bg-sand/30 p-6 sm:p-8">
         <p className="eyebrow text-gold-ink">One step left</p>
-        <h3 className="mt-3 font-display text-[1.5rem] leading-tight text-espresso">
+        <h2 className="mt-3 font-display text-[1.5rem] leading-tight text-espresso">
           Confirm {viewer.email} to continue.
-        </h3>
+        </h2>
         <p className="mt-3 max-w-lg text-[0.9375rem] leading-relaxed text-espresso-soft">
           The link is in your inbox — it may be in spam the first time. Nothing you write here is sent
           to us until the address is confirmed.
@@ -67,9 +67,9 @@ export function AuthGate({
   return (
     <div className="border border-stone bg-ivory p-6 sm:p-8">
       <p className="eyebrow text-gold-ink">{eyebrow}</p>
-      <h3 className="mt-3 font-display text-[clamp(1.4rem,2.4vw,1.85rem)] leading-tight text-espresso">
+      <h2 className="mt-3 font-display text-[clamp(1.4rem,2.4vw,1.85rem)] leading-tight text-espresso">
         {title}
-      </h3>
+      </h2>
       <p className="mt-3 max-w-lg text-[0.9375rem] leading-relaxed text-espresso-soft">{description}</p>
       <div className="mt-6">
         <AuthForm next={next} />

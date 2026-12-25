@@ -52,8 +52,24 @@ export const siteConfig = {
     hello: "hello@velvetpixiecattery.com",
   },
   socials: [
-    { label: "Instagram", href: "https://instagram.com/velvetpixiecattery" },
-    { label: "Facebook", href: "https://facebook.com/velvetpixiecattery" },
+    {
+      label: "TikTok",
+      handle: "@velvetpixiecattery",
+      href: "https://www.tiktok.com/@velvetpixiecattery",
+      icon: "tiktok",
+    },
+    {
+      label: "Facebook",
+      handle: "Velvet Pixie Cattery",
+      href: "https://facebook.com/velvetpixiecattery",
+      icon: "facebook",
+    },
+    {
+      label: "Instagram",
+      handle: "@velvetpixiecattery",
+      href: "https://instagram.com/velvetpixiecattery",
+      icon: "instagram",
+    },
   ],
   cta: {
     primary: { label: "Apply for a Kitten", href: "/apply" },
@@ -131,6 +147,11 @@ export const footerNav = [
   },
 ] as const;
 
+export const legalNav = [
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Website Terms", href: "/terms" },
+] as const;
+
 export type RouteDefinition = {
   path: string;
   label: string;
@@ -180,4 +201,26 @@ export const routes: RouteDefinition[] = [
   },
   { path: "/contact", label: "Contact", priority: 0.7, changeFrequency: "yearly" },
   { path: "/faq", label: "FAQ", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/privacy", label: "Privacy Policy", priority: 0.3, changeFrequency: "yearly" },
+  { path: "/terms", label: "Website Terms", priority: 0.3, changeFrequency: "yearly" },
 ];
+
+/** Every public page, listed in the footer directory and the sitemap. */
+export const siteDirectory = [
+  { label: "Home", href: "/" },
+  { label: "Kings & Queens", href: "/kings-and-queens" },
+  { label: "Available Kittens", href: "/kittens" },
+  { label: "Waitlist", href: "/kittens#waitlist" },
+  { label: "Past Litters", href: "/past-litters" },
+  { label: "Adoption Process", href: "/process" },
+  { label: "Health Guarantee", href: "/process#health-guarantee" },
+  { label: "Apply for a Kitten", href: "/apply" },
+  { label: "Breeding Rights", href: "/breeding-rights" },
+  { label: "Care Guides", href: "/care-guides" },
+  { label: "Reviews", href: "/reviews" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Contact", href: "/contact" },
+  { label: "Your Account", href: "/account" },
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Website Terms", href: "/terms" },
+] as const;

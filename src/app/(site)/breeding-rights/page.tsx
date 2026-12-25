@@ -223,11 +223,11 @@ export default function BreedingRightsPage() {
               </ol>
               <p className="mt-6 border-t border-stone pt-5 text-[0.875rem] leading-relaxed text-espresso-muted">
                 Questions about the contract go to{" "}
-                <a href={`mailto:${siteConfig.emails.adoptions}`} className="text-plum hover:text-plum-deep">
+                <a href={`mailto:${siteConfig.emails.adoptions}`} className="inline-link text-plum hover:text-plum-deep">
                   {siteConfig.emails.adoptions}
                 </a>
                 , not to a social media inbox.{" "}
-                <Link href="/process#health-guarantee" className="text-plum hover:text-plum-deep">
+                <Link href="/process#health-guarantee" className="inline-link text-plum hover:text-plum-deep">
                   See the pet health guarantee
                 </Link>
                 .

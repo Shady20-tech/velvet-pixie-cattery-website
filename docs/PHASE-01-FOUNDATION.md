@@ -905,3 +905,151 @@ shut.
 4. **Decide on health PDFs.** Public bucket today; signed URLs if the breeder prefers.
 5. **Backups and audit.** Supabase daily backups, and a `updated_at`/actor column on `applications` if
    the breeder wants a record of who changed a status.
+
+---
+
+# Phase 6 — Final SEO/AEO/GEO polish and the Lighthouse audit
+
+Status: **complete** · Branch: `main`
+
+Phase 6 was an audit, not a rebuild. Every claim below was measured against a production build
+(`next build && next start`), not against `next dev`.
+
+## 1. What shipped
+
+| Deliverable | Where it lives |
+| --- | --- |
+| `LocalBusiness` node (address, area served, offers, reserve action) | `src/lib/seo.ts` → `localBusinessJsonLd()`, rendered on `/` |
+| Explicit OpenGraph + Twitter images on every page | `createMetadata()` in `src/lib/seo.ts` |
+| Richer `Article` schema (image, author, publisher logo, dates) | `articleJsonLd()` + `coverImage` on `Article` |
+| Privacy policy | `src/app/(site)/privacy/page.tsx` |
+| Website terms | `src/app/(site)/terms/page.tsx` |
+| Shared legal renderer with an "on this page" rail | `src/components/legal/legal-document.tsx` |
+| Social icon buttons (TikTok, Facebook, Instagram) | `src/components/ui/social-links.tsx` |
+| Full site directory + legal row in the footer | `src/components/layout/site-footer.tsx`, `siteDirectory`/`legalNav` in `src/lib/site.ts` |
+| FAQ "where to read next" topical links | `src/app/(site)/faq/page.tsx` |
+| Repeatable SEO/AEO audit | `scripts/audit-site.mjs` (`npm run audit:site`) |
+| Repeatable Lighthouse audit with score floors | `scripts/lighthouse-audit.mjs` (`npm run audit:lighthouse`) |
+| Deployment runbook | `DEPLOYMENT.md` |
+
+## 2. The bug that mattered: `og:image` was missing on every page
+
+`src/app/opengraph-image.tsx` existed and served a 1200×630 PNG, but **no page emitted an
+`og:image` tag**. Setting `openGraph` inside a page's metadata replaces the object that the file
+convention would have injected, so the generated card was never referenced. `createMetadata()` now
+always passes `images` to both `openGraph` and `twitter`, defaulting to `/opengraph-image` and
+accepting a per-page override (a cat's photo, a guide's cover) when one exists.
+
+## 3. SEO / AEO / GEO verification
+
+`npm run audit:site` crawls every URL in `sitemap.xml` and checks: one unique `<title>`, one unique
+meta description, a self-referencing canonical, `og:title`/`og:image`, `twitter:image`, a single
+`h1`, `html lang`, alt text and intrinsic size on every image, parseable JSON-LD, no unresolved
+`[PLACEHOLDER]` text, no `noindex` page in the sitemap, and at least two inbound internal links per
+page.
+
+```
+21 pages, 47 images, 304 internal links.
+All SEO, structured-data and internal-linking checks passed.
+```
+
+Structured data per route (from the audit):
+
+| Route | JSON-LD types |
+| --- | --- |
+| every page | `Organization`, `WebSite` (root layout) + `BreadcrumbList` |
+| `/` | `LocalBusiness` → `PostalAddress`, `Offer` → `Service`, `ReserveAction` → `EntryPoint` |
+| `/faq` | `FAQPage` → `Question` → `Answer` (12 questions) |
+| `/care-guides/[slug]` | `Article` → `ImageObject`, `Organization` publisher |
+
+`LocalBusiness` deliberately carries only what is true: locality `Tampa`, region `Florida`, country
+`US`, the `hello@` inbox, `priceRange: "$$$"`, the two breed offers and the `/apply` reserve action.
+No street address, no phone number, no invented coordinates — `publishedValue()` still strips the
+unresolved registration numbers, so nothing pretends to be registered until it is.
+
+## 4. Lighthouse
+
+`npm run audit:lighthouse` (Lighthouse 12, mobile emulation, simulated slow 4G + 4× CPU):
+
+| Page | Perf | A11y | Best practices | SEO | LCP | CLS | TBT |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Home | 93 | 100 | 100 | 100 | 3.1 s | 0 | 50 ms |
+| Kings & Queens | 93 | 100 | 100 | 100 | 3.0 s | 0 | 70 ms |
+| Available Kittens | 94 | 100 | 100 | 100 | 3.0 s | 0 | 50 ms |
+| Apply | 95 | 100 | 100 | 100 | 2.8 s | 0 | 40 ms |
+| Care guide | 97 | 100 | 100 | 100 | 2.6 s | 0.026 | 50 ms |
+| FAQ | 96 | 100 | 100 | 100 | 2.7 s | 0 | 40 ms |
+| Privacy | 98 | 100 | 100 | 100 | 2.3 s | 0.023 | 40 ms |
+
+Unthrottled (`--throttling-method=provided`) the home page scores 100 with LCP 0.2 s and CLS 0. The
+remaining mobile cost is network, not JavaScript: a 200 KB HTML document plus three preloaded font
+files on a 1.6 Mbit/s pipe. Both small CLS values are webfont swap in the hero aside, not layout
+bugs.
+
+Fixes applied to get there:
+
+- **Accessible-name mismatches (all pages).** The logo link's `aria-label` did not contain its
+  visible text because "Velvet Pixie" and "Cattery" were adjacent spans with no space between them;
+  the text-size button's label omitted its visible "Aa". Both now match their visible text.
+- **Heading order (`/apply`).** `AuthGate` used `h3` directly under the page `h1`; now `h2`.
+- **Links relying on colour (`/apply`, `/breeding-rights`).** Added an `.inline-link` utility
+  (real underline at rest, WCAG 1.4.1) and applied it to every link that sits inside a sentence.
+- **Lazy images above the fold.** The two registry badges in the hero were `loading="lazy"`, which
+  made a 36 px image the LCP element; they are now eager.
+- **Oversized images.** Badges rendered at 36 px were being served at 384–3840 px; `sizes="36px"`
+  fixed the srcset.
+- **Fonts.** Cormorant Garamond was loaded at five weights in two styles. Only 400 and 500 are used,
+  and the display face no longer preloads, so body copy (the mobile LCP element) is not competing
+  with it for the first connections.
+- **Hidden menu still tabbable.** The collapsed mobile menu is animated with `max-height`, so its
+  links stayed in the tab order; it is now `inert` while closed.
+
+## 5. New pages and the copy decisions behind them
+
+`/privacy` and `/terms` are real documents, not lorem ipsum. They describe what the code actually
+does: the fields on the three public forms, the Supabase session cookie, the `vp-text-scale` local
+storage key, Vercel/Supabase/Resend/Cloudflare as the only processors, retention periods, and the
+fact that no card details ever touch the site. The terms say plainly that applying is free, that a
+kitten is reserved only by signed contract, that the contract outranks the website, and that no
+money is ever requested by DM or gift card.
+
+Both are in `routes` (so they are in `sitemap.xml`), in the footer legal row, in the footer
+directory and in the FAQ's "where to read next" block.
+
+## 6. Verification
+
+- `npm run typecheck` and `npm run lint` clean.
+- `next build` clean; `/privacy` and `/terms` prerender as static.
+- `npm run audit:site` — all checks pass, 21 pages.
+- `npm run audit:lighthouse` — every page meets the floors (perf ≥ 90, a11y/BP/SEO = 100).
+- Public smoke: `/`, `/privacy`, `/terms` all 200.
+
+### Gotchas discovered (do not regress)
+
+- **A stale `next start` will lie to you.** A server started before the last `next build` keeps
+  serving the old prerender even after `pkill -f "next start"` misses it (the process is named
+  `next-server`). Kill by PID: `for pid in $(pgrep -f next-server); do kill -9 $pid; done`, then
+  restart. Half of this phase's first "the fix did nothing" minutes were this.
+- **`openGraph` in page metadata suppresses the file-based OG image.** Always pass `images` from
+  `createMetadata()`.
+- **`label-content-name-mismatch` is about whitespace.** Two spans that read as one phrase in the
+  browser are one word to the accessibility tree unless a real space exists between them.
+- **A 36 px image can be the LCP element** if everything larger is still transparent or lazy. Check
+  which element Lighthouse names before optimising bytes.
+
+## 7. Phase 7 hand-off
+
+1. **Confirm the social URLs.** `siteConfig.socials` holds guessed handles
+   (`@velvetpixiecattery` on TikTok and Instagram, `facebook.com/velvetpixiecattery`). Replace them
+   with the breeder's real profiles or remove the entry — the footer buttons and the `sameAs` array
+   both read from that list.
+2. **Publish the real registration numbers.** `siteConfig.registrations` is still `[PLACEHOLDER]`,
+   which is why the announcement bar shows no "Reg #" and the schema omits `identifier`. Filling
+   both values is a one-line change that lights up the header, the hero and the JSON-LD at once.
+3. **Submit the sitemap** to Google Search Console and Bing Webmaster Tools, then run the Rich
+   Results Test against `/`, `/faq` and a care guide on the live domain.
+4. **Re-run the two audits after every content change**: `BASE_URL=https://www.velvetpixiecattery.com
+   npm run audit:site` and `npm run audit:lighthouse`.
+5. **Per-page social images.** `createMetadata()` accepts `image`; the cat profiles and guides could
+   pass their own photograph once real photos exist, instead of the generated card.
+6. **Follow `DEPLOYMENT.md`** for the Vercel, Supabase, Resend and Cloudflare wiring.

@@ -30,6 +30,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: article.summary,
     path: `/care-guides/${article.slug}`,
     keywords: [article.category, `${breedLabels[article.breed]} care`],
+    image: article.coverImage,
+    article: { published: article.published, updated: article.updated },
   });
 }
 
@@ -180,7 +182,9 @@ export default async function CareGuidePage({ params }: PageProps) {
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(article)) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(
+            articleJsonLd({ ...article, image: article.coverImage }),
+          ) }}
       />
       <script
         type="application/ld+json"

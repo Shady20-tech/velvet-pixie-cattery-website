@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { ScamWarnings } from "@/components/faq/scam-warnings";
 import { FaqList } from "@/components/ui/faq-list";
@@ -56,6 +57,63 @@ export default function FaqPage() {
           <Reveal delay={100}>
             <FaqList />
           </Reveal>
+        </div>
+      </section>
+
+      <section className="border-y border-stone bg-ivory/60 py-12">
+        <div className="shell">
+          <h2 className="text-[1.05rem] uppercase tracking-[0.18em] text-espresso">
+            Where to read next
+          </h2>
+          <ul className="mt-6 grid gap-px border border-stone bg-stone sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                href: "/process",
+                title: "The adoption process",
+                body: "Five steps from application to gotcha day, with the health guarantee in writing.",
+              },
+              {
+                href: "/kittens",
+                title: "Available kittens",
+                body: "Current litters, exactly as they are, and how the waitlist works.",
+              },
+              {
+                href: "/care-guides",
+                title: "Breed care guides",
+                body: "Coat, skin, ears and warmth — written from this cattery, vet-reviewed.",
+              },
+              {
+                href: "/reviews",
+                title: "Adopter reviews",
+                body: "Published with permission, from families who already have a Velvet Pixie.",
+              },
+            ].map((card) => (
+              <li key={card.href} className="bg-ivory">
+                <Link href={card.href} className="group block h-full p-5">
+                  <span className="font-display text-[1.15rem] leading-snug text-espresso transition-colors group-hover:text-plum">
+                    {card.title}
+                  </span>
+                  <span className="mt-2 block text-[0.875rem] leading-relaxed text-espresso-muted">
+                    {card.body}
+                  </span>
+                  <span className="mt-3 inline-block text-[0.75rem] uppercase tracking-[0.18em] text-gold-ink">
+                    Read →
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-[0.875rem] leading-relaxed text-espresso-muted">
+            Legal detail lives in the{" "}
+            <Link href="/privacy" className="inline-link text-plum hover:text-plum-deep">
+              privacy policy
+            </Link>{" "}
+            and the{" "}
+            <Link href="/terms" className="inline-link text-plum hover:text-plum-deep">
+              website terms
+            </Link>
+            .
+          </p>
         </div>
       </section>
 

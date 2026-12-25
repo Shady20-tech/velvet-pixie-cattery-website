@@ -63,7 +63,7 @@ export default async function ApplyPage({ searchParams }: PageProps) {
             </p>
             <p className="mt-4 border-t border-stone pt-4 text-[0.8125rem] leading-relaxed text-espresso-muted">
               Breeding rights are a separate, contracted placement.{" "}
-              <Link href="/breeding-rights" className="text-plum hover:text-plum-deep">
+              <Link href="/breeding-rights" className="inline-link text-plum hover:text-plum-deep">
                 Read the terms
               </Link>
               .

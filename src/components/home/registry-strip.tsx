@@ -78,6 +78,7 @@ export function RegistryStrip() {
                   alt=""
                   width={384}
                   height={250}
+                  sizes="36px"
                   className="h-9 w-9 shrink-0 rounded-full border border-stone object-cover"
                 />
               ) : (
