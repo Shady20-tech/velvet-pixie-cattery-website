@@ -102,8 +102,8 @@ export function SiteFooter() {
             <p className="max-w-4xl text-[0.8125rem] leading-relaxed text-ivory/80">
               <span className="uppercase tracking-[0.18em] text-ivory/85">Scam warning:</span>{" "}
               Velvet Pixie Cattery only writes from @{siteConfig.domain}. We never request deposits
-              through social media DMs, cash apps, or gift cards, and we never ship a kitten without
-              a signed contract and a video call. Verify any offer with us before sending money.
+              through social media DMs or gift cards, and we never ship a kitten without a signed
+              contract. Verify any offer with us before sending money.
             </p>
           </div>
         </div>

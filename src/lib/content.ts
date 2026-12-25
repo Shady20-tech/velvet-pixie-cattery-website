@@ -138,7 +138,7 @@ export const faqs: FaqItem[] = [
   {
     question: "How can I verify you are legitimate?",
     answer:
-      "Every message from us comes from an @velvetpixiecattery.com address. We never request deposits through social media DMs, cash apps or gift cards, and we never hand over a kitten without a signed contract and a live video call. If an offer looks unusual, email us directly before sending money.",
+      "Every message from us comes from an @velvetpixiecattery.com address. We never request deposits through social media DMs or gift cards, and we never hand over a kitten without a signed contract. If an offer looks unusual, email us directly before sending money.",
   },
 ];
 
