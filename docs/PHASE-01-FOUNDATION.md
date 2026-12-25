@@ -671,8 +671,8 @@ Seven tables, all with RLS enabled:
   `home_type`, `rating between 1 and 5`, and the five agreement booleans all have defaults of `false`.
 - Storage: `cat-media` and `health-pdfs`, both public-read / staff-write, with per-operation policies.
   Public health PDFs are a deliberate trade-off, documented in `supabase/README.md` § 6.
-- `supabase/seed.sql` holds invented staging records (clearly labelled) so mappers and pages can be
-  exercised against real Postgres.
+- **No seed data is committed.** `supabase/seed.sql` is gitignored: staging rows (invented names,
+  test results, quotes) must never reach a deployed database, so the file exists for local use only.
 
 ## 2. Read path (`src/lib/supabase/*` → `src/lib/cms.ts`)
 
@@ -785,8 +785,8 @@ the delivery path at a local stub; both default to the vendor endpoint.
 
 1. `/admin` is still a placeholder. It needs Supabase Auth (magic link), a `staff` row for the breeder,
    and three queues: applications (approve / waitlist / decline), reviews (publish), care guides (edit).
-2. Real records must replace `src/data/*` at the same time the seed is retired — the fallback exists so
-   the site never blanks, not so invented data can ship.
+2. Real records must replace `src/data/*` — the fallback exists so the site never blanks, not so
+   invented data can ship.
 3. Health PDFs: public buckets are a placeholder decision; signed URLs if records become sensitive.
 4. Rate limiting is per-instance; move to Upstash or a Supabase table before paid traffic.
 5. Formspree and Resend both need verified domains: Cloudflare Email Routing for the three inboxes,

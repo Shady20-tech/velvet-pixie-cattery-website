@@ -30,13 +30,15 @@ values ('<auth user uuid>', 'adoptions@velvetpixiecattery.com');
 Nothing is writable without a `staff` row — the service-role key bypasses RLS, a logged-in browser
 session does not.
 
-## 4. Seed or import records
+## 4. Import records
 
-`supabase/seed.sql` loads **invented** records so the pages and mappers can be exercised locally.
-Never run it against production: the health results, dates and adopter quotes in it are fictional.
+There is no seed file in this repository, deliberately: staging rows written by hand (invented names,
+birthdates, echocardiogram results, adopter quotes) must never reach a deployed database. Add records
+through the Supabase table editor or the admin surface, and only real, verified ones.
 
-Real records replace it. Until then, `src/lib/cms.ts` falls back to `src/data/` whenever Supabase is
-unconfigured, so the site renders either way.
+While Supabase is unconfigured, `src/lib/cms.ts` falls back to `src/data/`, so the site renders either
+way. If you want local staging rows for development, keep them in `supabase/seed.sql` — that path is
+gitignored.
 
 ## 5. Row-level security summary
 

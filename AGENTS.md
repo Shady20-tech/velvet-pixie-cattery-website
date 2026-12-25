@@ -69,8 +69,8 @@ lives in `docs/PHASE-01-FOUNDATION.md` — read it before starting any new phase
   status labels, and types. `litterParents`/`reviewsForLitter` are mock-only — pages compute parents
   from `getCats()` and pass them into `LitterBlock`, which no longer looks anything up itself.
 - `cats.ts`, `litters.ts` and `reviews.ts` hold **staging records** — invented names, dates, test
-  results and adopter quotes. `supabase/seed.sql` repeats the same idea for Postgres. Neither may ship
-  as real content.
+  results and adopter quotes. Neither may ship as real content, and there is no SQL seed in the repo —
+  `supabase/seed.sql` is gitignored so staging rows can never be committed.
 - `LitterStatus` gained `planned`; a planned litter renders nowhere yet by design.
 - Reviews: public reads are RLS-limited to `status = 'published'`, so the UI must not display counts of
   pending reviews. Submissions POST to `/api/reviews` and land as `pending`.
@@ -93,8 +93,8 @@ lives in `docs/PHASE-01-FOUNDATION.md` — read it before starting any new phase
 
 ### Repo layout additions
 
-- `supabase/schema.sql` (tables, RLS, buckets, triggers), `supabase/seed.sql` (invented dev data),
-  `supabase/README.md` (setup, staff row, RLS table).
+- `supabase/schema.sql` (tables, RLS, buckets, triggers) and `supabase/README.md` (setup, staff row,
+  RLS table). No seed data is committed; `supabase/seed.sql` is gitignored for local use only.
 - `src/lib/forms|email|validation|rate-limit|applications|formspree.ts` hold the delivery pipeline.
 - Location is real now: `siteConfig.location` = Tampa, Florida, surfaced in the footer, `/contact` and
   the JSON-LD `PostalAddress`.
