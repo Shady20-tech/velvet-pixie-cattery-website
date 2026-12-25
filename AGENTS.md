@@ -171,3 +171,17 @@ storage — so the site can be shown with working accounts before a project exis
 - Photo uploads do not work in demo mode: the uploader runs in the browser and cannot reach the stub.
 - `demo:build` leaves demo keys inside `.next`. Never deploy that build; `npm run build` (Vercel's
   own) has no Supabase keys and falls back to `src/data`, which is the correct production default.
+
+### Header and the account link
+
+- `AccountLink` (`src/components/layout/account-link.tsx`) sits at the end of the primary nav and in
+  the mobile drawer. Its label resolves after hydration from `GET /api/session`: "Sign in" →
+  `/account/sign-in?next=<path>`, "Account" → `/account`, "Desk" → `/admin` for staff.
+- It is a client fetch on purpose. Reading the viewer in `(site)/layout.tsx` would make every
+  marketing page dynamic; the label is the only session-dependent pixel on the site.
+- "Sign in" and "Account" are both seven characters and the link has a fixed min-width, so the swap
+  does not shift the nav and CLS stays at 0. Keep that true if you rename the labels.
+- The header is the tightest row in the build. `.shell` caps at 78rem, so from 1280 up the nav has
+  1152px minus the scrollbar at *every* width — there is no `2xl` headroom to grow into. Eight links
+  plus the CTA only fit at 0.72rem type, 12px gaps and a `px-3.5` CTA. Measure at 1280 before adding
+  another link; the logo collides with "Home" the moment it overflows.

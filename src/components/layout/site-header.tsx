@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { AccountLink } from "@/components/layout/account-link";
 import { Logo } from "@/components/ui/logo";
 import { mainNav, siteConfig } from "@/lib/site";
 
@@ -59,7 +60,7 @@ export function SiteHeader() {
           <Logo priority />
         </div>
 
-        <nav aria-label="Primary" className="hidden items-center gap-4 2xl:gap-5 xl:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-3 xl:flex">
           {mainNav.map((item) => {
             const active = isActive(pathname, item.href);
             return (
@@ -68,7 +69,7 @@ export function SiteHeader() {
                 href={item.href}
                 data-active={active}
                 aria-current={active ? "page" : undefined}
-                className={`link-underline whitespace-nowrap text-[0.75rem] font-semibold uppercase tracking-[0.1em] transition-colors duration-300 ${
+                className={`link-underline whitespace-nowrap text-[0.72rem] font-semibold uppercase tracking-[0.08em] transition-colors duration-300 ${
                   active ? "text-plum" : "text-espresso-soft hover:text-plum"
                 }`}
               >
@@ -76,12 +77,14 @@ export function SiteHeader() {
               </Link>
             );
           })}
+          <span aria-hidden="true" className="hidden h-4 w-px bg-stone-deep 2xl:block" />
+          <AccountLink />
         </nav>
 
         <div className="flex items-center gap-3">
           <Link
             href="/apply"
-            className="hidden items-center gap-2 whitespace-nowrap rounded-[2px] bg-plum px-5 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-ivory transition-colors duration-300 hover:bg-plum-deep md:inline-flex"
+            className="hidden items-center gap-2 whitespace-nowrap rounded-[2px] bg-plum px-3.5 py-3 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-ivory transition-colors duration-300 hover:bg-plum-deep md:inline-flex"
           >
             Apply for a Kitten
           </Link>
@@ -145,6 +148,7 @@ export function SiteHeader() {
             >
               Apply for a Kitten
             </Link>
+            <AccountLink variant="drawer" />
             <div className="text-[0.8125rem] leading-relaxed text-espresso-muted">
               <p className="uppercase tracking-[0.2em]">Adoptions</p>
               <a
