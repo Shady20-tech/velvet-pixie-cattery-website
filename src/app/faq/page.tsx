@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { ScamWarnings } from "@/components/faq/scam-warnings";
 import { FaqList } from "@/components/ui/faq-list";
 import { PageCta } from "@/components/ui/page-cta";
 import { PageIntro } from "@/components/ui/page-intro";
@@ -32,7 +33,7 @@ export default function FaqPage() {
           <Reveal className="lg:sticky lg:top-28 lg:self-start">
             <p className="eyebrow">Direct answers</p>
             <h2 className="mt-4 text-[clamp(1.7rem,3vw,2.4rem)] leading-[1.1] text-espresso">
-              Nine questions we are asked most.
+              {faqs.length} questions we are asked most.
             </h2>
             <p className="mt-5 text-[1rem] leading-relaxed text-espresso-muted">
               We would rather over-explain than have an adopter surprised later. Nothing here is a
@@ -57,6 +58,8 @@ export default function FaqPage() {
           </Reveal>
         </div>
       </section>
+
+      <ScamWarnings />
 
       <PageCta
         title="Everything answered? Start the application."

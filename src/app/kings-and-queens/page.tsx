@@ -1,53 +1,78 @@
 import type { Metadata } from "next";
 
-import { MediaFrame } from "@/components/ui/media-frame";
+import {
+  FilterTabs,
+  filterCats,
+  parseCatFilter,
+  type CatFilter,
+} from "@/components/cattery/filter-tabs";
+import { ParentCard } from "@/components/cattery/parent-card";
 import { RegistryBadge } from "@/components/ui/ornament";
 import { PageCta } from "@/components/ui/page-cta";
 import { PageIntro } from "@/components/ui/page-intro";
-import { PhaseNote } from "@/components/ui/phase-note";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { cats } from "@/data";
 import { createMetadata } from "@/lib/seo";
 import { publishedValue, siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = createMetadata({
   title: "Kings & Queens",
   description:
-    "Meet the Devon Rex and Sphynx kings and queens behind Velvet Pixie Cattery — pedigrees, cardiac screenings, genetic panels and temperament notes for every breeding cat.",
+    "Meet the Devon Rex and Sphynx kings and queens behind Velvet Pixie Cattery — pedigrees, cardiac screenings, DNA panels and temperament notes for every breeding cat.",
   path: "/kings-and-queens",
 });
 
-const parents = [
-  { name: "King — name pending", breed: "Devon Rex", role: "Stud", tests: "Cardiac + DNA panels" },
-  { name: "Queen — name pending", breed: "Devon Rex", role: "Dam", tests: "Cardiac + DNA panels" },
-  { name: "King — name pending", breed: "Sphynx", role: "Stud", tests: "Cardiac + DNA panels" },
-  { name: "Queen — name pending", breed: "Sphynx", role: "Dam", tests: "Cardiac + DNA panels" },
-];
+export const revalidate = 86400;
+
+const counts: Record<CatFilter, number> = {
+  all: cats.length,
+  "devon-rex": cats.filter((cat) => cat.breed === "devon-rex").length,
+  sphynx: cats.filter((cat) => cat.breed === "sphynx").length,
+  kings: cats.filter((cat) => cat.role === "stud").length,
+  queens: cats.filter((cat) => cat.role === "dam").length,
+};
+
+const filterLabels: Record<CatFilter, string> = {
+  all: "All breeding cats",
+  "devon-rex": "Devon Rex",
+  sphynx: "Sphynx",
+  kings: "Kings",
+  queens: "Queens",
+};
 
 const screening = [
   {
     title: "Cardiac ultrasound",
     detail:
-      "Every breeding cat is scanned by a cardiologist and re-screened on a schedule. Results are filed and shared with approved adopters.",
+      "Every breeding cat is scanned by a cardiologist and re-screened annually. The read, the measurements and the date are filed and shared with approved adopters.",
   },
   {
     title: "Breed DNA panels",
     detail:
-      "Devon Rex lines are tested for pyruvate kinase deficiency, hypokalemia and HCM-linked variants. Sphynx lines are tested for HCM-linked variants.",
+      "Devon Rex lines are tested for CMS, PKD and pyruvate kinase deficiency. Sphynx lines are tested for CMS and PKD, with HCM-linked variants checked where a test exists.",
   },
   {
     title: "Infectious disease",
     detail:
-      "FeLV / FIV testing before any cat enters the breeding program, with records available on request.",
+      "FeLV / FIV testing before any cat enters the breeding program, repeated after any gap in the program, with records available on request.",
   },
   {
     title: "Temperament & structure",
     detail:
-      "Health is not only clinical. Cats are assessed for handling, sociability and structure before they are bred.",
+      "Health is not only clinical. Cats are assessed for handling, sociability and structure before they are bred — and retired early if they stop enjoying it.",
   },
 ];
 
-export default function KingsAndQueensPage() {
+type PageProps = {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+};
+
+export default async function KingsAndQueensPage({ searchParams }: PageProps) {
+  const params = await searchParams;
+  const active = parseCatFilter(params.filter);
+  const visible = filterCats(cats, active);
+
   return (
     <>
       <PageIntro
@@ -56,56 +81,48 @@ export default function KingsAndQueensPage() {
         eyebrow="The cattery"
         breadcrumb="Home"
         title="Kings &amp; Queens"
-        lead="The cats behind every litter. Each profile will carry their pedigree, registration, health screening dates and an honest temperament note — because you should know exactly what you are bringing home."
+        lead="The cats behind every litter. Each profile carries the registered name, pedigree, screening dates and an honest temperament note — because you should know exactly what you are bringing home."
         aside={
           <div className="flex flex-wrap gap-3">
-            <RegistryBadge registry="TICA" registration={publishedValue(siteConfig.registrations.tica)} />
-            <RegistryBadge registry="CFA" registration={publishedValue(siteConfig.registrations.cfa)} />
+            <RegistryBadge
+              registry="TICA"
+              registration={publishedValue(siteConfig.registrations.tica)}
+            />
+            <RegistryBadge
+              registry="CFA"
+              registration={publishedValue(siteConfig.registrations.cfa)}
+            />
           </div>
         }
       />
 
-      <section className="py-16 sm:py-20">
-        <div className="shell">
-          <SectionHeading
-            eyebrow="Breeding cats"
-            title="Profiles in preparation"
-            lead="Names, photos and screening dates are published only once verified. Placeholder profiles are labelled as such rather than dressed up as finished pages."
-          />
+      <FilterTabs active={active} counts={counts} />
 
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {parents.map((parent, index) => (
-              <Reveal key={`${parent.breed}-${parent.role}`} delay={index * 80}>
-                <article className="flex h-full flex-col border border-stone bg-ivory">
-                  <MediaFrame label={`${parent.breed} ${parent.role}`} aspect="portrait" tone="plum" />
-                  <div className="flex flex-1 flex-col p-5">
-                    <span className="text-[0.8125rem] uppercase tracking-[0.22em] text-gold-ink">
-                      {parent.role}
-                    </span>
-                    <h3 className="mt-2 text-[1.25rem] leading-snug text-espresso">{parent.name}</h3>
-                    <p className="mt-1 text-[0.9375rem] text-espresso-muted">{parent.breed}</p>
-                    <p className="mt-4 border-t border-stone pt-3 text-[0.8125rem] uppercase tracking-[0.14em] text-espresso-muted">
-                      {parent.tests}
-                    </p>
-                  </div>
-                </article>
+      <section className="py-14 sm:py-16">
+        <div className="shell">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <h2 className="text-[clamp(1.4rem,2.4vw,1.9rem)] leading-tight text-espresso">
+              {filterLabels[active]}
+              <span className="ml-3 align-middle text-[0.875rem] uppercase tracking-[0.16em] text-espresso-muted">
+                {visible.length} {visible.length === 1 ? "cat" : "cats"}
+              </span>
+            </h2>
+            <p className="text-[0.8125rem] uppercase tracking-[0.16em] text-espresso-muted">
+              Health-tested · Registered · Home-raised
+            </p>
+          </div>
+
+          <div className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {visible.map((cat, index) => (
+              <Reveal key={cat.slug} delay={(index % 3) * 70}>
+                <ParentCard cat={cat} index={index} />
               </Reveal>
             ))}
           </div>
-
-          <PhaseNote
-            phase="Phase 2 · Profiles"
-            title="Parent profiles go live with verified records"
-            className="mt-12"
-          >
-            Each profile will include registered name, colour and pattern, pedigree link, cardiac
-            scan date, DNA panel results, titles and a short temperament note. Photography of our
-            own cats replaces the placeholder plates.
-          </PhaseNote>
         </div>
       </section>
 
-      <section className="border-y border-stone bg-alabaster/40 py-16 sm:py-20">
+      <section className="border-y border-stone bg-sand/60 py-16 sm:py-20">
         <div className="shell">
           <SectionHeading
             eyebrow="Health screening"

@@ -22,7 +22,12 @@ const contractTerms = [
   {
     title: "Indoor home, for life",
     detail:
-      "Our cats are placed as indoor companions. Declawing, outdoor free-roaming and rehoming without our knowledge are contract breaches.",
+      "Our cats are placed as indoor companions. Outdoor free-roaming exposes a cat with no coat or no road sense to risks we will not sign off on.",
+  },
+  {
+    title: "No declaw, ever",
+    detail:
+      "Declawing is an amputation, not a manicure. It is a breach of contract, and we will take the cat back rather than leave it declawed in place.",
   },
   {
     title: "Spay / neuter at six months",
@@ -61,7 +66,7 @@ export default function ProcessPage() {
               </div>
               <div className="flex justify-between gap-4 border-b border-stone pb-3">
                 <dt className="text-espresso-muted">Go-home age</dt>
-                <dd className="text-espresso">12–14 weeks</dd>
+                <dd className="text-espresso">12–16 weeks</dd>
               </div>
               <div className="flex justify-between gap-4 border-b border-stone pb-3">
                 <dt className="text-espresso-muted">Spay / neuter proof</dt>
@@ -111,6 +116,50 @@ export default function ProcessPage() {
         </div>
       </section>
 
+      <section className="py-16 sm:py-20 lg:py-24">
+        <div className="shell">
+          <SectionHeading
+            eyebrow="How we raise them"
+            title={
+              <>
+                In the house, under <em className="italic text-plum">foot</em>.
+              </>
+            }
+            lead="Not a nursery block, not a cage room, not a shed at the end of the garden. Our litters are raised in the middle of family life, because that is the only way to produce a cat that expects one."
+          />
+
+          <div className="mt-12 grid gap-px bg-stone md:grid-cols-3">
+            {[
+              {
+                title: "The living room, not a pen",
+                detail:
+                  "Kittens meet the vacuum, the doorbell, visitors and the household dogs from three weeks old. The sounds that frighten an under-socialised cat are simply background noise to ours.",
+              },
+              {
+                title: "Handled daily, by everyone",
+                detail:
+                  "Nails, ears, mouths and paws are touched every day from the first fortnight, so grooming and vet visits are not a novelty later. Our own children are part of that handling.",
+              },
+              {
+                title: "12–16 weeks before they leave",
+                detail:
+                  "Kittens stay with their mother and littermates past twelve weeks — longer when the litter is small, later-born or needs watching. No kitten leaves early to fit a date.",
+              },
+            ].map((item, index) => (
+              <Reveal key={item.title} delay={index * 80} className="bg-ivory p-7 sm:p-8">
+                <span className="font-display text-[0.8125rem] tracking-[0.3em] text-gold-ink">
+                  0{index + 1}
+                </span>
+                <h3 className="mt-3 text-[1.25rem] leading-snug text-espresso">{item.title}</h3>
+                <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-espresso-muted">
+                  {item.detail}
+                </p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="border-y border-stone bg-sand/60 py-16 sm:py-20">
         <div className="shell grid gap-12 lg:grid-cols-2 lg:gap-20">
           <Reveal>
@@ -144,7 +193,7 @@ export default function ProcessPage() {
           <Reveal delay={100}>
             <SectionHeading
               eyebrow="Contract"
-              title="The four terms we never bend"
+              title="The five terms we never bend"
               lead="These exist to protect the cat, not the breeder's convenience."
             />
             <div className="mt-8 space-y-6">
@@ -161,6 +210,63 @@ export default function ProcessPage() {
               ))}
             </div>
           </Reveal>
+        </div>
+      </section>
+
+      <section id="travel" className="scroll-mt-28 bg-mauve/40 py-16 sm:py-20">
+        <div className="shell">
+          <SectionHeading
+            eyebrow="Pickup & travel"
+            title={
+              <>
+                Two ways home. <em className="italic text-plum">Never cargo.</em>
+              </>
+            }
+            lead="A kitten is not freight. We either hand you the cat in person or put them in the cabin with a flight nanny who does nothing else that day."
+          />
+
+          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+            <Reveal className="border border-stone bg-ivory p-7 sm:p-8">
+              <p className="text-[0.75rem] uppercase tracking-[0.2em] text-gold-ink">Option one</p>
+              <h3 className="mt-3 text-[1.5rem] leading-tight text-espresso">Local pickup</h3>
+              <p className="mt-3 text-[0.9375rem] leading-relaxed text-espresso-muted">
+                The default, and the calmest option for the cat. You come to us, spend an hour with
+                the litter and the parents, read the paperwork, and take your kitten home in a
+                carrier with a familiar blanket.
+              </p>
+              <ul className="mt-5 grid gap-2 text-[0.9375rem] text-espresso-soft">
+                <li>Time with the mother and littermates before you leave</li>
+                <li>Records, contract and go-home kit handed over in person</li>
+                <li>No travel cost beyond your own journey</li>
+              </ul>
+            </Reveal>
+
+            <Reveal delay={90} className="border border-stone bg-ivory p-7 sm:p-8">
+              <p className="text-[0.75rem] uppercase tracking-[0.2em] text-gold-ink">Option two</p>
+              <h3 className="mt-3 text-[1.5rem] leading-tight text-espresso">In-cabin flight nanny</h3>
+              <p className="mt-3 text-[0.9375rem] leading-relaxed text-espresso-muted">
+                For families who cannot travel. A professional nanny carries the kitten in the cabin,
+                in a soft carrier at their feet, and hands them to you at your airport. Door-to-door
+                where the nanny allows it.
+              </p>
+              <ul className="mt-5 grid gap-2 text-[0.9375rem] text-espresso-soft">
+                <li>Booked only with a nanny we have used before</li>
+                <li>Quoted separately and paid to the provider, not to us</li>
+                <li>Video call before boarding and on arrival</li>
+              </ul>
+            </Reveal>
+          </div>
+
+          <div className="mt-6 flex flex-col gap-3 border-l-2 border-rose-ink bg-blush/50 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-2xl text-[0.9375rem] leading-relaxed text-espresso-soft">
+              <span className="uppercase tracking-[0.16em] text-espresso">No cargo, no exceptions.</span>{" "}
+              We do not ship a kitten as freight, and we will not release one to a transport company
+              we cannot speak to directly.
+            </p>
+            <ButtonLink href={`mailto:${siteConfig.emails.hello}`} variant="outline">
+              Ask about travel
+            </ButtonLink>
+          </div>
         </div>
       </section>
 

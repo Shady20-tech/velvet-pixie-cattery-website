@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 
+import { LitterBlock } from "@/components/kittens/litter-block";
 import { ButtonLink } from "@/components/ui/button-link";
-import { MediaFrame } from "@/components/ui/media-frame";
 import { PageCta } from "@/components/ui/page-cta";
 import { PageIntro } from "@/components/ui/page-intro";
-import { PhaseNote } from "@/components/ui/phase-note";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { availableKittenCount, nurseryLitters } from "@/data";
 import { adoptionIncludes } from "@/lib/content";
 import { createMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
@@ -14,9 +14,11 @@ import { siteConfig } from "@/lib/site";
 export const metadata: Metadata = createMetadata({
   title: "Available Kittens & Waitlist",
   description:
-    "Current Devon Rex and Sphynx kittens available at Velvet Pixie Cattery, plus how the reservation waitlist works, what each kitten leaves with, and how to apply.",
+    "Current Devon Rex and Sphynx litters at Velvet Pixie Cattery — exact birthdates, parents, and every kitten's status. Apply or join the waitlist for the next litter.",
   path: "/kittens",
 });
+
+export const revalidate = 3600;
 
 const waitlistSteps = [
   {
@@ -45,7 +47,25 @@ const waitlistSteps = [
   },
 ];
 
+const statusGlossary = [
+  {
+    status: "Available",
+    detail: "Open to applications. The Reserve / Apply button starts an application for that kitten.",
+  },
+  {
+    status: "Under evaluation",
+    detail:
+      "Still with us for a health or weight check. Applications are noted but no reservation is taken.",
+  },
+  {
+    status: "Reserved",
+    detail: "A family has signed. Ask about the waitlist for the next litter.",
+  },
+];
+
 export default function KittensPage() {
+  const litterWord = nurseryLitters.length === 1 ? "litter" : "litters";
+
   return (
     <>
       <PageIntro
@@ -54,77 +74,59 @@ export default function KittensPage() {
         eyebrow="Available kittens"
         breadcrumb="Home"
         title="Available kittens &amp; the waitlist"
-        lead="A litter is published here only when it is confirmed, thriving and photographed. Until then, the waitlist is the honest answer — and it is open."
+        lead="A litter is published here only when it is confirmed, thriving and photographed. Every kitten below carries an honest status — including the ones that are not available."
         aside={
           <div className="border border-champagne/50 bg-ivory p-5">
             <p className="text-[0.8125rem] uppercase tracking-[0.22em] text-espresso-muted">
               Current status
             </p>
             <p className="mt-2 font-display text-[1.6rem] leading-tight text-espresso">
-              No kittens available
+              {availableKittenCount > 0
+                ? `${availableKittenCount} kitten${availableKittenCount === 1 ? "" : "s"} available`
+                : "No kittens available"}
             </p>
             <p className="mt-2 text-[0.9375rem] leading-relaxed text-espresso-muted">
-              Waitlist open · applications reviewed weekly
+              {nurseryLitters.length} {litterWord} in the nursery · waitlist open
             </p>
           </div>
         }
       />
 
-      <section className="py-16 sm:py-20">
-        <div className="shell grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-16">
-          <Reveal>
-            <div className="border border-stone bg-ivory p-8 sm:p-10">
-              <span className="inline-flex items-center gap-2 border border-champagne/50 px-3 py-1.5 text-[0.8125rem] uppercase tracking-[0.22em] text-plum">
-                <span
-                  aria-hidden="true"
-                  className="h-1.5 w-1.5 animate-soft-pulse rounded-full bg-plum"
-                />
-                Waitlist open
-              </span>
-              <h2 className="mt-6 text-[clamp(1.7rem,3vw,2.4rem)] leading-[1.1] text-espresso">
-                Nothing available today — which is exactly how we prefer it.
-              </h2>
-              <p className="mt-5 max-w-xl text-[1rem] leading-relaxed text-espresso-muted">
-                We do not list kittens before they are stable, and we never list more kittens than
-                we can raise well. When a litter arrives, available kittens appear here with photos,
-                sex, colour, temperament notes and status: available, on hold, or reserved.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <ButtonLink href="/apply">Apply for the waitlist</ButtonLink>
-                <ButtonLink href="/process" variant="outline">
-                  How adoption works
-                </ButtonLink>
+      <section className="py-14 sm:py-16">
+        <div className="shell">
+          <SectionHeading
+            eyebrow="In the nursery"
+            title={
+              <>
+                Current litters, <em className="italic text-plum">exactly as they are</em>.
+              </>
+            }
+            lead="Dates, parents and statuses are updated as things change. If a kitten says under evaluation, that is the truth of it — we will not take a reservation on a kitten we are still watching."
+          />
+
+          <div className="mt-10 grid gap-10">
+            {nurseryLitters.map((litter) => (
+              <Reveal key={litter.id}>
+                <LitterBlock litter={litter} variant="nursery" />
+              </Reveal>
+            ))}
+          </div>
+
+          <div className="mt-10 grid gap-px border border-stone bg-stone sm:grid-cols-3">
+            {statusGlossary.map((item) => (
+              <div key={item.status} className="bg-ivory p-5">
+                <p className="text-[0.75rem] uppercase tracking-[0.18em] text-gold-ink">{item.status}</p>
+                <p className="mt-2 text-[0.875rem] leading-relaxed text-espresso-muted">{item.detail}</p>
               </div>
-            </div>
-
-            <PhaseNote phase="Phase 4 · Live listings" title="Kitten listings will be database-driven" className="mt-8">
-              Availability, status and photos will be managed from the cattery admin area and
-              rendered from Supabase, so this page always reflects the true state of the nursery —
-              never a stale marketing list.
-            </PhaseNote>
-          </Reveal>
-
-          <Reveal delay={100} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
-            <MediaFrame label="Kitten portrait" aspect="square" tone="champagne" />
-            <div className="border border-stone bg-alabaster/50 p-7">
-              <h3 className="text-[1.15rem] text-espresso">Every kitten leaves with</h3>
-              <ul className="mt-4 space-y-2.5">
-                {adoptionIncludes.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-[0.9375rem] text-espresso-soft">
-                    <span
-                      aria-hidden="true"
-                      className="mt-1.5 h-1 w-1 shrink-0 rotate-45 bg-champagne"
-                    />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section id="waitlist" className="scroll-mt-28 border-y border-stone bg-mauve/60 py-16 sm:py-20">
+      <section
+        id="waitlist"
+        className="scroll-mt-28 border-y border-stone bg-mauve/60 py-16 sm:py-20"
+      >
         <div className="shell">
           <SectionHeading
             eyebrow="The waitlist"
@@ -134,6 +136,7 @@ export default function KittensPage() {
               </>
             }
             lead="Four steps from first email to a reserved kitten. No fee to apply, no pressure to commit, and a clear point at which money enters the conversation."
+            action={<ButtonLink href="/apply">Join the waitlist</ButtonLink>}
           />
           <ol className="mt-12 grid gap-px bg-stone sm:grid-cols-2 lg:grid-cols-4">
             {waitlistSteps.map((step, index) => (
@@ -148,6 +151,35 @@ export default function KittensPage() {
               </Reveal>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="py-16 sm:py-20">
+        <div className="shell grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-16">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Included"
+              title="Every kitten leaves with"
+              lead="No hidden extras, no upsells. This is what travels home in the folder and the bag."
+            />
+          </Reveal>
+          <Reveal delay={80}>
+            <ul className="grid gap-px border border-stone bg-stone sm:grid-cols-2">
+              {adoptionIncludes.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-3 bg-ivory px-5 py-4 text-[0.9375rem] leading-relaxed text-espresso-soft"
+                >
+                  <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rotate-45 bg-champagne" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-[0.875rem] leading-relaxed text-espresso-muted">
+              Go-home age is 12–16 weeks depending on the litter. We do not release a kitten
+              early to fit a holiday.
+            </p>
+          </Reveal>
         </div>
       </section>
 

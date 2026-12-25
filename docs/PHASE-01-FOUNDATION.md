@@ -538,3 +538,106 @@ omitted from the schema entirely. No page contains the string `PLACEHOLDER` any 
 
 The figure under the homepage hero no longer carries the "our breeder at home" caption. The photo
 stands on its own inside its champagne frame.
+
+---
+
+# Phase 3 — Core pages, typed data layer & moderation states
+
+Status: **complete**
+
+## 1. What shipped
+
+| Route | File | Notes |
+| --- | --- | --- |
+| `/kings-and-queens` | `src/app/kings-and-queens/page.tsx` | Filter tabs (All / Devon Rex / Sphynx / Kings / Queens) driven by `?filter=`, counts per tab, six parent cards |
+| `/kings-and-queens/[slug]` | `src/app/kings-and-queens/[slug]/page.tsx` | Registered name, call name, breed, birthdate, colour, gallery, traits, pedigree tree, HCM / FeLV-FIV / DNA record, sample-PDF link, litters from the line |
+| `/kittens` | `src/app/kittens/page.tsx` | Nursery litters with exact birthdates and parent links, per-kitten status, Reserve / Apply → `/apply?kitten=<slug>`, status glossary, waitlist |
+| `/past-litters` | `src/app/past-litters/page.tsx` | Archived litters with dates, pairings, kittens, and links to the reviews they produced |
+| `/process` | `src/app/process/page.tsx` | Added "how we raise them", the five contract terms (indoor, no declaw, spay/neuter, return, written first), pickup vs in-cabin nanny, no-cargo rule |
+| `/reviews` | `src/app/reviews/page.tsx` | Published photo/video review grid plus a submission form that only ever says "submitted" |
+| `/faq` | `src/app/faq/page.tsx` | 12 questions (added allergies, breeding rights, realistic waitlist) and a deep `ScamWarnings` band before the CTA |
+| `/care-guides` | `src/app/care-guides/page.tsx` | Two published guides, six "in preparation" topics, breed chooser wired to the real articles |
+| `/care-guides/[slug]` | `src/app/care-guides/[slug]/page.tsx` | Full article with sticky contents, takeaways, editorial body renderer, read-next card |
+| `/apply` | `src/app/apply/page.tsx` | Reads `?kitten=`, shows the kitten, litter, birthdate, parents and status above the form and prefills the field |
+
+Home page previews were repointed at the same data: `parents-preview.tsx` now renders `cats` and
+`testimonials-preview.tsx` renders `publishedReviews`, so the homepage can no longer drift from the
+profiles it links to.
+
+## 2. The data layer (`src/data/`)
+
+```
+src/data/
+├── types.ts        Cat, HealthTest, Pedigree, Litter, Kitten, Review, Article
+├── cats.ts         6 breeding cats (3 Devon Rex, 3 Sphynx; 3 kings, 3 queens)
+├── litters.ts      2 nursery litters, 3 archived litters
+├── reviews.ts      6 published, 2 pending
+├── care-guides.ts  2 full articles, 6 planned topics
+└── index.ts        selectors + formatters (formatDate, ageFrom, getCat, getKitten, litterParents …)
+```
+
+Everything is exported as typed arrays, and pages only touch data through `src/data/index.ts`. Phase 4
+swaps those arrays for Supabase queries behind the same selectors — no page or component needs to
+change if the query functions keep their signatures.
+
+`revalidate` is set on the pages that show ages or availability: 1 day for cat profiles and
+`/kings-and-queens`, 1 hour for `/kittens`.
+
+## 3. Filters, statuses and the apply hand-off
+
+- Filters are links, not JavaScript state: `/kings-and-queens?filter=queens`. They work without JS,
+  are shareable, and each one is a real server render. The cost is that the index page is dynamic
+  (`ƒ` in the build output) rather than prerendered.
+- Kitten status is a closed union — `available | under-evaluation | reserved | home`. Only
+  `available` gets the Reserve / Apply button; the other states explain themselves in the card.
+- `/apply?kitten=<slug>` resolves the slug server-side. An unknown slug simply falls through to the
+  plain form. A kitten that is not available can still be applied for; the copy says the application
+  will be considered for the next litter from the same pairing.
+
+## 4. Reviews are a queue, not a wall
+
+`Review.status` is `published | pending`. The reviews page renders `publishedReviews` only; pending
+records exist in the data with no public surface. The form is a client component with local state:
+on submit it swaps to a "Thank you — your review is with us" panel and never claims to have stored
+anything, because nothing is stored yet.
+
+**Moderation UI:** the admin dashboard was deleted in Phase 2.8 at the owner's request, so there is
+no screen for approving or declining yet. The data model is ready for it — approving a review means
+flipping `status` to `published`, and `pendingCount` is already computed on `/reviews`. Phase 5 should
+rebuild `/admin` (noindex) with a reviews directory reading this field. Until then, moderation is a
+manual edit in `src/data/reviews.ts`.
+
+## 5. Not a shop, still
+
+No "buy", "add to cart", "shop" or checkout language anywhere. The only transactional verbs are
+Reserve, Apply and Join the waitlist. Availability is a status, not a price tag — pricing stays in the
+application packet.
+
+## 6. SEO / AEO
+
+- `FAQPage` JSON-LD now covers all 12 questions (the page and the schema share one array).
+- `Article` JSON-LD on every care guide via `articleJsonLd()` in `src/lib/seo.ts`.
+- `BreadcrumbList` on cat profiles and articles, built explicitly with three levels.
+- `sitemap.ts` appends the six cat profiles and the two articles to the static route list: 18 URLs.
+- Cat profiles are indexable pages with unique metadata (`generateMetadata`), not client-rendered.
+
+## 7. Sample data — replace before launch
+
+`cats.ts`, `litters.ts`, `reviews.ts` contain **invented** records: names, birthdates, echocardiogram
+dates, DNA results and adopter quotes. They exist so the pages can be built and reviewed. Nothing in
+them may go live: publication of a fabricated HCM result or adopter quote would be a real
+misrepresentation. Phase 4 imports the real records; until then, this is staging data.
+
+## 8. Verification
+
+`tsc --noEmit` clean · `eslint .` clean · `next build` clean, 24 pages generated (18 routes + 6 SSG
+detail pages + icons + OG image). Screens checked at 1440 px with headless Chromium.
+
+## 9. Phase 4 hand-off
+
+1. Supabase tables: `cats`, `health_tests`, `pedigrees`, `litters`, `kittens`, `reviews`, `articles`.
+2. Keep `src/data/index.ts` selectors as the seam; replace the array reads with query functions.
+3. Reviews need `status` plus `approved_at` and `approved_by`; the submission form needs a POST route.
+4. `/apply` needs the same treatment: real POST, Resend confirmation to `adoptions@`.
+5. Rebuild `/admin` with the reviews queue first, since it is the only moderation surface the data
+   already expects.

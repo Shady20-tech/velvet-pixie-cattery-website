@@ -160,3 +160,34 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
     })),
   };
 }
+
+export function articleJsonLd(article: {
+  slug: string;
+  title: string;
+  summary: string;
+  category: string;
+  published: string;
+  updated: string;
+}) {
+  const url = absoluteUrl(`/care-guides/${article.slug}`);
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.summary,
+    articleSection: article.category,
+    datePublished: article.published,
+    dateModified: article.updated,
+    inLanguage: "en-US",
+    isAccessibleForFree: true,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    author: {
+      "@type": "Organization",
+      name: siteConfig.name,
+      url: siteConfig.url,
+    },
+    publisher: { "@id": organizationId },
+    about: { "@type": "Thing", name: "Cat care" },
+  };
+}

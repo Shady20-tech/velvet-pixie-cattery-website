@@ -85,7 +85,7 @@ export const processSteps: ProcessStep[] = [
     title: "Gotcha day",
     summary: "In-person pickup or a flight nanny, with a health record and a go-home kit.",
     detail:
-      "Kittens leave at 12–14 weeks with vaccines, deworming, microchip, a vet check and their registration paperwork.",
+      "Kittens leave at 12–16 weeks with vaccines, deworming, microchip, a vet check and their registration paperwork.",
   },
 ];
 
@@ -118,7 +118,7 @@ export const faqs: FaqItem[] = [
   {
     question: "At what age do kittens go home?",
     answer:
-      "Never before 12 weeks, and usually between 12 and 14 weeks. By then kittens are vaccinated, dewormed, microchipped, litter trained and well past the fragile early weeks. Spay or neuter proof is due at six months under the adoption contract.",
+      "Never before 12 weeks, and usually between 12 and 16 weeks. By then kittens are vaccinated, dewormed, microchipped, litter trained and well past the fragile early weeks. Spay or neuter proof is due at six months under the adoption contract.",
   },
   {
     question: "How does the waitlist work?",
@@ -136,75 +136,24 @@ export const faqs: FaqItem[] = [
       "Our contract requires that the cat comes back to us rather than being rehomed or surrendered elsewhere. We support our cats for life, and we will always take one of our own back.",
   },
   {
+    question: "Are Devon Rex and Sphynx good for people with allergies?",
+    answer:
+      "Better than most breeds, but not hypoallergenic — no cat is. Devon Rex have a thin, low-shedding coat and Sphynx have almost none, so less of the protein that triggers reactions ends up on furniture and in the air. Many allergy households do well with these breeds; some do not. Spend time with an adult cat of the breed before you apply, and never rely on a kitten visit alone.",
+  },
+  {
+    question: "Can I breed from my kitten?",
+    answer:
+      "No. Every kitten is placed as a pet on a no-breeding contract, and registration papers are transferred with that restriction. Breeding rights are only ever discussed in advance, in writing, with an experienced breeder, and are not available on a standard placement. If breeding is your plan, say so in your application and we will be direct about whether it is possible.",
+  },
+  {
+    question: "How long is the waitlist, realistically?",
+    answer:
+      "Between six and eighteen months for most families, depending on breed, colour and how flexible you are on timing. We place one or two litters a year, not ten. If you need a kitten in eight weeks, we are the wrong cattery and we would rather say so on day one than hold your deposit for a year.",
+  },
+  {
     question: "How can I verify you are legitimate?",
     answer:
       "Every message from us comes from an @velvetpixiecattery.com address. We never request deposits through social media DMs or gift cards, and we never hand over a kitten without a signed contract. If an offer looks unusual, email us directly before sending money.",
-  },
-];
-
-export type CareGuide = {
-  title: string;
-  category: string;
-  summary: string;
-  readTime: string;
-};
-
-export const careGuides: CareGuide[] = [
-  {
-    title: "Bathing a Sphynx without a battle",
-    category: "Sphynx care",
-    summary:
-      "Oils build up on hairless skin. A weekly routine — warm water, a gentle cleanser, a warm towel — keeps skin healthy and ears clean.",
-    readTime: "6 min",
-  },
-  {
-    title: "Devon Rex ears: the weekly five minutes",
-    category: "Devon Rex care",
-    summary:
-      "Large ears trap wax. Here is the calm, treat-first method we use from kittenhood so ear cleaning never becomes a wrestling match.",
-    readTime: "4 min",
-  },
-  {
-    title: "Feeding a high-energy, low-body-fat cat",
-    category: "Nutrition",
-    summary:
-      "Sphynx and Devon Rex run hot. We cover portioning, moisture-rich food, and how to read body condition instead of the scale alone.",
-    readTime: "8 min",
-  },
-  {
-    title: "Keeping a hairless cat warm in winter",
-    category: "Home setup",
-    summary:
-      "Heated beds, sweater fit, draft-free corners and safe heat sources — plus what to avoid when the house gets cold.",
-    readTime: "5 min",
-  },
-  {
-    title: "Kitten-proofing a small apartment",
-    category: "Home setup",
-    summary:
-      "Vertical space, window safety, plants to remove and the three zones every kitten needs in a compact home.",
-    readTime: "7 min",
-  },
-  {
-    title: "HCM in plain language",
-    category: "Health",
-    summary:
-      "What a cardiac screening actually measures, why a clear scan is not a lifetime guarantee, and the questions to ask your vet.",
-    readTime: "9 min",
-  },
-  {
-    title: "The first 72 hours home",
-    category: "New kitten",
-    summary:
-      "One room, one routine, no visitors. A calm, evidence-led settling plan for the first three days and nights.",
-    readTime: "6 min",
-  },
-  {
-    title: "Spay and neuter at six months",
-    category: "Health",
-    summary:
-      "Why our contract asks for proof at six months, what recovery looks like, and how to prepare the house beforehand.",
-    readTime: "5 min",
   },
 ];
 
@@ -215,9 +164,9 @@ export const healthGuaranteePoints: { title: string; detail: string }[] = [
       "Every kitten is examined by our veterinarian, vaccinated to age, dewormed and cleared for travel before gotcha day.",
   },
   {
-    title: "Written genetic guarantee",
+    title: "12–24 month genetic guarantee",
     detail:
-      "The adoption contract carries a documented guarantee period for congenital and genetic conditions, with the exact terms stated before any payment.",
+      "The contract carries a written guarantee against specified congenital and genetic conditions for 12–24 months from pickup, with the exact period, exclusions and remedies stated before any payment.",
   },
   {
     title: "Screened parents",
@@ -225,9 +174,9 @@ export const healthGuaranteePoints: { title: string; detail: string }[] = [
       "Cardiac ultrasounds, breed-relevant DNA panels and FeLV/FIV testing are on file for every breeding cat, and shared with approved adopters.",
   },
   {
-    title: "72-hour vet window",
+    title: "72-hour vet exam",
     detail:
-      "You have three days to have your own veterinarian examine the kitten, and we cover the documented findings under the contract terms.",
+      "Take your kitten to your own veterinarian within 72 hours of pickup. If that exam documents a pre-existing congenital problem, the contract's remedies apply — not a credit note.",
   },
   {
     title: "Lifetime return promise",
@@ -315,45 +264,6 @@ export const verifications: VerificationItem[] = [
   },
 ];
 
-export type ParentPreview = {
-  role: string;
-  breed: "Devon Rex" | "Sphynx";
-  registeredName: string;
-  hcm: string;
-  panel: string;
-};
-
-export const parentsPreview: ParentPreview[] = [
-  {
-    role: "Stud",
-    breed: "Devon Rex",
-    registeredName: "Registered name pending",
-    hcm: "[Month Year]",
-    panel: "Cardiac + DNA panel",
-  },
-  {
-    role: "Dam",
-    breed: "Devon Rex",
-    registeredName: "Registered name pending",
-    hcm: "[Month Year]",
-    panel: "Cardiac + DNA panel",
-  },
-  {
-    role: "Stud",
-    breed: "Sphynx",
-    registeredName: "Registered name pending",
-    hcm: "[Month Year]",
-    panel: "Cardiac + DNA panel",
-  },
-  {
-    role: "Dam",
-    breed: "Sphynx",
-    registeredName: "Registered name pending",
-    hcm: "[Month Year]",
-    panel: "Cardiac + DNA panel",
-  },
-];
-
 export type AdoptionStep = {
   number: string;
   title: string;
@@ -380,37 +290,5 @@ export const adoptionSteps: AdoptionStep[] = [
     number: "04",
     title: "Go home at 12–16 weeks",
     summary: "Pickup or flight nanny, with records, registration papers and a go-home kit.",
-  },
-];
-
-export type TestimonialSlot = {
-  id: string;
-  household: string;
-  breed: string;
-  format: "photo" | "video";
-  note: string;
-};
-
-export const testimonialSlots: TestimonialSlot[] = [
-  {
-    id: "slot-01",
-    household: "Adopter 01",
-    breed: "Devon Rex",
-    format: "photo",
-    note: "Photo of the family with their kitten, published only after a completed adoption.",
-  },
-  {
-    id: "slot-02",
-    household: "Adopter 02",
-    breed: "Sphynx",
-    format: "video",
-    note: "A 30–60 second clip of the cat at home, filmed by the adopter, not by us.",
-  },
-  {
-    id: "slot-03",
-    household: "Adopter 03",
-    breed: "Devon Rex",
-    format: "photo",
-    note: "The written review is quoted exactly as sent — including anything critical.",
   },
 ];

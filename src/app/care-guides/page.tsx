@@ -1,24 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { MediaFrame } from "@/components/ui/media-frame";
 import { PageCta } from "@/components/ui/page-cta";
 import { PageIntro } from "@/components/ui/page-intro";
-import { PhaseNote } from "@/components/ui/phase-note";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { breeds, careGuides } from "@/lib/content";
+import { articles, breedLabels, plannedGuides } from "@/data";
+import { breeds } from "@/lib/content";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createMetadata({
   title: "Care Guides",
   description:
-    "Practical Devon Rex and Sphynx care guides: skin and ear routines, warmth, nutrition, HCM awareness, spay and neuter, and the first 72 hours at home.",
+    "Practical Devon Rex and Sphynx care guides: skin and ear routines, coat care, warmth, nutrition, HCM awareness and the first days at home.",
   path: "/care-guides",
 });
 
 export default function CareGuidesPage() {
-  const [featured, ...rest] = careGuides;
-
   return (
     <>
       <PageIntro
@@ -36,102 +35,139 @@ export default function CareGuidesPage() {
             Choose by breed
           </h2>
           <div className="mt-6 grid gap-px bg-stone sm:grid-cols-2">
-            {breeds.map((breed) => (
-              <article key={breed.slug} id={breed.slug} className="scroll-mt-28 bg-ivory p-7">
-                <h3 className="text-[1.5rem] leading-none text-espresso">{breed.name}</h3>
-                <p className="mt-2 text-[0.8125rem] uppercase tracking-[0.22em] text-gold-ink">
-                  {breed.latin}
-                </p>
-                <ul className="mt-5 grid gap-2">
-                  {breed.care.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-center gap-2.5 text-[0.9375rem] text-espresso-soft"
+            {breeds.map((breed) => {
+              const guide = articles.find((entry) => entry.breed === breed.slug);
+              return (
+                <article key={breed.slug} id={breed.slug} className="scroll-mt-28 bg-ivory p-7">
+                  <h3 className="text-[1.5rem] leading-none text-espresso">{breed.name}</h3>
+                  <p className="mt-2 text-[0.8125rem] uppercase tracking-[0.22em] text-gold-ink">
+                    {breed.latin}
+                  </p>
+                  <ul className="mt-5 grid gap-2">
+                    {breed.care.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-center gap-2.5 text-[0.9375rem] text-espresso-soft"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="h-1 w-1 shrink-0 rotate-45 bg-champagne"
+                        />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[0.8125rem] uppercase tracking-[0.18em]">
+                    {guide ? (
+                      <Link
+                        href={`/care-guides/${guide.slug}`}
+                        className="inline-flex items-center gap-2 text-plum hover:text-plum-deep"
+                      >
+                        <span className="link-underline">Read the {breedLabels[breed.slug]} guide</span>
+                        <span aria-hidden="true">→</span>
+                      </Link>
+                    ) : null}
+                    <Link
+                      href="/kings-and-queens"
+                      className="inline-flex items-center gap-2 text-espresso-muted hover:text-espresso"
                     >
-                      <span aria-hidden="true" className="h-1 w-1 shrink-0 rotate-45 bg-champagne" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href="/kings-and-queens"
-                  className="mt-6 inline-flex items-center gap-2 text-[0.8125rem] uppercase tracking-[0.18em] text-plum transition-colors hover:text-plum-deep"
-                >
-                  <span className="link-underline">{breed.name} parent profiles</span>
-                  <span aria-hidden="true">→</span>
-                </Link>
-              </article>
-            ))}
+                      <span className="link-underline">Parent profiles</span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
       <section className="py-16 sm:py-20">
         <div className="shell">
-          {featured ? (
-            <Reveal className="grid gap-8 border border-stone bg-alabaster/40 p-8 sm:p-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
-              <div>
-                <p className="eyebrow">Featured guide · {featured.category}</p>
-                <h2 className="mt-4 max-w-xl text-[clamp(1.7rem,3vw,2.5rem)] leading-[1.1] text-espresso">
-                  {featured.title}
-                </h2>
-                <p className="mt-5 max-w-xl text-[1rem] leading-relaxed text-espresso-muted">
-                  {featured.summary}
-                </p>
-                <p className="mt-6 text-[0.8125rem] uppercase tracking-[0.22em] text-espresso-muted">
-                  {featured.readTime} read · publishing in Phase 2
-                </p>
-              </div>
-              <div className="border-l border-champagne/50 pl-6">
-                <p className="text-[0.8125rem] uppercase tracking-[0.22em] text-gold-ink">
-                  Why it matters
-                </p>
-                <p className="mt-3 text-[0.9375rem] leading-relaxed text-espresso-soft">
-                  Skin oils, ear wax and body heat behave differently on a cat without a full coat.
-                  A five-minute weekly routine prevents most of the problems adopters bring to us.
-                </p>
-              </div>
-            </Reveal>
-          ) : null}
+          <SectionHeading
+            eyebrow="The library"
+            title={
+              <>
+                Written from the cattery, not from <em className="italic text-plum">a search box</em>.
+              </>
+            }
+            lead="No affiliate lists, no borrowed advice. Each guide is written by us, checked against our veterinarian's guidance, and revised when something changes."
+          />
 
-          <div className="mt-16">
-            <SectionHeading
-              eyebrow="The library"
-              title="Guides, written from the cattery"
-              lead="No affiliate lists, no borrowed advice. Each guide is written by us and reviewed against our veterinarian's guidance."
-            />
-          </div>
-
-          <div className="mt-12 grid gap-px bg-stone sm:grid-cols-2 lg:grid-cols-3">
-            {rest.map((guide, index) => (
-              <Reveal
-                key={guide.title}
-                delay={(index % 3) * 70}
-                className="group flex flex-col bg-ivory p-7 transition-colors duration-500 hover:bg-alabaster/60"
-              >
-                <div className="flex items-center justify-between gap-4">
-                  <span className="text-[0.8125rem] uppercase tracking-[0.22em] text-plum">
-                    {guide.category}
-                  </span>
-                  <span className="text-[0.8125rem] uppercase tracking-[0.18em] text-espresso-muted">
-                    {guide.readTime}
-                  </span>
-                </div>
-                <h3 className="mt-4 text-[1.25rem] leading-snug text-espresso">{guide.title}</h3>
-                <p className="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-espresso-muted">
-                  {guide.summary}
-                </p>
-                <span className="mt-6 text-[0.8125rem] uppercase tracking-[0.2em] text-espresso-muted">
-                  Full guide · Phase 2
-                </span>
+          <div className="mt-12 grid gap-8 lg:grid-cols-2">
+            {articles.map((article, index) => (
+              <Reveal key={article.slug} delay={index * 90}>
+                <article className="group flex h-full flex-col border border-stone bg-ivory transition-colors duration-500 hover:border-champagne">
+                  <MediaFrame
+                    label={article.category}
+                    aspect="landscape"
+                    tone={article.breed === "sphynx" ? "champagne" : "plum"}
+                    showNote={false}
+                  />
+                  <div className="flex flex-1 flex-col p-7 sm:p-8">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.75rem] uppercase tracking-[0.18em]">
+                      <span className="text-plum">{breedLabels[article.breed]}</span>
+                      <span className="text-espresso-muted">{article.readTime} read</span>
+                      {article.vetReviewed ? (
+                        <span className="text-gold-ink">Vet reviewed</span>
+                      ) : null}
+                    </div>
+                    <h3 className="mt-4 text-[clamp(1.4rem,2.4vw,1.8rem)] leading-tight text-espresso">
+                      <Link href={`/care-guides/${article.slug}`} className="link-underline">
+                        {article.title}
+                      </Link>
+                    </h3>
+                    <p className="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-espresso-muted">
+                      {article.summary}
+                    </p>
+                    <Link
+                      href={`/care-guides/${article.slug}`}
+                      className="mt-6 inline-flex items-center gap-2 text-[0.8125rem] uppercase tracking-[0.18em] text-plum transition-colors group-hover:text-plum-deep"
+                    >
+                      <span className="link-underline">Read the guide</span>
+                      <span
+                        aria-hidden="true"
+                        className="transition-transform duration-300 group-hover:translate-x-1"
+                      >
+                        →
+                      </span>
+                    </Link>
+                  </div>
+                </article>
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
 
-          <PhaseNote phase="Phase 2 · Library" title="Full guides publish as individual pages" className="mt-12">
-            Each guide becomes its own indexable page with a printable summary, so adopters can
-            share routines with a pet sitter or vet. Guides will be reviewed annually.
-          </PhaseNote>
+      <section className="border-y border-stone bg-alabaster/60 py-14 sm:py-16">
+        <div className="shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <Reveal>
+            <p className="eyebrow">In preparation</p>
+            <h2 className="mt-4 text-[clamp(1.6rem,2.8vw,2.2rem)] leading-[1.1] text-espresso">
+              Guides we are still writing.
+            </h2>
+            <p className="mt-4 max-w-sm text-[0.9375rem] leading-relaxed text-espresso-muted">
+              Each one is being written against our vet&apos;s notes and reviewed before it is
+              published. We would rather publish six useful guides than thirty thin ones.
+            </p>
+          </Reveal>
+
+          <Reveal delay={80}>
+            <ul className="grid gap-px border border-stone bg-stone sm:grid-cols-2">
+              {plannedGuides.map((guide) => (
+                <li key={guide.title} className="bg-ivory p-5">
+                  <p className="text-[0.6875rem] uppercase tracking-[0.18em] text-gold-ink">
+                    {guide.category} · {guide.readTime}
+                  </p>
+                  <p className="mt-1.5 text-[1rem] leading-snug text-espresso">{guide.title}</p>
+                  <p className="mt-1.5 text-[0.875rem] leading-relaxed text-espresso-muted">
+                    {guide.summary}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
       </section>
 

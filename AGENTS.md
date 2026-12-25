@@ -56,6 +56,20 @@ lives in `docs/PHASE-01-FOUNDATION.md` — read it before starting any new phase
   Waitlist. Never Buy, Shop, Add to Cart, Checkout, or price-per-item language.
 - Placeholder media only: `<MediaFrame>` labelled frames, never stock or AI cat photos.
 
+### Data layer (Phase 3)
+
+- All showcase content lives in `src/data/` as typed arrays; pages import selectors from
+  `src/data/index.ts` and never reach into the arrays directly. Phase 4 replaces the array reads
+  with Supabase queries behind the same selectors.
+- `cats.ts`, `litters.ts` and `reviews.ts` hold **staging records** — invented names, dates, test
+  results and adopter quotes, so the pages could be built. They must be replaced with verified
+  records before launch; publishing them as-is would misrepresent health results and reviews.
+- `Review.status` (`published | pending`) is the moderation state. Public pages read
+  `publishedReviews` only. The review form is local-state only and must never claim to have stored
+  submissions until Phase 4 wires a POST.
+- Filter and prefill state travels in the URL: `/kings-and-queens?filter=queens`,
+  `/apply?kitten=<slug>`. Both resolve server-side, so those two routes render dynamically.
+
 ### Gotchas
 
 - `next.config.ts` sets `allowedDevOrigins` for the sandbox preview host. Removing it blocks

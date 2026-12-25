@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 
 import { PageIntro } from "@/components/ui/page-intro";
 import { InertForm } from "@/components/forms/inert-form";
+import { StatusPill } from "@/components/kittens/status-pill";
+import { breedLabels, formatDate, getKitten, litterParents } from "@/data";
 import { Reveal } from "@/components/ui/reveal";
 import { createMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
@@ -16,6 +18,8 @@ export const metadata: Metadata = createMetadata({
 const inputClass =
   "w-full border border-stone bg-ivory px-4 py-3 text-[0.9375rem] text-espresso transition-colors placeholder:text-espresso-muted focus:border-plum focus:outline-none";
 const labelClass = "mb-2 block text-[0.8125rem] uppercase tracking-[0.2em] text-espresso-muted";
+const readOnlyClass = (readOnly: boolean) =>
+  `${inputClass} ${readOnly ? "cursor-not-allowed bg-alabaster/70 text-espresso-muted" : ""}`;
 
 const readiness = [
   "An indoor-only home",
@@ -30,7 +34,16 @@ const nextSteps = [
   "You receive the contract and health guarantee to review before any reservation.",
 ];
 
-export default function ApplyPage() {
+type PageProps = {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+};
+
+export default async function ApplyPage({ searchParams }: PageProps) {
+  const params = await searchParams;
+  const raw = Array.isArray(params.kitten) ? params.kitten[0] : params.kitten;
+  const selection = raw ? getKitten(raw) : undefined;
+  const parents = selection ? litterParents(selection.litter) : null;
+
   return (
     <>
       <PageIntro
@@ -56,6 +69,36 @@ export default function ApplyPage() {
         <div className="shell grid gap-12 lg:grid-cols-[1.35fr_0.65fr] lg:gap-16">
           <Reveal>
             <InertForm className="border border-stone bg-ivory p-7 sm:p-9">
+              {selection ? (
+                <div className="mb-8 border border-champagne/60 bg-sand/40 p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <p className="text-[0.75rem] uppercase tracking-[0.2em] text-gold-ink">
+                      Applying for
+                    </p>
+                    <StatusPill status={selection.kitten.status} />
+                  </div>
+                  <p className="mt-2 font-display text-[1.5rem] leading-tight text-espresso">
+                    {selection.kitten.name}
+                  </p>
+                  <p className="mt-1 text-[0.9375rem] text-espresso-muted">
+                    {breedLabels[selection.litter.breed]} · {selection.litter.name} · born{" "}
+                    {formatDate(selection.litter.born)}
+                  </p>
+                  {parents ? (
+                    <p className="mt-1 text-[0.875rem] text-espresso-muted">
+                      Parents: {parents.sire.callName} × {parents.dam.callName}
+                    </p>
+                  ) : null}
+                  {selection.kitten.status !== "available" ? (
+                    <p className="mt-3 text-[0.875rem] leading-relaxed text-espresso-soft">
+                      This kitten is not open for a new reservation. Submit the application anyway and
+                      we will consider you for the next litter from the same pairing.
+                    </p>
+                  ) : null}
+                  <input type="hidden" name="kittenSlug" value={selection.kitten.slug} />
+                </div>
+              ) : null}
+
               <div className="mb-8 flex items-baseline justify-between gap-4 border-b border-stone pb-5">
                 <h2 className="text-[1.5rem] text-espresso">Tell us about your home</h2>
                 <span className="text-[0.8125rem] uppercase tracking-[0.2em] text-espresso-muted">
@@ -173,6 +216,20 @@ export default function ApplyPage() {
                     rows={3}
                     className={inputClass}
                     placeholder="Current pets, past cats, breed research…"
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className={labelClass} htmlFor="kitten-interest">
+                    Kitten or litter you are applying for
+                  </label>
+                  <input
+                    id="kitten-interest"
+                    name="kittenInterest"
+                    type="text"
+                    readOnly={Boolean(selection)}
+                    defaultValue={selection ? `${selection.kitten.name} · ${selection.litter.name}` : ""}
+                    className={readOnlyClass(Boolean(selection))}
+                    placeholder="Name the kitten or litter, or say that you are joining the waitlist"
                   />
                 </div>
                 <div className="sm:col-span-2">
