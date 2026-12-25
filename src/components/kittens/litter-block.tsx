@@ -48,10 +48,12 @@ export function LitterBlock({ litter, variant, sire, dam, reviews = [] }: Litter
               {dam?.callName ?? "Dam"}
             </h3>
           </div>
-          <p className="text-[0.8125rem] uppercase tracking-[0.16em] text-espresso-muted">
-            {variant === "nursery" ? "Go-home from" : "Went home from"}{" "}
-            {formatDate(litter.goHomeFrom)}
-          </p>
+          {litter.goHomeFrom ? (
+            <p className="text-[0.8125rem] uppercase tracking-[0.16em] text-espresso-muted">
+              {variant === "nursery" ? "Go-home from" : "Went home from"}{" "}
+              {formatDate(litter.goHomeFrom)}
+            </p>
+          ) : null}
         </div>
 
         <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-3 text-[0.875rem]">

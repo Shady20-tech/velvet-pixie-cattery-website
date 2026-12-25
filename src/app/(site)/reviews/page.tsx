@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 
 import { ReviewCard } from "@/components/reviews/review-card";
+import { AuthGate } from "@/components/auth/auth-gate";
 import { ReviewForm } from "@/components/reviews/review-form";
 import { PageCta } from "@/components/ui/page-cta";
 import { PageIntro } from "@/components/ui/page-intro";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { getViewer } from "@/lib/auth/session";
 import { getPublishedReviews } from "@/lib/cms";
 import { createMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
@@ -34,7 +36,10 @@ const policy = [
   },
 ];
 
+export const dynamic = "force-dynamic";
+
 export default async function ReviewsPage() {
+  const viewer = await getViewer();
   const publishedReviews = await getPublishedReviews();
   const withVideo = publishedReviews.filter((review) => review.format === "video").length;
 
@@ -145,7 +150,14 @@ export default async function ReviewsPage() {
           </Reveal>
 
           <Reveal delay={80}>
-            <ReviewForm />
+            <AuthGate
+              viewer={viewer ? { email: viewer.email, emailConfirmed: viewer.emailConfirmed } : null}
+              next="/reviews"
+              title="Sign in to leave a review."
+              description="Reviews are matched against the adoption record before they are published, so they start from a confirmed account — the same one you applied with, if you still have it."
+            >
+              <ReviewForm />
+            </AuthGate>
           </Reveal>
         </div>
       </section>

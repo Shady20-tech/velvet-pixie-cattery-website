@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { requireConfirmedVisitor } from "@/lib/auth/guard";
 import { enquiryConfirmation, enquiryNotification } from "@/lib/email/templates";
 import { sendEmail } from "@/lib/email/resend";
 import { isFormspreeConfigured, isResendConfigured, serverEnv } from "@/lib/env";
@@ -18,6 +19,9 @@ export async function POST(request: Request) {
   if (declaredLength > MAX_BYTES) {
     return NextResponse.json({ ok: false, message: "That submission is too large." }, { status: 413 });
   }
+
+  const gate = await requireConfirmedVisitor();
+  if (!gate.ok) return gate.response;
 
   const body: unknown = await request.json().catch(() => null);
   if (!body) {

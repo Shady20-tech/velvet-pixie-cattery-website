@@ -110,17 +110,30 @@ export default async function CatPage({ params }: PageProps) {
 
       <section className="py-10 sm:py-12">
         <div className="shell grid gap-4 sm:grid-cols-3">
-          {cat.gallery.map((plate, index) => (
-            <Reveal key={plate.label} delay={index * 70}>
-              <MediaFrame
-                label={plate.label}
-                aspect="portrait"
-                tone={cat.breed === "sphynx" ? "champagne" : "plum"}
-                caption={plate.note}
-                showNote
-              />
-            </Reveal>
-          ))}
+          {cat.photos && cat.photos.length > 0
+            ? cat.photos.slice(0, 6).map((photo, index) => (
+                <Reveal key={photo.url} delay={index * 70}>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- storage host is not known at build time */}
+                  <img
+                    src={photo.url}
+                    alt={photo.alt ?? `${cat.callName}, ${cat.breed === "sphynx" ? "Sphynx" : "Devon Rex"} at Velvet Pixie Cattery`}
+                    className="aspect-[3/4] w-full border border-stone object-cover"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </Reveal>
+              ))
+            : cat.gallery.map((plate, index) => (
+                <Reveal key={plate.label} delay={index * 70}>
+                  <MediaFrame
+                    label={plate.label}
+                    aspect="portrait"
+                    tone={cat.breed === "sphynx" ? "champagne" : "plum"}
+                    caption={plate.note}
+                    showNote
+                  />
+                </Reveal>
+              ))}
         </div>
       </section>
 

@@ -2,6 +2,8 @@ export type BreedSlug = "devon-rex" | "sphynx";
 
 export type CatRole = "stud" | "dam";
 
+export type Photo = { url: string; alt?: string };
+
 export type Cat = {
   slug: string;
   registeredName: string;
@@ -23,6 +25,7 @@ export type Cat = {
   health: HealthTest[];
   healthRecord: { href: string; label: string } | null;
   gallery: { label: string; note: string }[];
+  photos?: Photo[];
 };
 
 export type Pedigree = {
@@ -59,6 +62,7 @@ export type Kitten = {
   status: KittenStatus;
   temperament: string;
   note: string;
+  photos?: Photo[];
 };
 
 export type Litter = {
@@ -79,6 +83,8 @@ export type ReviewFormat = "photo" | "video";
 
 export type ReviewStatus = "published" | "pending";
 
+export type ReviewMedia = { url: string; type: "image" | "video" };
+
 export type Review = {
   id: string;
   family: string;
@@ -92,6 +98,7 @@ export type Review = {
   status: ReviewStatus;
   litterId: string | null;
   video: { provider: string; title: string } | null;
+  media?: ReviewMedia | null;
 };
 
 export type ArticleBlock =

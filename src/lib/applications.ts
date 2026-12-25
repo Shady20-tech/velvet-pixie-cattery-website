@@ -16,6 +16,7 @@ export async function resolveKittenId(slug: string | undefined): Promise<string 
 export async function storeApplication(
   application: ApplicationInput,
   kittenId: string | null,
+  userId: string,
 ): Promise<StoreResult> {
   const supabase = getSupabaseAdmin() ?? getSupabase();
   if (!supabase) return { ok: false, error: "Supabase is not configured" };
@@ -23,6 +24,7 @@ export async function storeApplication(
   const { data, error } = await supabase
     .from("applications")
     .insert({
+      user_id: userId,
       kitten_id: kittenId,
       kitten_preference: application.kittenPreference || null,
       breed_preference: application.breedPreference,

@@ -19,8 +19,9 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 ## Project notes — Velvet Pixie Cattery
 
 Marketing site for a TICA/CFA Devon Rex & Sphynx cattery. Next.js App Router + TypeScript +
-Tailwind v4, statically prerendered, deployed to Vercel. Phase-by-phase build; the running record
-lives in `docs/PHASE-01-FOUNDATION.md` — read it before starting any new phase.
+Tailwind v4, ISR-prerendered with dynamic admin and form pages, deployed to Vercel. Phase-by-phase
+build; the running record lives in `docs/PHASE-01-FOUNDATION.md` — read it before starting any new
+phase.
 
 ### Commands
 
@@ -99,6 +100,20 @@ lives in `docs/PHASE-01-FOUNDATION.md` — read it before starting any new phase
 - Location is real now: `siteConfig.location` = Tampa, Florida, surfaced in the footer, `/contact` and
   the JSON-LD `PostalAddress`.
 
+### Accounts, the desk and media (Phase 5)
+
+- Two gates, both enforced server-side. Adopters need a session (and a confirmed email) before the
+  application, contact or review form will submit; staff need a row in `public.staff`. `src/proxy.ts`
+  only refreshes the cookie and bounces signed-out `/admin` traffic — the `(protected)` layout and
+  every action in `src/app/admin/actions.ts` re-check `staffContext()`.
+- Admin writes are zod-validated server actions returning `{ ok, message, errors }`, with
+  `revalidatePath` for the admin page *and* every public page the record feeds. Slugs go through
+  `uniqueSlug` against the table, never trusted from the form.
+- Photos are watermarked in the browser (`src/lib/watermark.ts`) before upload: diagonal tile, alpha
+  0.1, long edge capped at 1600 px, WebP. Videos upload untouched. Buckets are public-read /
+  staff-write; forms reject stored URLs outside our own buckets (`isOwnStorageUrl`).
+- Every optional date on a public page can be empty — a real litter with no `go_home_from` is normal.
+
 ### Gotchas
 
 - `next.config.ts` sets `allowedDevOrigins` for the sandbox preview host. Removing it blocks
@@ -108,3 +123,10 @@ lives in `docs/PHASE-01-FOUNDATION.md` — read it before starting any new phase
   Keep nav labels `whitespace-nowrap`.
 - Never wrap above-the-fold critical copy in `<Reveal>` — it renders at `opacity: 0` until
   hydrated. The hero uses `animate-fade-up` instead.
+- `formatDate("")` throws `RangeError: Invalid time value` and takes the whole page down with it. All
+  date helpers go through `parseIsoDate()` and return `""`/`—`/`0` for blank or malformed input; render
+  a label only when there is a date to put after it.
+- Next persists ISR output in `.next/cache` across builds, so a prerendered page can outlive the data
+  it was built from. `revalidatePath` after writes keeps it honest; `rm -rf .next/cache` fixes a local
+  build that looks haunted.
+- `care_guides.published_at` is a full timestamp — slice to `YYYY-MM-DD` before formatting.

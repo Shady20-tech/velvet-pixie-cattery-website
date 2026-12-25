@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 
+import { AuthGate } from "@/components/auth/auth-gate";
 import { EnquiryForm } from "@/components/forms/enquiry-form";
 import { PageIntro } from "@/components/ui/page-intro";
 import { PageCta } from "@/components/ui/page-cta";
 import { Reveal } from "@/components/ui/reveal";
+import { getViewer } from "@/lib/auth/session";
 import { createMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
@@ -35,7 +37,11 @@ const addresses = [
   },
 ];
 
-export default function ContactPage() {
+export const dynamic = "force-dynamic";
+
+export default async function ContactPage() {
+  const viewer = await getViewer();
+
   return (
     <>
       <PageIntro
@@ -76,7 +82,14 @@ export default function ContactPage() {
                 flight nanny — it is optional, but it saves a round of email.
               </p>
             </div>
-            <EnquiryForm />
+            <AuthGate
+              viewer={viewer ? { email: viewer.email, emailConfirmed: viewer.emailConfirmed } : null}
+              next="/contact"
+              title="Sign in to write to us."
+              description="Enquiries come from an account with a confirmed email. That one step is why a reply from Velvet Pixie is always a reply from a real person."
+            >
+              <EnquiryForm />
+            </AuthGate>
           </Reveal>
 
           <Reveal delay={120} className="space-y-8">

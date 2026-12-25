@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { AuthGate } from "@/components/auth/auth-gate";
 import { ApplicationForm } from "@/components/forms/application-form";
 import { PageIntro } from "@/components/ui/page-intro";
 import { Reveal } from "@/components/ui/reveal";
 import { breedLabels, formatDate } from "@/data";
+import { getViewer } from "@/lib/auth/session";
 import { getKitten, parentsFor } from "@/lib/cms";
 import { createMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
@@ -37,6 +39,7 @@ type PageProps = {
 
 export default async function ApplyPage({ searchParams }: PageProps) {
   const params = await searchParams;
+  const viewer = await getViewer();
   const raw = Array.isArray(params.kitten) ? params.kitten[0] : params.kitten;
   const selection = raw ? await getKitten(raw) : undefined;
   const parents = selection ? await parentsFor(selection.litter) : undefined;
@@ -72,6 +75,12 @@ export default async function ApplyPage({ searchParams }: PageProps) {
       <section className="py-16 sm:py-20">
         <div className="shell grid gap-12 lg:grid-cols-[1.35fr_0.65fr] lg:gap-16">
           <Reveal>
+            <AuthGate
+              viewer={viewer ? { email: viewer.email, emailConfirmed: viewer.emailConfirmed } : null}
+              next={selection ? `/apply?kitten=${selection.kitten.slug}` : "/apply"}
+              title="Sign in to apply."
+              description="An application comes from an account with a confirmed email, so the breeder can reply to a person and scammers cannot fill the inbox. It takes a minute, and nothing is charged."
+            >
             <ApplicationForm
               selection={
                 selection
@@ -85,6 +94,7 @@ export default async function ApplyPage({ searchParams }: PageProps) {
                   : undefined
               }
             />
+            </AuthGate>
           </Reveal>
 
           <Reveal delay={120} className="space-y-8">

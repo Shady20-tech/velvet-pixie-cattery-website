@@ -18,7 +18,17 @@ export function ReviewCard({ review }: { review: Review }) {
         </span>
       </div>
 
-      {isVideo ? (
+      {review.media?.type === "video" ? (
+        <div className="mt-5 border border-stone bg-espresso/5 p-1">
+          <video
+            controls
+            preload="metadata"
+            src={review.media.url}
+            className="w-full"
+            aria-label={`Video review from ${review.family}`}
+          />
+        </div>
+      ) : isVideo ? (
         <div className="mt-5 border border-dashed border-stone-deep bg-alabaster/60 p-5">
           <div className="flex items-center gap-3">
             <span
@@ -38,6 +48,17 @@ export function ReviewCard({ review }: { review: Review }) {
               </p>
             </div>
           </div>
+        </div>
+      ) : review.media?.type === "image" ? (
+        <div className="mt-5">
+          {/* eslint-disable-next-line @next/next/no-img-element -- storage host is not known at build time */}
+          <img
+            src={review.media.url}
+            alt={`${review.family} with ${review.kittenName || "their kitten"}`}
+            className="w-full border border-stone object-cover"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       ) : (
         <div className="mt-5 border border-dashed border-stone-deep bg-alabaster/60 p-5">

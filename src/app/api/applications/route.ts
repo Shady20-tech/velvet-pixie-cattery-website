@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { storeApplication, resolveKittenId } from "@/lib/applications";
+import { requireConfirmedVisitor } from "@/lib/auth/guard";
 import { applicationConfirmation, applicationNotification } from "@/lib/email/templates";
 import { sendEmail } from "@/lib/email/resend";
 import { isFormspreeConfigured, isResendConfigured, serverEnv } from "@/lib/env";
@@ -56,6 +57,9 @@ export async function POST(request: Request) {
     );
   }
 
+  const gate = await requireConfirmedVisitor();
+  if (!gate.ok) return gate.response;
+
   const body: unknown = await request.json().catch(() => null);
   if (!body) {
     return NextResponse.json(
@@ -103,7 +107,7 @@ export async function POST(request: Request) {
   const delivered: string[] = [];
   const failures: string[] = [];
 
-  const stored = await storeApplication(application, kittenId);
+  const stored = await storeApplication(application, kittenId, gate.viewer.id);
   if (stored.ok) delivered.push("database");
   else failures.push(`database: ${stored.error}`);
 

@@ -162,6 +162,7 @@ create policy "staff manage kittens" on public.kittens
 -- API route writes with the service role, staff read through the policy below.
 create table if not exists public.applications (
   id uuid primary key default gen_random_uuid(),
+  user_id uuid references auth.users (id) on delete set null,
   kitten_id uuid references public.kittens (id) on delete set null,
   kitten_preference text,
   breed_preference text check (breed_preference in ('devon-rex', 'sphynx', 'either')),
@@ -192,13 +193,16 @@ create table if not exists public.applications (
 );
 
 create index if not exists applications_status_idx on public.applications (status, created_at desc);
+create index if not exists applications_user_idx on public.applications (user_id);
 create index if not exists applications_email_idx on public.applications (email);
 
 alter table public.applications enable row level security;
 
-create policy "anyone can submit an application" on public.applications
-  for insert to anon, authenticated
-  with check (true);
+-- Only a signed-in account may apply, and only in its own name. The API route
+-- writes with the service role, so this policy is the second line of defence.
+create policy "signed-in applicants submit applications" on public.applications
+  for insert to authenticated
+  with check (user_id = auth.uid());
 
 create policy "staff read applications" on public.applications
   for select to authenticated
@@ -214,6 +218,7 @@ create policy "staff update applications" on public.applications
 -- ---------------------------------------------------------------------------
 create table if not exists public.reviews (
   id uuid primary key default gen_random_uuid(),
+  user_id uuid references auth.users (id) on delete set null,
   client_name text not null,
   location text,
   contact_email text,
@@ -229,6 +234,7 @@ create table if not exists public.reviews (
 );
 
 create index if not exists reviews_status_idx on public.reviews (status, created_at desc);
+create index if not exists reviews_user_idx on public.reviews (user_id);
 
 alter table public.reviews enable row level security;
 
@@ -237,9 +243,9 @@ create policy "published reviews are public" on public.reviews
   for select to anon, authenticated
   using (status = 'published');
 
-create policy "anyone can submit a review" on public.reviews
-  for insert to anon, authenticated
-  with check (status = 'pending');
+create policy "signed-in adopters submit reviews" on public.reviews
+  for insert to authenticated
+  with check (status = 'pending' and user_id = auth.uid());
 
 create policy "staff manage reviews" on public.reviews
   for all to authenticated
@@ -311,6 +317,11 @@ insert into storage.buckets (id, name, public)
 values ('health-pdfs', 'health-pdfs', true)
 on conflict (id) do nothing;
 
+-- review-media : watermarked adopter photos, public read, staff write.
+insert into storage.buckets (id, name, public)
+values ('review-media', 'review-media', true)
+on conflict (id) do nothing;
+
 create policy "cat media is public" on storage.objects
   for select to anon, authenticated
   using (bucket_id = 'cat-media');
@@ -318,6 +329,10 @@ create policy "cat media is public" on storage.objects
 create policy "health pdfs are public" on storage.objects
   for select to anon, authenticated
   using (bucket_id = 'health-pdfs');
+
+create policy "review media is public" on storage.objects
+  for select to anon, authenticated
+  using (bucket_id = 'review-media');
 
 create policy "staff upload cat media" on storage.objects
   for insert to authenticated
@@ -344,3 +359,16 @@ create policy "staff update health pdfs" on storage.objects
 create policy "staff delete health pdfs" on storage.objects
   for delete to authenticated
   using (bucket_id = 'health-pdfs' and public.is_staff());
+
+create policy "staff upload review media" on storage.objects
+  for insert to authenticated
+  with check (bucket_id = 'review-media' and public.is_staff());
+
+create policy "staff update review media" on storage.objects
+  for update to authenticated
+  using (bucket_id = 'review-media' and public.is_staff())
+  with check (bucket_id = 'review-media' and public.is_staff());
+
+create policy "staff delete review media" on storage.objects
+  for delete to authenticated
+  using (bucket_id = 'review-media' and public.is_staff());

@@ -791,3 +791,117 @@ the delivery path at a local stub; both default to the vendor endpoint.
 4. Rate limiting is per-instance; move to Upstash or a Supabase table before paid traffic.
 5. Formspree and Resend both need verified domains: Cloudflare Email Routing for the three inboxes,
    Resend DKIM for `velvetpixiecattery.com`, then set `FORMSPREE_FORM_ID`.
+
+# Phase 5 — Accounts, the cattery desk and the media pipeline
+
+Status: implemented and verified against a local Supabase stand-in (GoTrue + PostgREST over the real
+`@supabase/ssr` / `@supabase/supabase-js` clients). No hosted project is connected yet, so the same
+fail-closed rule as Phase 4 holds: with no credentials every admin screen says so and every form stays
+shut.
+
+## 1. Accounts and the two gates
+
+- **Adopters** sign up at `/account/register` (email + password, confirmation link handled by
+  `/auth/confirm`), sign in at `/account/sign-in`, and land on `/account`. Without a session the
+  application, contact and review forms are replaced by a "create an account" panel, and the three POST
+  routes answer `401 {"ok":false,"code":"unauthenticated"}` — the UI hiding a form is not the gate.
+- **Unconfirmed emails** are a second gate: `requireConfirmedVisitor()` returns `403
+  {"code":"email-unconfirmed"}` and the panel offers a resend.
+- **Staff** are rows in `public.staff`. `/admin/login` takes email + password; `src/proxy.ts` refreshes
+  the Supabase cookie and bounces signed-out requests from `/admin` to `/admin/login?next=…`, but the
+  comment there is the important part: proxy is optimistic only. `(protected)/layout.tsx` re-checks the
+  session and the staff row on every request, and every server action calls `staffContext()` again.
+- `safeNext()` refuses anything that is not an `/admin` path, so `?next=` cannot be used as an open
+  redirect.
+- Schema: `applications.user_id` and `reviews.user_id` (`on delete set null`), and the insert policies
+  tightened from "anyone" to `authenticated` **with** `user_id = auth.uid()`. The API routes write with
+  the service role, so RLS is the second line of defence rather than the only one.
+
+## 2. The desk (`/admin`)
+
+| Route                  | What it does                                                              |
+| ---------------------- | ------------------------------------------------------------------------- |
+| `/admin`               | Counts by status: applications, kittens, published reviews, guides        |
+| `/admin/applications`  | Inbox with status filter; approve / waitlist / decline per row            |
+| `/admin/cats`          | Kings and queens; create, edit, delete; HCM status pill per cat            |
+| `/admin/litters`       | Nursery, archive and planned; open a litter to add kittens                |
+| `/admin/litters/[id]`  | The litter form plus one kitten form and one photo uploader per kitten    |
+| `/admin/reviews`       | Pending queue and published list; publish / hide / delete                 |
+| `/admin/guides`        | Guide list; create, edit, publish toggle, delete                          |
+
+- Every write is a server action in `src/app/admin/actions.ts`, validated with zod, and returns
+  `{ ok, message, errors }` so field errors land next to the offending input.
+- Slugs are de-duplicated against the table (`uniqueSlug`) rather than trusted from the form, so two
+  cats called Juniper cannot collide.
+- Deletes are two-step (`DangerForm`: a confirm toggle before the button arms).
+- After a write the action calls `revalidatePath` for the admin page **and** the public pages it
+  affects — `/kittens`, `/past-litters`, `/kings-and-queens/<slug>`, `/reviews`, `/care-guides/<slug>`.
+  Without that, the public pages would serve a stale ISR render for up to an hour after the breeder
+  saved something.
+- Reads live in `src/lib/admin/data.ts` (service-role, so an empty staff table cannot hide the data
+  from a staff member who is mid-setup).
+
+## 3. Media
+
+- **Every uploaded photo is watermarked in the browser before it leaves it.** `src/lib/watermark.ts`
+  draws the diagonal `VELVET PIXIE CATTERY` tile (alpha 0.1, step = `fontSize * 7`) onto a canvas,
+  caps the long edge at 1600 px, and exports WebP. The bytes that reach Storage are already marked, so
+  a screenshot of the admin page or an intercepted request cannot yield a clean original.
+- Videos are uploaded untouched (60 MB cap, `video/*` only) — they are the adopter's own recording.
+- Buckets: `cat-media` (cat and kitten photos, guide covers), `health-pdfs`, and `review-media`
+  (review photos and video), all public-read / staff-write, with per-operation policies.
+- Uploads reject anything that is not `image/*` or `video/*`, and the guide/cat forms refuse a stored
+  URL that is not one of our own buckets (`isOwnStorageUrl`) so a pasted third-party image cannot be
+  smuggled into a page.
+
+## 4. What changed on the public side
+
+- Cat profiles render the real gallery (`photos[]`), not one fixed image, and `Review.media` renders a
+  `<video controls>` block when the testimonial came with a recording.
+- Footer gained "Your account" and "Staff sign in"; neither is indexed (`robots: noindex` on the login).
+
+## 5. Verification
+
+- `tsc --noEmit` clean · `eslint .` clean · `next build` clean, 38 routes; the admin tree is `ƒ`.
+- Auth: `/admin` with no session → `307 /admin/login?next=%2Fadmin`; signed in as a staff row → the
+  dashboard greets the breeder by name.
+- Writes exercised end to end against the local Supabase stand-in, each confirmed by reading the row
+  back out of PostgREST and by fetching the public page afterwards:
+  - application approve → `PATCH applications?id=eq.… {"status":"approved"} updated 1`;
+  - cat "Juniper" created → row written with `registration` json, `titles: []`, `sort_order: 100`, and
+    `/kings-and-queens/juniper-bloom` rendered her name, colour and HCM panel;
+  - litter "Winter 2026 — Devon Rex" + kitten "Wren" created, then set to *Reserved* → `/kittens`
+    showed the litter, the kitten, `Blue mink` and the reserved state;
+  - review "The Alvarez Family" created pending, published from the queue → appeared on `/reviews`;
+  - guide "Bathing a Devon Rex…" created and published → `/care-guides/bathing-…` rendered both
+    sections, "Reading 5 min", and the published/updated dates.
+- Watermark harness in a real browser: 2400×1600 → 1600×1067 WebP, output smaller than the source,
+  aspect preserved, pixels changed at the corner and the centre.
+
+### Gotchas discovered (do not regress)
+
+- **`formatDate("")` throws `RangeError: Invalid time value`.** An admin-created litter leaves
+  `go_home_from` empty, and `Intl.DateTimeFormat.format(new Date("T00:00:00Z"))` throws — which turned
+  the whole `/kittens` page into an error page the moment a real litter existed. `formatDate`,
+  `formatMonthYear`, `ageFrom` and `weeksBetween` now parse through `parseIsoDate()` and return `""`
+  (or `—` / `0`) for blank or malformed input, and `LitterBlock` omits the "Go-home from" line entirely
+  when there is no date instead of printing a dangling label.
+- `care_guides.published_at` comes back as a full timestamp; `mapCareGuide` slices it to `YYYY-MM-DD`
+  before it reaches `formatDate`, or the date silently disappears.
+- Next persists the ISR output in `.next/cache` across builds. A prerendered page can therefore outlive
+  the data it was built from — `revalidatePath` after every write is what keeps that honest, and
+  `rm -rf .next/cache` is the fix when a local build looks haunted.
+- Textareas submit CRLF. The Markdown subset tolerates `\r\n`, but do not "clean up" that handling.
+
+## 6. Phase 6 hand-off
+
+1. **Connect the real project.** Create the Supabase project, run `supabase/schema.sql`, insert the
+   breeder's `auth.users` row and a matching `public.staff` row, create the three buckets, then set
+   `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`.
+2. **Deploy.** Vercel project, `NEXT_PUBLIC_SITE_URL=https://www.velvetpixiecattery.com`, Resend domain
+   verified (DKIM + SPF), Cloudflare Email Routing for the three inboxes.
+3. **Replace the fallback data.** `src/data/*` is a build-time safety net; the first real cat, litter
+   and guide must be entered in `/admin` so the public pages stop rendering invented records.
+4. **Decide on health PDFs.** Public bucket today; signed URLs if the breeder prefers.
+5. **Backups and audit.** Supabase daily backups, and a `updated_at`/actor column on `applications` if
+   the breeder wants a record of who changed a status.

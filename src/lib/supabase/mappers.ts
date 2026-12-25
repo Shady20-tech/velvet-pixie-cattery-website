@@ -7,6 +7,7 @@ import type {
   Kitten,
   Litter,
   Pedigree,
+  Photo,
   Review,
 } from "@/data";
 
@@ -100,6 +101,22 @@ export type CareGuideRow = {
   published_at: string | null;
   updated_at: string | null;
 };
+
+function photos(value: unknown): Photo[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .map((item) => {
+      if (typeof item === "string") return { url: item };
+      if (item && typeof item === "object" && "url" in item) {
+        const url = (item as { url?: unknown }).url;
+        if (typeof url !== "string") return null;
+        const alt = (item as { alt?: unknown }).alt;
+        return { url, alt: typeof alt === "string" ? alt : undefined };
+      }
+      return null;
+    })
+    .filter((photo): photo is Photo => Boolean(photo?.url));
+}
 
 const DEFAULT_GALLERY = [
   { label: "Portrait", note: "" },
@@ -207,9 +224,8 @@ export function mapCat(row: CatRow): Cat {
     healthRecord: row.health_pdf_url
       ? { href: row.health_pdf_url, label: "Screening record (PDF)" }
       : null,
-    gallery: asRecords<{ label: string; note: string }>(row.photos_json).length
-      ? asRecords<{ label: string; note: string }>(row.photos_json)
-      : DEFAULT_GALLERY,
+    gallery: DEFAULT_GALLERY,
+    photos: photos(row.photos_json),
   };
 }
 
@@ -236,6 +252,7 @@ export function mapKitten(row: KittenRow): Kitten {
     status: mapKittenStatus(row.status),
     temperament: row.temperament ?? "",
     note: row.notes ?? "",
+    photos: photos(row.photos_json),
   };
 }
 
@@ -281,6 +298,9 @@ export function mapReview(row: ReviewRow): Review {
     status: row.status === "published" ? "published" : "pending",
     litterId: row.litter_id,
     video: row.media_type === "video" ? { provider: row.media_url ?? "file", title: "Filmed by the adopter" } : null,
+    media: row.media_url
+      ? { url: row.media_url, type: row.media_type === "video" ? "video" : "image" }
+      : null,
   };
 }
 
@@ -296,7 +316,7 @@ export function mapCareGuide(row: CareGuideRow): Article {
     breed: asBreed(row.breed),
     summary: row.excerpt ?? "",
     readTime: row.read_time ?? "5 min",
-    published: row.published_at ?? new Date().toISOString().slice(0, 10),
+    published: (row.published_at ?? new Date().toISOString()).slice(0, 10),
     updated: (row.updated_at ?? row.published_at ?? new Date().toISOString()).slice(0, 10),
     author: row.author ?? "Velvet Pixie Cattery",
     vetReviewed: row.vet_reviewed,

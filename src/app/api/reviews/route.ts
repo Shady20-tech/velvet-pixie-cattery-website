@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { requireConfirmedVisitor } from "@/lib/auth/guard";
 import { reviewNotification } from "@/lib/email/templates";
 import { sendEmail } from "@/lib/email/resend";
 import { isFormspreeConfigured, isResendConfigured, serverEnv } from "@/lib/env";
@@ -13,11 +14,12 @@ import { reviewSchema } from "@/lib/validation/review";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-async function storeReview(review: ReturnType<typeof reviewSchema.parse>) {
+async function storeReview(review: ReturnType<typeof reviewSchema.parse>, userId: string) {
   const supabase = getSupabase();
   if (!supabase) return { ok: false as const, error: "Supabase is not configured" };
 
   const { error } = await supabase.from("reviews").insert({
+    user_id: userId,
     client_name: review.name,
     contact_email: review.email,
     location: `${review.city}, ${review.state.toUpperCase()}`,
@@ -32,6 +34,9 @@ async function storeReview(review: ReturnType<typeof reviewSchema.parse>) {
 }
 
 export async function POST(request: Request) {
+  const gate = await requireConfirmedVisitor();
+  if (!gate.ok) return gate.response;
+
   const body: unknown = await request.json().catch(() => null);
   if (!body) {
     return NextResponse.json(
@@ -74,7 +79,7 @@ export async function POST(request: Request) {
   const delivered: string[] = [];
   const failures: string[] = [];
 
-  const stored = await storeReview(review);
+  const stored = await storeReview(review, gate.viewer.id);
   if (stored.ok) delivered.push("database");
   else failures.push(`database: ${stored.error}`);
 

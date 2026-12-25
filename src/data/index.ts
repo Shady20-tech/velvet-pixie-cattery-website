@@ -31,18 +31,27 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC",
 });
 
+function parseIsoDate(iso: string): Date | null {
+  if (!iso) return null;
+  const date = new Date(`${iso}T00:00:00Z`);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
 export function formatDate(iso: string): string {
-  return dateFormat.format(new Date(`${iso}T00:00:00Z`));
+  const date = parseIsoDate(iso);
+  return date ? dateFormat.format(date) : "";
 }
 
 export function formatMonthYear(iso: string): string {
-  return new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" }).format(
-    new Date(`${iso}T00:00:00Z`),
-  );
+  const date = parseIsoDate(iso);
+  return date
+    ? new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" }).format(date)
+    : "";
 }
 
 export function ageFrom(iso: string): string {
-  const born = new Date(`${iso}T00:00:00Z`);
+  const born = parseIsoDate(iso);
+  if (!born) return "—";
   const now = new Date();
   let months = (now.getUTCFullYear() - born.getUTCFullYear()) * 12;
   months -= born.getUTCMonth() - now.getUTCMonth();
@@ -55,7 +64,8 @@ export function ageFrom(iso: string): string {
 }
 
 export function weeksBetween(iso: string, until = new Date()): number {
-  const born = new Date(`${iso}T00:00:00Z`);
+  const born = parseIsoDate(iso);
+  if (!born) return 0;
   return Math.max(0, Math.floor((until.getTime() - born.getTime()) / (7 * 86_400_000)));
 }
 

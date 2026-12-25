@@ -15,12 +15,23 @@ export function KittenCard({ kitten, litter }: KittenCardProps) {
   return (
     <article className="flex h-full flex-col border border-stone bg-ivory">
       <div className="relative">
-        <MediaFrame
-          label={kitten.name}
-          aspect="square"
-          tone={litter.breed === "sphynx" ? "champagne" : "plum"}
-          showNote={false}
-        />
+        {kitten.photos?.[0] ? (
+          /* eslint-disable-next-line @next/next/no-img-element -- storage host is not known at build time */
+          <img
+            src={kitten.photos[0].url}
+            alt={`${kitten.name}, a ${breedLabels[litter.breed]} kitten`}
+            className="aspect-square w-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+        ) : (
+          <MediaFrame
+            label={kitten.name}
+            aspect="square"
+            tone={litter.breed === "sphynx" ? "champagne" : "plum"}
+            showNote={false}
+          />
+        )}
         <div className="absolute right-3 top-3">
           <StatusPill status={kitten.status} />
         </div>
