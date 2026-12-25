@@ -156,3 +156,18 @@ phase.
 - Verification gotcha: `pkill -f "next start"` does not stop the server (the process is
   `next-server`). Use `for pid in $(pgrep -f next-server); do kill -9 $pid; done`, or you will audit
   a stale prerender and conclude your fix did nothing.
+
+### Demo mode (no Supabase project required)
+
+`scripts/demo/` holds a fake Supabase — GoTrue, the PostgREST subset the app sends, and in-memory
+storage — so the site can be shown with working accounts before a project exists. Three commands:
+`npm run demo:stub`, `npm run demo:build`, `npm run demo:start` (see `scripts/demo/README.md`).
+
+- Seeded from `src/data/*.ts` with deterministic UUIDs, so the preview matches the unconfigured site
+  and the admin edit forms validate. Restarting the stub resets everything.
+- Accounts: `breeder@velvetpixiecattery.com` (staff, opens `/admin`) and
+  `adopter@velvetpixiecattery.com` (forms unlocked), password `VelvetPixie2026`.
+- Signup auto-confirms — there is no mailbox — so a new address can sign in straight away.
+- Photo uploads do not work in demo mode: the uploader runs in the browser and cannot reach the stub.
+- `demo:build` leaves demo keys inside `.next`. Never deploy that build; `npm run build` (Vercel's
+  own) has no Supabase keys and falls back to `src/data`, which is the correct production default.

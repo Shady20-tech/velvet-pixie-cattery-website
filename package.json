@@ -9,7 +9,10 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "audit:site": "node scripts/audit-site.mjs",
-    "audit:lighthouse": "node scripts/lighthouse-audit.mjs"
+    "audit:lighthouse": "node scripts/lighthouse-audit.mjs",
+    "demo:stub": "node --experimental-strip-types scripts/demo/supabase-stub.mjs",
+    "demo:build": "node scripts/demo/serve.mjs build",
+    "demo:start": "node scripts/demo/serve.mjs start"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
