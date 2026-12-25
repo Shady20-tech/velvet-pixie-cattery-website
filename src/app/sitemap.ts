@@ -1,11 +1,14 @@
 import type { MetadataRoute } from "next";
 
-import { articles, cats } from "@/data";
+import { getArticles, getCats } from "@/lib/cms";
 import { absoluteUrl } from "@/lib/seo";
 import { routes, type RouteDefinition } from "@/lib/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date();
+  const [cats, articles] = await Promise.all([getCats(), getArticles()]);
 
   const detailRoutes: RouteDefinition[] = [
     ...cats.map((cat) => ({

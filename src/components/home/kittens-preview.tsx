@@ -3,8 +3,11 @@ import { MediaFrame } from "@/components/ui/media-frame";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { adoptionIncludes } from "@/lib/content";
+import { getAvailableKittenCount } from "@/lib/cms";
 
-export function KittensPreview() {
+export async function KittensPreview() {
+  const availableKittenCount = await getAvailableKittenCount();
+
   return (
     <section className="border-b border-rose/30 bg-blush py-20 sm:py-24 lg:py-28">
       <div className="shell">
@@ -62,10 +65,14 @@ export function KittensPreview() {
                   Current status
                 </p>
                 <p className="mt-2 font-display text-[1.35rem] leading-tight text-espresso">
-                  Waitlist only
+                  {availableKittenCount > 0
+                    ? `${availableKittenCount} kitten${availableKittenCount === 1 ? "" : "s"} available`
+                    : "Waitlist only"}
                 </p>
                 <p className="mt-2 text-[0.9375rem] leading-relaxed text-espresso-muted">
-                  Live kitten listings arrive with the cattery database in Phase 4.
+                  {availableKittenCount > 0
+                    ? "Listed the day the litter is born, with exact birthdates and parentage."
+                    : "No kitten is open for reservation right now. Applications still reach the next litter."}
                 </p>
               </div>
             </div>

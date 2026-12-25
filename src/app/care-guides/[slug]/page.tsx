@@ -7,11 +7,13 @@ import { Ornament } from "@/components/ui/ornament";
 import { PageCta } from "@/components/ui/page-cta";
 import { PageIntro } from "@/components/ui/page-intro";
 import { Reveal } from "@/components/ui/reveal";
-import { articles, breedLabels, formatDate, getArticle } from "@/data";
+import { breedLabels, formatDate } from "@/data";
+import { getArticle, getArticles } from "@/lib/cms";
 import { absoluteUrl, articleJsonLd, createMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const articles = await getArticles();
   return articles.map((article) => ({ slug: article.slug }));
 }
 
@@ -19,7 +21,7 @@ type PageProps = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const article = getArticle(slug);
+  const article = await getArticle(slug);
 
   if (!article) return { title: "Guide not found" };
 
@@ -33,10 +35,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function CareGuidePage({ params }: PageProps) {
   const { slug } = await params;
-  const article = getArticle(slug);
+  const article = await getArticle(slug);
   if (!article) notFound();
 
-  const related = articles.find((entry) => entry.slug !== article.slug);
+  const related = (await getArticles()).find((entry) => entry.slug !== article.slug);
 
   return (
     <>

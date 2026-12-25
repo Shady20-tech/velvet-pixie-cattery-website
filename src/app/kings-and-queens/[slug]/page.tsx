@@ -10,22 +10,15 @@ import { PageCta } from "@/components/ui/page-cta";
 import { PageIntro } from "@/components/ui/page-intro";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import {
-  ageFrom,
-  breedLabels,
-  cats,
-  formatDate,
-  getCat,
-  litters,
-  litterParents,
-  roleLabels,
-} from "@/data";
+import { ageFrom, breedLabels, formatDate, roleLabels } from "@/data";
+import { getCat, getCats, getLitters } from "@/lib/cms";
 import { absoluteUrl, createMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
 export const revalidate = 86400;
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const cats = await getCats();
   return cats.map((cat) => ({ slug: cat.slug }));
 }
 
@@ -33,7 +26,7 @@ type PageProps = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const cat = getCat(slug);
+  const cat = await getCat(slug);
 
   if (!cat) {
     return { title: "Cat not found" };
@@ -49,10 +42,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function CatPage({ params }: PageProps) {
   const { slug } = await params;
-  const cat = getCat(slug);
+  const cat = await getCat(slug);
   if (!cat) notFound();
 
   const tone = cat.breed === "devon-rex" ? "mulberry" : "clay";
+  const [litters, cats] = await Promise.all([getLitters(), getCats()]);
   const relatedLitters = litters.filter(
     (litter) => litter.sireSlug === cat.slug || litter.damSlug === cat.slug,
   );
@@ -194,8 +188,9 @@ export default async function CatPage({ params }: PageProps) {
 
           <div className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {relatedLitters.map((litter) => {
-              const { sire, dam } = litterParents(litter);
-              const partner = sire.slug === cat.slug ? dam : sire;
+              const partnerSlug = litter.sireSlug === cat.slug ? litter.damSlug : litter.sireSlug;
+              const partner = cats.find((entry) => entry.slug === partnerSlug);
+              if (!partner) return null;
               const isCurrent = litter.status === "nursery";
 
               return (

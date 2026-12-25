@@ -12,7 +12,8 @@ import { PageCta } from "@/components/ui/page-cta";
 import { PageIntro } from "@/components/ui/page-intro";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { cats } from "@/data";
+import type { Cat } from "@/data";
+import { getCats } from "@/lib/cms";
 import { createMetadata } from "@/lib/seo";
 import { publishedValue, siteConfig } from "@/lib/site";
 
@@ -25,13 +26,15 @@ export const metadata: Metadata = createMetadata({
 
 export const revalidate = 86400;
 
-const counts: Record<CatFilter, number> = {
-  all: cats.length,
-  "devon-rex": cats.filter((cat) => cat.breed === "devon-rex").length,
-  sphynx: cats.filter((cat) => cat.breed === "sphynx").length,
-  kings: cats.filter((cat) => cat.role === "stud").length,
-  queens: cats.filter((cat) => cat.role === "dam").length,
-};
+function countCats(cats: Cat[]): Record<CatFilter, number> {
+  return {
+    all: cats.length,
+    "devon-rex": cats.filter((cat) => cat.breed === "devon-rex").length,
+    sphynx: cats.filter((cat) => cat.breed === "sphynx").length,
+    kings: cats.filter((cat) => cat.role === "stud").length,
+    queens: cats.filter((cat) => cat.role === "dam").length,
+  };
+}
 
 const filterLabels: Record<CatFilter, string> = {
   all: "All breeding cats",
@@ -71,6 +74,8 @@ type PageProps = {
 export default async function KingsAndQueensPage({ searchParams }: PageProps) {
   const params = await searchParams;
   const active = parseCatFilter(params.filter);
+  const cats = await getCats();
+  const counts = countCats(cats);
   const visible = filterCats(cats, active);
 
   return (

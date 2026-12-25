@@ -6,7 +6,7 @@ import { PageCta } from "@/components/ui/page-cta";
 import { PageIntro } from "@/components/ui/page-intro";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { publishedReviews, reviews } from "@/data";
+import { getPublishedReviews } from "@/lib/cms";
 import { createMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
@@ -16,8 +16,6 @@ export const metadata: Metadata = createMetadata({
     "Verified reviews and photos from Velvet Pixie Cattery adopters — each one tied to a completed adoption, published unedited, and never bought or incentivised.",
   path: "/reviews",
 });
-
-const pendingCount = reviews.filter((review) => review.status === "pending").length;
 
 const policy = [
   {
@@ -36,7 +34,8 @@ const policy = [
   },
 ];
 
-export default function ReviewsPage() {
+export default async function ReviewsPage() {
+  const publishedReviews = await getPublishedReviews();
   const withVideo = publishedReviews.filter((review) => review.format === "video").length;
 
   return (
@@ -65,9 +64,7 @@ export default function ReviewsPage() {
                 Moderation
               </dt>
               <dd className="mt-1 text-[0.875rem] text-ivory">
-                {pendingCount > 0
-                  ? `${pendingCount} review${pendingCount === 1 ? "" : "s"} awaiting approval`
-                  : "No reviews awaiting approval"}
+                Every submission is read and approved by a person before it appears here.
               </dd>
             </div>
           </dl>

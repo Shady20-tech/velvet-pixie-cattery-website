@@ -1,7 +1,7 @@
 import type { Litter } from "./types";
 
 /**
- * Litter records — sample data until Phase 4 moves listings into Supabase.
+ * Litter records — sample data, used when Supabase is not configured.
  * `reviewIds` join to the published reviews in `reviews.ts`.
  */
 export const litters: Litter[] = [

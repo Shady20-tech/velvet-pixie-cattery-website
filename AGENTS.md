@@ -56,19 +56,48 @@ lives in `docs/PHASE-01-FOUNDATION.md` — read it before starting any new phase
   Waitlist. Never Buy, Shop, Add to Cart, Checkout, or price-per-item language.
 - Placeholder media only: `<MediaFrame>` labelled frames, never stock or AI cat photos.
 
-### Data layer (Phase 3)
+### Data layer (Phase 3) and the Supabase seam (Phase 4)
 
-- All showcase content lives in `src/data/` as typed arrays; pages import selectors from
-  `src/data/index.ts` and never reach into the arrays directly. Phase 4 replaces the array reads
-  with Supabase queries behind the same selectors.
+- **Pages never import raw arrays.** Server components call the async selectors in `src/lib/cms.ts`
+  (`getCats`, `getCat`, `getLitters`, `getNurseryLitters`, `getArchivedLitters`, `getKitten`,
+  `getPublishedReviews`, `getArticles`, `getArticle`, `getAvailableKittenCount`, `parentsFor`). Each is
+  `cache()`d and falls back to `src/data/` when Supabase is unconfigured or a query fails.
+- `src/lib/supabase/` owns the database: `client.ts` (anon + service-role clients), `queries.ts`
+  (returns `null` on failure, never throws), `mappers.ts` (row → domain type), `markdown.ts`
+  (`content_mdx` subset → `ArticleSection[]`).
+- Pure helpers can still come from `@/data`: `formatDate`, `ageFrom`, `breedLabels`, `roleLabels`,
+  status labels, and types. `litterParents`/`reviewsForLitter` are mock-only — pages compute parents
+  from `getCats()` and pass them into `LitterBlock`, which no longer looks anything up itself.
 - `cats.ts`, `litters.ts` and `reviews.ts` hold **staging records** — invented names, dates, test
-  results and adopter quotes, so the pages could be built. They must be replaced with verified
-  records before launch; publishing them as-is would misrepresent health results and reviews.
-- `Review.status` (`published | pending`) is the moderation state. Public pages read
-  `publishedReviews` only. The review form is local-state only and must never claim to have stored
-  submissions until Phase 4 wires a POST.
-- Filter and prefill state travels in the URL: `/kings-and-queens?filter=queens`,
-  `/apply?kitten=<slug>`. Both resolve server-side, so those two routes render dynamically.
+  results and adopter quotes. `supabase/seed.sql` repeats the same idea for Postgres. Neither may ship
+  as real content.
+- `LitterStatus` gained `planned`; a planned litter renders nowhere yet by design.
+- Reviews: public reads are RLS-limited to `status = 'published'`, so the UI must not display counts of
+  pending reviews. Submissions POST to `/api/reviews` and land as `pending`.
+
+### Forms and integrations (Phase 4)
+
+- Three POST routes: `/api/applications`, `/api/enquiries`, `/api/reviews`. All zod-validate, all run
+  on the node runtime, all throttled per IP via `src/lib/rate-limit.ts`, all carry a `website` honeypot
+  that must be accepted by the schema and rejected in the route.
+- **Never report success for a submission nothing received.** If no channel accepts it the route returns
+  503 with a mailto fallback and the form shows an error banner. Partial delivery returns 200 plus the
+  list of channels that worked.
+- Delivery channels, in order: Supabase insert (service role when available, else the anon insert
+  policy), Formspree (`FORMSPREE_FORM_ID`), Resend (`RESEND_API_KEY`, REST — no SDK). Email templates
+  live in `src/lib/email/templates.ts` and send both `html` and `text`; applicant forms use
+  `adoptions@` as the sending identity and `hello@` for enquiries.
+- Secrets stay in `.env.local` (gitignored). `.env.example` is the contract — add any new key there.
+- Client forms are the only `"use client"` components under `src/components/forms/`; they own their own
+  `idle | submitting | success | error` state and map `errors: { field: message }` to the field.
+
+### Repo layout additions
+
+- `supabase/schema.sql` (tables, RLS, buckets, triggers), `supabase/seed.sql` (invented dev data),
+  `supabase/README.md` (setup, staff row, RLS table).
+- `src/lib/forms|email|validation|rate-limit|applications|formspree.ts` hold the delivery pipeline.
+- Location is real now: `siteConfig.location` = Tampa, Florida, surfaced in the footer, `/contact` and
+  the JSON-LD `PostalAddress`.
 
 ### Gotchas
 

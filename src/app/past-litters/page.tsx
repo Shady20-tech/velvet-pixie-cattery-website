@@ -5,7 +5,8 @@ import { PageCta } from "@/components/ui/page-cta";
 import { PageIntro } from "@/components/ui/page-intro";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { archivedLitters, formatMonthYear, publishedReviews } from "@/data";
+import { formatMonthYear } from "@/data";
+import { getArchivedLitters, getCats, getPublishedReviews } from "@/lib/cms";
 import { createMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
@@ -16,10 +17,13 @@ export const metadata: Metadata = createMetadata({
   path: "/past-litters",
 });
 
-const placed = archivedLitters.reduce((total, litter) => total + litter.kittens.length, 0);
-const earliest = archivedLitters[archivedLitters.length - 1];
+export default async function PastLittersPage() {
+  const archivedLitters = await getArchivedLitters();
+  const publishedReviews = await getPublishedReviews();
+  const cats = await getCats();
+  const placed = archivedLitters.reduce((total, litter) => total + litter.kittens.length, 0);
+  const earliest = archivedLitters[archivedLitters.length - 1];
 
-export default function PastLittersPage() {
   return (
     <>
       <PageIntro
@@ -68,7 +72,13 @@ export default function PastLittersPage() {
           <div className="mt-10 grid gap-10">
             {archivedLitters.map((litter) => (
               <Reveal key={litter.id}>
-                <LitterBlock litter={litter} variant="archive" />
+                <LitterBlock
+                  litter={litter}
+                  variant="archive"
+                  sire={cats.find((cat) => cat.slug === litter.sireSlug)}
+                  dam={cats.find((cat) => cat.slug === litter.damSlug)}
+                  reviews={publishedReviews.filter((review) => review.litterId === litter.id)}
+                />
               </Reveal>
             ))}
           </div>

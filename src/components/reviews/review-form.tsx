@@ -6,10 +6,60 @@ const inputClass =
   "w-full border border-stone bg-ivory px-4 py-3 text-[0.9375rem] text-espresso transition-colors placeholder:text-espresso-muted focus:border-plum focus:outline-none";
 const labelClass = "mb-2 block text-[0.8125rem] uppercase tracking-[0.2em] text-espresso-muted";
 
-export function ReviewForm() {
-  const [submitted, setSubmitted] = useState(false);
+type Status = "idle" | "submitting" | "success" | "error";
 
-  if (submitted) {
+type ApiResponse = { ok?: boolean; reference?: string; message?: string; errors?: Record<string, string> };
+
+export function ReviewForm() {
+  const [status, setStatus] = useState<Status>("idle");
+  const [message, setMessage] = useState("");
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [reference, setReference] = useState("");
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+
+    setStatus("submitting");
+    setErrors({});
+    setMessage("");
+
+    try {
+      const response = await fetch("/api/reviews", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: String(data.get("name") ?? ""),
+          email: String(data.get("email") ?? ""),
+          city: String(data.get("city") ?? ""),
+          state: String(data.get("state") ?? ""),
+          kitten: String(data.get("kitten") ?? ""),
+          format: String(data.get("format") ?? "none"),
+          quote: String(data.get("quote") ?? ""),
+          consent: data.get("consent") === "on",
+          website: String(data.get("website") ?? ""),
+        }),
+      });
+      const result = (await response.json().catch(() => ({}))) as ApiResponse;
+
+      if (!response.ok || !result.ok) {
+        setStatus("error");
+        setErrors(result.errors ?? {});
+        setMessage(result.message ?? "We could not send that review. Please try again.");
+        return;
+      }
+
+      setReference(result.reference ?? "");
+      setStatus("success");
+      form.reset();
+    } catch {
+      setStatus("error");
+      setMessage("The connection dropped before we got your review. Please try again.");
+    }
+  }
+
+  if (status === "success") {
     return (
       <div className="border border-sage-ink/40 bg-sage/40 p-8 sm:p-10">
         <p className="eyebrow text-sage-ink">Submitted</p>
@@ -21,9 +71,14 @@ export function ReviewForm() {
           we do not remove fair criticism. If we need to check a detail with you, we will email the
           address you gave us.
         </p>
+        {reference ? (
+          <p className="mt-4 text-[0.8125rem] uppercase tracking-[0.16em] text-espresso-muted">
+            Reference {reference}
+          </p>
+        ) : null}
         <button
           type="button"
-          onClick={() => setSubmitted(false)}
+          onClick={() => setStatus("idle")}
           className="mt-6 text-[0.8125rem] uppercase tracking-[0.18em] text-plum underline decoration-champagne decoration-1 underline-offset-4 hover:text-plum-deep"
         >
           Write another review
@@ -35,10 +90,8 @@ export function ReviewForm() {
   return (
     <form
       className="border border-stone bg-ivory p-7 sm:p-9"
-      onSubmit={(event) => {
-        event.preventDefault();
-        setSubmitted(true);
-      }}
+      onSubmit={handleSubmit}
+      noValidate
     >
       <div className="border-b border-stone pb-5">
         <h3 className="text-[1.5rem] text-espresso">Leave a review</h3>
@@ -149,12 +202,38 @@ export function ReviewForm() {
         </span>
       </label>
 
+      <div className="sr-only" aria-hidden="true">
+        <label htmlFor="review-website">Website</label>
+        <input id="review-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
+
+      {status === "error" && message ? (
+        <div role="alert" className="mt-6 border-l-2 border-rose-ink bg-blush/40 px-5 py-4">
+          <p className="text-[0.9375rem] leading-relaxed text-espresso-soft">{message}</p>
+          {Object.keys(errors).length > 0 ? (
+            <ul className="mt-2 grid gap-1 text-[0.875rem] leading-relaxed text-espresso-muted">
+              {Object.entries(errors).map(([field, detail]) => (
+                <li key={field}>{detail}</li>
+              ))}
+            </ul>
+          ) : null}
+          <p className="mt-2 text-[0.875rem] text-espresso-muted">
+            Or write to{" "}
+            <a href="mailto:hello@velvetpixiecattery.com" className="text-plum underline underline-offset-4">
+              hello@velvetpixiecattery.com
+            </a>
+            .
+          </p>
+        </div>
+      ) : null}
+
       <div className="mt-7 flex flex-wrap items-center gap-4 border-t border-stone pt-6">
         <button
           type="submit"
-          className="inline-flex items-center gap-2 whitespace-nowrap rounded-[2px] bg-plum px-7 py-3.5 text-[0.8125rem] font-medium uppercase tracking-[0.18em] text-ivory transition-colors hover:bg-plum-deep"
+          disabled={status === "submitting"}
+          className="inline-flex items-center gap-2 whitespace-nowrap rounded-[2px] bg-plum px-7 py-3.5 text-[0.8125rem] font-medium uppercase tracking-[0.18em] text-ivory transition-colors hover:bg-plum-deep disabled:cursor-not-allowed disabled:opacity-70"
         >
-          Submit review
+          {status === "submitting" ? "Sending…" : "Submit review"}
           <span aria-hidden="true">→</span>
         </button>
         <p className="text-[0.8125rem] leading-relaxed text-espresso-muted">

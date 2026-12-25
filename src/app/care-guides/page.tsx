@@ -6,7 +6,8 @@ import { PageCta } from "@/components/ui/page-cta";
 import { PageIntro } from "@/components/ui/page-intro";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { articles, breedLabels, plannedGuides } from "@/data";
+import { breedLabels, plannedGuides } from "@/data";
+import { getArticles } from "@/lib/cms";
 import { breeds } from "@/lib/content";
 import { createMetadata } from "@/lib/seo";
 
@@ -17,7 +18,8 @@ export const metadata: Metadata = createMetadata({
   path: "/care-guides",
 });
 
-export default function CareGuidesPage() {
+export default async function CareGuidesPage() {
+  const articles = await getArticles();
   return (
     <>
       <PageIntro

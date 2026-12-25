@@ -21,7 +21,7 @@ export const siteConfig = {
   locale: "en_US",
   tagline: "TICA & CFA registered Devon Rex and Sphynx, raised underfoot.",
   description:
-    "Velvet Pixie Cattery is a TICA & CFA registered Devon Rex and Sphynx cattery in the United States. Health-tested parents, a transparent adoption process, and kittens raised underfoot in a private family home.",
+    "Velvet Pixie Cattery is a TICA & CFA registered Devon Rex and Sphynx cattery in Tampa, Florida. Health-tested parents, a transparent adoption process, and kittens raised underfoot in a private family home.",
   keywords: [
     "Devon Rex breeder",
     "Sphynx breeder",
@@ -38,9 +38,13 @@ export const siteConfig = {
     cfa: "[PLACEHOLDER]",
   },
   location: {
-    region: "[PLACEHOLDER — State]",
+    city: "Tampa",
+    region: "Florida",
+    regionCode: "FL",
     country: "United States",
     countryCode: "US",
+    display: "Tampa, Florida",
+    pickupNote: "Pickup is in Tampa, Florida. Travel is by in-cabin flight nanny only — never cargo.",
   },
   emails: {
     adoptions: "adoptions@velvetpixiecattery.com",
@@ -119,6 +123,8 @@ export const footerNav = [
       { label: "Care Guides", href: "/care-guides" },
       { label: "FAQ", href: "/faq" },
       { label: "Health Guarantee", href: "/process#health-guarantee" },
+      { label: "Breeding Rights", href: "/breeding-rights" },
+      { label: "Contact", href: "/contact" },
     ],
   },
 ] as const;
@@ -164,5 +170,12 @@ export const routes: RouteDefinition[] = [
     changeFrequency: "monthly",
   },
   { path: "/reviews", label: "Reviews", priority: 0.6, changeFrequency: "monthly" },
+  {
+    path: "/breeding-rights",
+    label: "Breeding Rights",
+    priority: 0.5,
+    changeFrequency: "yearly",
+  },
+  { path: "/contact", label: "Contact", priority: 0.7, changeFrequency: "yearly" },
   { path: "/faq", label: "FAQ", priority: 0.7, changeFrequency: "monthly" },
 ];

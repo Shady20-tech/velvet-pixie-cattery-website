@@ -1,7 +1,7 @@
 /**
  * Editorial content for Phase 1 placeholder pages.
  * Copy is written to be replaced by verified facts (Phase 2) and database
- * records (Phase 4) — nothing here invents pricing, litters or credentials.
+ * records — nothing here invents pricing, litters or credentials.
  */
 
 export type Breed = {

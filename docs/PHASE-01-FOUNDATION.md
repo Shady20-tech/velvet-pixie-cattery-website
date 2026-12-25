@@ -641,3 +641,153 @@ detail pages + icons + OG image). Screens checked at 1440 px with headless Chrom
 4. `/apply` needs the same treatment: real POST, Resend confirmation to `adoptions@`.
 5. Rebuild `/admin` with the reviews queue first, since it is the only moderation surface the data
    already expects.
+
+---
+
+# Phase 4 — Supabase, the application pipeline and Resend
+
+Status: implemented and verified against a local stub. Supabase itself is not connected yet: no
+project credentials exist in this repo, so every read falls back to `src/data/` and the forms report
+delivery honestly instead of pretending.
+
+## 1. Database (`supabase/schema.sql`)
+
+Seven tables, all with RLS enabled:
+
+| Table          | Purpose                    | Public access                          |
+| -------------- | -------------------------- | -------------------------------------- |
+| `staff`        | who may write              | none                                   |
+| `cats`         | kings and queens           | read                                   |
+| `litters`      | litters and pairing        | read                                   |
+| `kittens`      | kittens per litter         | read                                   |
+| `applications` | kitten applications        | **insert only**                        |
+| `reviews`      | adopter reviews            | read where `status = 'published'`, insert where `status = 'pending'` |
+| `care_guides`  | long-form care writing     | read where `published_at is not null`  |
+
+- `is_staff()` is a `security definer` function that reads `staff` by `auth.uid()`; every write policy
+  goes through it. The service-role key bypasses RLS, a browser session never does.
+- `applications` is write-only for the public by design: no browser can enumerate applicants.
+- Enumerations are database `check` constraints, not free text: `breed`, `role`, `status`, `media_type`,
+  `home_type`, `rating between 1 and 5`, and the five agreement booleans all have defaults of `false`.
+- Storage: `cat-media` and `health-pdfs`, both public-read / staff-write, with per-operation policies.
+  Public health PDFs are a deliberate trade-off, documented in `supabase/README.md` § 6.
+- `supabase/seed.sql` holds invented staging records (clearly labelled) so mappers and pages can be
+  exercised against real Postgres.
+
+## 2. Read path (`src/lib/supabase/*` → `src/lib/cms.ts`)
+
+- `client.ts` — one anonymous client (RLS-bound) and one service-role client (server-only), both
+  memoised, both with session persistence disabled.
+- `mappers.ts` — row → domain type. This is where the database's flat health columns
+  (`hcm_scan_date`, `hcm_result`, `felv_fiv_status`, `cms_pkd_results`) become the `HealthTest[]`
+  the UI renders, and where `under_evaluation`/`placed` become `under-evaluation`/`home`.
+- `markdown.ts` — a small Markdown subset for `care_guides.content_mdx`: `##` sections, paragraphs,
+  bullets, ordered lists, `>` callouts (auto-flagged `warning` on never/avoid wording) and pipe tables.
+- `queries.ts` — `fetchCats`, `fetchLitters`, `fetchPublishedReviews`, `fetchCareGuides`. Each returns
+  `null` rather than throwing when Supabase is unconfigured or a query fails.
+- `cms.ts` — the seam pages import: `getCats`, `getCat`, `getLitters`, `getNurseryLitters`,
+  `getArchivedLitters`, `getKitten`, `getPublishedReviews`, `getArticles`, `getArticle`,
+  `getAvailableKittenCount`, `parentsFor`. Each is wrapped in React `cache()` and falls back to
+  `src/data/`. A Supabase outage degrades the site; it does not 500 it.
+- Pages converted to async reads: `/kings-and-queens` (index + profile), `/kittens`, `/past-litters`,
+  `/reviews`, `/care-guides` (index + article), `/apply`, `sitemap.ts`, and the three home previews.
+  `generateStaticParams` now reads the same seam, so new database records become prerendered routes.
+- `LitterBlock` no longer looks up its own parents: pages pass `sire`, `dam` and `reviews`, which is
+  what makes a database-backed litter renderable when a parent row is missing.
+- The reviews page stopped publishing a "N pending" moderation counter: with RLS the public cannot see
+  pending rows, so the number would always be zero, and moderation volume is not the public's business.
+
+## 3. Write path (`src/app/api/*`)
+
+Three POST routes, all `nodejs` runtime, all `force-dynamic`:
+
+| Route              | Validates            | Stores              | Notifies                                  |
+| ------------------ | -------------------- | ------------------- | ----------------------------------------- |
+| `/api/applications`| `applicationSchema`  | `applications`      | Formspree + Resend: applicant and breeder |
+| `/api/enquiries`   | `enquirySchema`      | —                   | Formspree + Resend: sender and `hello@`   |
+| `/api/reviews`     | `reviewSchema`       | `reviews` (pending) | Resend to `hello@`, Formspree fallback    |
+
+Shared behaviour:
+
+- **zod first.** Field errors come back as `errors: { field: message }` with a 422, and each form maps
+  them next to the offending input.
+- **Honeypot:** a hidden `website` field is accepted by the schema and short-circuits the route with a
+  fake success, so bots get no signal that they were caught.
+- **Throttle:** in-memory sliding window (4 applications / 5 enquiries / 3 reviews per IP per 10
+  minutes) with `Retry-After`. Best-effort by design, documented in `src/lib/rate-limit.ts`.
+- **Body cap:** `content-length` guard (32 KB applications, 16 KB anything else).
+- **Honest failure:** if no channel accepted the submission the route returns **503** with a mailto
+  fallback. A form never says "sent" when nothing was sent. Partial success returns 200 with the list
+  of channels that worked, and logs the rest.
+- **No PII in logs:** failures log the reference code and the vendor error only.
+
+Resend is called over REST (`https://api.resend.com/emails`) rather than through the SDK — two emails,
+no dependency. Every email is sent as both HTML and plain text, with the applicant's address as
+`reply_to` on the breeder notification and `adoptions@` as `reply_to` on the confirmation.
+
+## 4. The form (`/apply`)
+
+Six numbered sections in one page, all client-validated on the server and never trusting HTML alone:
+
+1. Contact — name, email, phone, city and state.
+2. Home environment — own/rent/other (the lease-approval question appears only when renting), who
+   lives at home.
+3. Other pets and vet — yes/no plus detail, vet practice or "still choosing one".
+4. Experience and timing — free-text history, timeline select, how they found us.
+5. Kitten preference — breed, the kitten or litter (locked when the page was opened with
+   `?kitten=<slug>`), breeding-rights interest with a link to the contract, free-text notes.
+6. The five commitments — 72-hour vet exam, spay/neuter at six months, indoor-only, no declawing,
+   lifetime take-back. Each is required and stored as its own column.
+
+`?kitten=<slug>` resolves server-side through `getKitten()`; the context card shows the kitten's status,
+litter, birthdate and parents, and the kitten's name is what the breeder sees first. Success swaps the
+form for a confirmation panel with the reference code (`VP-YYMM-XXXX`).
+
+## 5. New pages
+
+- **`/breeding-rights`** — the breeding contract in plain language: eligibility, twelve numbered
+  clauses (cattery name on every registration, testing schedule, no caging, guarantee pass-through,
+  records, no resale, fee, Florida venue), what we refuse, and how a placement starts. This is what the
+  "breeding rights" checkbox in section 5 links to.
+- **`/contact`** — enquiry form with an **optional** travel preference (pickup in Tampa / in-cabin
+  flight nanny / not decided), the three inboxes with response times, the Tampa, Florida address
+  policy, and a "before you send money" block. Added to `routes` and the footer.
+- Tampa, Florida now lives in `siteConfig.location` and appears in the footer's cattery block, the
+  contact page, the JSON-LD `PostalAddress` (`addressLocality: Tampa`, `addressRegion: Florida`) and
+  the organisation description.
+
+## 6. Environment (`.env.example`)
+
+`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`,
+`RESEND_API_KEY`, `RESEND_FROM_ADOPTIONS|HEALTH|HELLO`, `ADMIN_NOTIFY_EMAIL`, `FORMSPREE_FORM_ID`,
+`FORMSPREE_ENQUIRY_FORM_ID`. Two commented test seams (`FORMSPREE_BASE_URL`, `RESEND_BASE_URL`) point
+the delivery path at a local stub; both default to the vendor endpoint.
+
+## 7. Verification
+
+- `tsc --noEmit` clean · `eslint .` clean · `next build` clean: 28 routes (3 POST routes, `/contact`,
+  `/breeding-rights`, SSG cat profiles and articles).
+- Delivery exercised end-to-end against a local stub standing in for Formspree and Resend:
+  - valid application → `200 {delivered: ["formspree", "applicant email", "breeder email"]}`;
+  - the stubbed Formspree received the full payload with `_subject` and reference;
+  - the applicant email came **from** `adoptions@velvetpixiecattery.com` with `reply_to` the same;
+  - the breeder email went to `adoptions@` with `reply_to` the applicant;
+  - enquiry with travel preference reached Formspree as `flight-nanny`, and arrived as "Not given"
+    when the field was omitted (it is optional);
+  - invalid payloads → 422 with per-field messages; honeypot → fake 200; 5th application → 429.
+- With no credentials at all: valid application → **503** with the mailto fallback, and the form shows
+  an error banner rather than a false confirmation. Contact form success state confirmed in the
+  browser with a live reference code.
+- `/apply?kitten=pip-litter-vii` renders the greyed kitten card (Pip, Litter VII, Ash × Goldie) and
+  locks the kitten field; section 06 and the submit button verified present in the server HTML.
+
+## 8. Phase 5 hand-off
+
+1. `/admin` is still a placeholder. It needs Supabase Auth (magic link), a `staff` row for the breeder,
+   and three queues: applications (approve / waitlist / decline), reviews (publish), care guides (edit).
+2. Real records must replace `src/data/*` at the same time the seed is retired — the fallback exists so
+   the site never blanks, not so invented data can ship.
+3. Health PDFs: public buckets are a placeholder decision; signed URLs if records become sensitive.
+4. Rate limiting is per-instance; move to Upstash or a Supabase table before paid traffic.
+5. Formspree and Resend both need verified domains: Cloudflare Email Routing for the three inboxes,
+   Resend DKIM for `velvetpixiecattery.com`, then set `FORMSPREE_FORM_ID`.

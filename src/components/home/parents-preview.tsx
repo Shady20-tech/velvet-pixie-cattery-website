@@ -4,11 +4,12 @@ import { MediaFrame } from "@/components/ui/media-frame";
 import { TextLink } from "@/components/ui/button-link";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { cats, formatDate, breedLabels, roleLabels } from "@/data";
+import { formatDate, breedLabels, roleLabels } from "@/data";
+import { getCats } from "@/lib/cms";
 
-const featured = cats.slice(0, 4);
+export async function ParentsPreview() {
+  const featured = (await getCats()).slice(0, 4);
 
-export function ParentsPreview() {
   return (
     <section className="border-y border-mauve-ink/20 bg-mauve py-20 sm:py-24 lg:py-28">
       <div className="shell">

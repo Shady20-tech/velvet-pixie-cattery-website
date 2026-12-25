@@ -6,8 +6,8 @@ import { PageCta } from "@/components/ui/page-cta";
 import { PageIntro } from "@/components/ui/page-intro";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { availableKittenCount, nurseryLitters } from "@/data";
 import { adoptionIncludes } from "@/lib/content";
+import { getAvailableKittenCount, getCats, getNurseryLitters } from "@/lib/cms";
 import { createMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
@@ -63,7 +63,10 @@ const statusGlossary = [
   },
 ];
 
-export default function KittensPage() {
+export default async function KittensPage() {
+  const nurseryLitters = await getNurseryLitters();
+  const cats = await getCats();
+  const availableKittenCount = await getAvailableKittenCount();
   const litterWord = nurseryLitters.length === 1 ? "litter" : "litters";
 
   return (
@@ -107,7 +110,12 @@ export default function KittensPage() {
           <div className="mt-10 grid gap-10">
             {nurseryLitters.map((litter) => (
               <Reveal key={litter.id}>
-                <LitterBlock litter={litter} variant="nursery" />
+                <LitterBlock
+                  litter={litter}
+                  variant="nursery"
+                  sire={cats.find((cat) => cat.slug === litter.sireSlug)}
+                  dam={cats.find((cat) => cat.slug === litter.damSlug)}
+                />
               </Reveal>
             ))}
           </div>

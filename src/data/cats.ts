@@ -3,7 +3,7 @@ import type { Cat } from "./types";
 /**
  * Breeding-cat records.
  *
- * This is the shape Phase 4 will read from Supabase. The values below are
+ * This is the shape the Supabase mapper produces. The values below are
  * sample records used to build and review the pages — replace names, dates and
  * test results with the cattery's own before launch.
  */

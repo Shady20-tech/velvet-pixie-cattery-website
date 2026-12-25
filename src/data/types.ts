@@ -46,7 +46,7 @@ export type HealthTest = {
   status: "clear" | "negative" | "pending";
 };
 
-export type LitterStatus = "nursery" | "archived";
+export type LitterStatus = "nursery" | "archived" | "planned";
 
 export type KittenStatus = "available" | "under-evaluation" | "reserved" | "home";
 

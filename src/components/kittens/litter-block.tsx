@@ -5,9 +5,9 @@ import { Reveal } from "@/components/ui/reveal";
 import {
   breedLabels,
   formatDate,
-  litterParents,
-  reviewsForLitter,
+  type Cat,
   type Litter,
+  type Review,
 } from "@/data";
 
 function ParentLink({ slug, callName, role }: { slug: string; callName: string; role: string }) {
@@ -24,9 +24,16 @@ function ParentLink({ slug, callName, role }: { slug: string; callName: string; 
   );
 }
 
-export function LitterBlock({ litter, variant }: { litter: Litter; variant: "nursery" | "archive" }) {
-  const { sire, dam } = litterParents(litter);
-  const linkedReviews = reviewsForLitter(litter.id);
+type LitterBlockProps = {
+  litter: Litter;
+  variant: "nursery" | "archive";
+  sire?: Cat;
+  dam?: Cat;
+  reviews?: Review[];
+};
+
+export function LitterBlock({ litter, variant, sire, dam, reviews = [] }: LitterBlockProps) {
+  const linkedReviews = reviews;
 
   return (
     <article className="border border-stone bg-ivory">
@@ -37,7 +44,8 @@ export function LitterBlock({ litter, variant }: { litter: Litter; variant: "nur
               {breedLabels[litter.breed]} · {litter.name}
             </p>
             <h3 className="mt-2 text-[clamp(1.5rem,2.6vw,2.1rem)] leading-tight text-espresso">
-              {sire.callName} <span className="italic text-plum">×</span> {dam.callName}
+              {sire?.callName ?? "Sire"} <span className="italic text-plum">×</span>{" "}
+              {dam?.callName ?? "Dam"}
             </h3>
           </div>
           <p className="text-[0.8125rem] uppercase tracking-[0.16em] text-espresso-muted">
@@ -56,11 +64,11 @@ export function LitterBlock({ litter, variant }: { litter: Litter; variant: "nur
               Parents
             </dt>
             <dd className="mt-0.5 flex flex-wrap items-center gap-x-3">
-              <ParentLink slug={sire.slug} callName={sire.callName} role="king" />
+              {sire ? <ParentLink slug={sire.slug} callName={sire.callName} role="king" /> : "—"}
               <span aria-hidden="true" className="text-champagne">
                 ×
               </span>
-              <ParentLink slug={dam.slug} callName={dam.callName} role="queen" />
+              {dam ? <ParentLink slug={dam.slug} callName={dam.callName} role="queen" /> : "—"}
             </dd>
           </div>
           <div>

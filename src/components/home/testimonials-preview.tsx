@@ -3,11 +3,12 @@ import Link from "next/link";
 import { TextLink } from "@/components/ui/button-link";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { breedLabels, publishedReviews } from "@/data";
+import { breedLabels } from "@/data";
+import { getPublishedReviews } from "@/lib/cms";
 
-const featured = publishedReviews.slice(0, 3);
+export async function TestimonialsPreview() {
+  const featured = (await getPublishedReviews()).slice(0, 3);
 
-export function TestimonialsPreview() {
   return (
     <section className="border-y border-sage-ink/20 bg-sage py-20 sm:py-24 lg:py-28">
       <div className="shell">

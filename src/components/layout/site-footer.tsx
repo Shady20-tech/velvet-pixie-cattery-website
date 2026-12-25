@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { Logo } from "@/components/ui/logo";
 import { Ornament } from "@/components/ui/ornament";
-import { footerNav, publishedValue, siteConfig } from "@/lib/site";
+import { footerNav, siteConfig } from "@/lib/site";
 
 const contactRows = [
   { label: "Adoptions & waitlist", email: siteConfig.emails.adoptions },
@@ -41,6 +41,20 @@ export function SiteFooter() {
                 </li>
               ))}
             </ul>
+
+            <div className="mt-7 border-l border-ivory/20 pl-4">
+              <span className="block text-[0.8125rem] uppercase tracking-[0.2em] text-ivory/80">
+                Cattery
+              </span>
+              <p className="mt-1 text-[0.9375rem] text-ivory/85">{siteConfig.location.display}</p>
+              <p className="text-[0.8125rem] text-ivory/70">Visits and pickup by appointment</p>
+              <Link
+                href="/contact"
+                className="link-underline mt-2 inline-block text-[0.8125rem] uppercase tracking-[0.16em] text-champagne-light hover:text-ivory"
+              >
+                Contact &amp; enquiries →
+              </Link>
+            </div>
 
             <div className="mt-8 flex flex-wrap gap-2.5">
               {(["TICA", "CFA"] as const).map((registry) => (
@@ -112,7 +126,7 @@ export function SiteFooter() {
           <Ornament className="text-champagne/50" />
           <p className="text-[0.8125rem] uppercase tracking-[0.22em] text-ivory/80">
             © {new Date().getFullYear()} {siteConfig.name} · All rights reserved ·{" "}
-            {publishedValue(siteConfig.location.region) ?? siteConfig.location.country}
+            {siteConfig.location.display}
           </p>
         </div>
       </div>

@@ -73,6 +73,7 @@ export function organizationJsonLd() {
     },
     address: {
       "@type": "PostalAddress",
+      addressLocality: siteConfig.location.city,
       ...(publishedValue(siteConfig.location.region)
         ? { addressRegion: publishedValue(siteConfig.location.region) }
         : {}),

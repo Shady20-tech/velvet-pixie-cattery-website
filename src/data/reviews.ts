@@ -3,7 +3,7 @@ import type { Review } from "./types";
 /**
  * Review records. `status` mirrors the moderation queue: adopters submit, the
  * breeder approves or declines, and only `published` records render publicly.
- * Sample entries below — replace with real submissions in Phase 4.
+ * Sample entries below — replace with real submissions before launch.
  */
 export const reviews: Review[] = [
   {
