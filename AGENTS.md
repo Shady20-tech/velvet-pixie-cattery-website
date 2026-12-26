@@ -179,8 +179,9 @@ storage — so the site can be shown with working accounts before a project exis
   `/account/sign-in?next=<path>`, "Account" → `/account`, "Desk" → `/admin` for staff.
 - It is a client fetch on purpose. Reading the viewer in `(site)/layout.tsx` would make every
   marketing page dynamic; the label is the only session-dependent pixel on the site.
-- "Sign in" and "Account" are both seven characters and the link has a fixed min-width, so the swap
-  does not shift the nav and CLS stays at 0. Keep that true if you rename the labels.
+- Every state renders the same box (`min-w-[5.2rem]`, same padding), so the button changes colour
+  rather than size when it swaps and CLS stays at 0. Guest is champagne-filled; "Account" and "Desk"
+  are outlined plum. Keep the box identical if you rename the labels.
 - The header is the tightest row in the build. `.shell` caps at 78rem, so from 1280 up the nav has
   1152px minus the scrollbar at *every* width — there is no `2xl` headroom to grow into. Eight links
   plus the CTA only fit at 0.72rem type, 12px gaps and a `px-3.5` CTA. Measure at 1280 before adding
@@ -197,3 +198,23 @@ storage — so the site can be shown with working accounts before a project exis
 - `.display-2` and `.lead` are real component classes in `globals.css` (section heading, intro
   paragraph). The account pages use them; they were referenced for a while before being defined, so
   those three pages rendered their headings at body size.
+
+### One door: accounts and the desk
+
+- There is a single sign-in page, `/account/sign-in`. `/admin/login` exists only to redirect there,
+  and `src/proxy.ts` sends signed-out requests for anything under `/admin` to it with
+  `?next=<path>`. Staff who sign in land on `/admin`, adopters on `/account` — `landingFor()` in
+  `src/lib/auth/routing.ts` is the one place that decides, and it drops a `next` that a non-staff
+  account has no business visiting, so the guard cannot loop.
+- Sign-in and registration are **plain form POSTs** to `/api/auth/sign-in` and `/api/auth/register`,
+  not Server Actions. A Server Action is addressed by a build-specific id: leave the page open across
+  a rebuild, submit, and the new server answers 404. Stable URLs cannot go stale, and the forms work
+  without JavaScript. Errors come back as `?error=<code>` and are mapped by `AUTH_ERRORS` in
+  `src/lib/auth/forms.ts`; a successful registration returns `?sent=<email>`.
+- Redirects from a route handler must use a **relative** `Location` (`seeOther()` in
+  `src/lib/auth/redirect.ts`). Behind the sandbox proxy `request.url` is `http://localhost:12000`, so
+  `NextResponse.redirect(new URL("/path", request.url))` sends the browser to
+  `https://localhost:12000` and dies with ERR_SSL_PROTOCOL_ERROR. `redirect()` from a Server Action
+  and `NextResponse.redirect` in middleware are fine — they resolve against forwarded headers.
+- `eslint.config.mjs` ignores `.next-demo` as well as `.next`; without that, `npm run lint` lints the
+  demo build's generated JS and reports thousands of errors.

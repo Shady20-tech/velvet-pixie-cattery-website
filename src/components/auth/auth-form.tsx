@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useActionState, useState } from "react";
+import { useFormStatus } from "react-dom";
 
-import { resendConfirmationAction, registerAction, signInAction } from "@/lib/auth/actions";
+import { resendConfirmationAction } from "@/lib/auth/actions";
 import { initialAuthState } from "@/lib/auth/state";
 
 const inputClass =
@@ -18,25 +19,38 @@ type AuthFormProps = {
   defaultMode?: AuthMode;
   next: string;
   variant?: "visitor" | "staff";
+  initialError?: string;
+  sentEmail?: string;
   onSwitchMode?: (mode: AuthMode) => void;
 };
 
-export function AuthForm({ defaultMode = "sign-in", next, variant = "visitor", onSwitchMode }: AuthFormProps) {
-  const [mode, setMode] = useState<AuthMode>(defaultMode);
-  const [signInState, signIn, signingIn] = useActionState(signInAction, initialAuthState);
-  const [registerState, register, registering] = useActionState(registerAction, initialAuthState);
-  const [resendState, resend, resending] = useActionState(resendConfirmationAction, initialAuthState);
+function SubmitButton({ mode }: { mode: AuthMode }) {
+  const { pending } = useFormStatus();
+  return (
+    <button type="submit" disabled={pending} className={buttonClass}>
+      {pending ? "One moment…" : mode === "sign-in" ? "Sign in" : "Create account"}
+      <span aria-hidden="true">→</span>
+    </button>
+  );
+}
 
-  const state = mode === "sign-in" ? signInState : registerState;
-  const pending = mode === "sign-in" ? signingIn : registering;
-  const action = mode === "sign-in" ? signIn : register;
+export function AuthForm({
+  defaultMode = "sign-in",
+  next,
+  variant = "visitor",
+  initialError,
+  sentEmail,
+  onSwitchMode,
+}: AuthFormProps) {
+  const [mode, setMode] = useState<AuthMode>(defaultMode);
+  const [resendState, resend, resending] = useActionState(resendConfirmationAction, initialAuthState);
 
   function switchMode(nextMode: AuthMode) {
     setMode(nextMode);
     onSwitchMode?.(nextMode);
   }
 
-  if (registerState.status === "sent" && mode === "register") {
+  if (sentEmail) {
     return (
       <div className="border border-sage-ink/40 bg-sage/30 p-6 sm:p-7">
         <p className="eyebrow text-sage-ink">Confirm your email</p>
@@ -44,23 +58,22 @@ export function AuthForm({ defaultMode = "sign-in", next, variant = "visitor", o
           One more step, then you are in.
         </h3>
         <p className="mt-3 text-[0.9375rem] leading-relaxed text-espresso-soft">
-          We sent a confirmation link to <strong className="font-medium text-espresso">{registerState.message}</strong>.
+          We sent a confirmation link to <strong className="font-medium text-espresso">{sentEmail}</strong>.
           Open it on this device, and you will come back here signed in. Nothing is sent to us until your
           address is confirmed.
         </p>
 
         <form action={resend} className="mt-5 flex flex-wrap items-end gap-3">
-          <input type="hidden" name="email" value={registerState.message ?? ""} />
+          <input type="hidden" name="email" value={sentEmail} />
           <button type="submit" disabled={resending} className={buttonClass}>
             {resending ? "Sending…" : "Resend the link"}
           </button>
-          <button
-            type="button"
-            onClick={() => switchMode("sign-in")}
+          <Link
+            href={`/account/sign-in?next=${encodeURIComponent(next)}`}
             className="text-[0.8125rem] uppercase tracking-[0.16em] text-plum underline decoration-champagne underline-offset-4"
           >
             I have confirmed already
-          </button>
+          </Link>
         </form>
 
         {resendState.status === "sent" ? (
@@ -94,7 +107,12 @@ export function AuthForm({ defaultMode = "sign-in", next, variant = "visitor", o
         ))}
       </div>
 
-      <form action={action} className="mt-6 grid gap-5" noValidate>
+      <form
+        action={mode === "sign-in" ? "/api/auth/sign-in" : "/api/auth/register"}
+        method="post"
+        className="mt-6 grid gap-5"
+        noValidate
+      >
         <input type="hidden" name="next" value={next} />
         <div>
           <label className={labelClass} htmlFor={`${variant}-email`}>
@@ -108,7 +126,7 @@ export function AuthForm({ defaultMode = "sign-in", next, variant = "visitor", o
             autoComplete="email"
             className={inputClass}
             placeholder="you@example.com"
-            aria-invalid={state.field === "email" || undefined}
+            aria-invalid={initialError ? true : undefined}
           />
         </div>
         <div>
@@ -124,21 +142,17 @@ export function AuthForm({ defaultMode = "sign-in", next, variant = "visitor", o
             minLength={mode === "sign-in" ? 6 : 8}
             className={inputClass}
             placeholder={mode === "sign-in" ? "Your password" : "At least eight characters"}
-            aria-invalid={state.field === "password" || undefined}
           />
         </div>
 
-        {state.status === "error" && state.message ? (
+        {initialError ? (
           <div role="alert" className="border-l-2 border-rose-ink bg-blush/40 px-4 py-3">
-            <p className="text-[0.9375rem] leading-relaxed text-espresso-soft">{state.message}</p>
+            <p className="text-[0.9375rem] leading-relaxed text-espresso-soft">{initialError}</p>
           </div>
         ) : null}
 
         <div className="flex flex-wrap items-center gap-4">
-          <button type="submit" disabled={pending} className={buttonClass}>
-            {pending ? "One moment…" : mode === "sign-in" ? "Sign in" : "Create account"}
-            <span aria-hidden="true">→</span>
-          </button>
+          <SubmitButton mode={mode} />
           {mode === "register" ? (
             <p className="max-w-xs text-[0.8125rem] leading-relaxed text-espresso-muted">
               We email a confirmation link. No marketing, ever.

@@ -35,11 +35,12 @@ export async function proxy(request: NextRequest) {
   const { data } = await supabase.auth.getUser();
   const { pathname, search } = request.nextUrl;
 
-  if (pathname.startsWith("/admin") && pathname !== "/admin/login" && !data.user) {
+  if (pathname.startsWith("/admin") && !data.user) {
     const url = request.nextUrl.clone();
-    url.pathname = "/admin/login";
+    url.pathname = "/account/sign-in";
     url.search = "";
-    url.searchParams.set("next", `${pathname}${search}`);
+    // The old /admin/login address lands in the desk once signed in.
+    url.searchParams.set("next", pathname === "/admin/login" ? "/admin" : `${pathname}${search}`);
     return NextResponse.redirect(url);
   }
 

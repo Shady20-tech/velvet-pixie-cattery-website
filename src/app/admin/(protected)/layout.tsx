@@ -59,7 +59,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   }
 
   const viewer = await getViewer();
-  if (!viewer) redirect("/admin/login");
+  if (!viewer) redirect("/account/sign-in?next=/admin");
 
   if (!viewer.isStaff) {
     return (

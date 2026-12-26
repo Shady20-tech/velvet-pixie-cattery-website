@@ -60,7 +60,7 @@ export function SiteHeader() {
           <Logo priority />
         </div>
 
-        <nav aria-label="Primary" className="hidden items-center gap-3 xl:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-2.5 xl:flex">
           {mainNav.map((item) => {
             const active = isActive(pathname, item.href);
             return (
@@ -69,7 +69,7 @@ export function SiteHeader() {
                 href={item.href}
                 data-active={active}
                 aria-current={active ? "page" : undefined}
-                className={`link-underline whitespace-nowrap text-[0.72rem] font-semibold uppercase tracking-[0.08em] transition-colors duration-300 ${
+                className={`link-underline whitespace-nowrap text-[0.72rem] font-semibold uppercase tracking-[0.07em] transition-colors duration-300 ${
                   active ? "text-plum" : "text-espresso-soft hover:text-plum"
                 }`}
               >

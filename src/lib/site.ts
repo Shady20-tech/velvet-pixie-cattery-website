@@ -142,7 +142,6 @@ export const footerNav = [
       { label: "Breeding Rights", href: "/breeding-rights" },
       { label: "Contact", href: "/contact" },
       { label: "Your account", href: "/account" },
-      { label: "Staff sign in", href: "/admin/login" },
     ],
   },
 ] as const;

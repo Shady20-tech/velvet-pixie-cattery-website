@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 import { AuthForm } from "@/components/auth/auth-form";
+import { messageForError } from "@/lib/auth/forms";
+import { landingFor } from "@/lib/auth/routing";
 import { getViewer } from "@/lib/auth/session";
 import { createMetadata } from "@/lib/seo";
 
@@ -22,13 +24,14 @@ function safeNext(value: string | string[] | undefined): string {
 export default async function SignInPage({
   searchParams,
 }: {
-  searchParams: Promise<{ next?: string | string[] }>;
+  searchParams: Promise<{ next?: string | string[]; error?: string | string[]; sent?: string | string[] }>;
 }) {
-  const { next } = await searchParams;
+  const { next, error, sent } = await searchParams;
   const destination = safeNext(next);
+  const sentEmail = Array.isArray(sent) ? sent[0] : sent;
 
   const viewer = await getViewer();
-  if (viewer) redirect(destination);
+  if (viewer) redirect(landingFor(viewer.isStaff, destination));
 
   return (
     <section className="py-16 sm:py-20">
@@ -37,12 +40,20 @@ export default async function SignInPage({
           <p className="eyebrow text-gold-ink">Accounts</p>
           <h1 className="mt-4 display-2 text-espresso">Sign in</h1>
           <p className="mt-4 lead text-espresso-soft">
-            Applications and enquiries come from a confirmed account. It takes a moment, and it keeps
-            the scammers out of your inbox as much as ours.
+            One door for everyone. Applications and enquiries come from a confirmed account — it takes
+            a moment, and it keeps the scammers out of your inbox as much as ours.
+          </p>
+          <p className="mt-4 text-[0.9375rem] leading-relaxed text-espresso-muted">
+            The breeder signs in here too and lands straight in the cattery desk.
           </p>
         </div>
         <div className="border border-stone bg-ivory p-6 sm:p-8">
-          <AuthForm defaultMode="sign-in" next={destination} />
+          <AuthForm
+            defaultMode="sign-in"
+            next={destination}
+            initialError={messageForError(Array.isArray(error) ? error[0] : error)}
+            sentEmail={sentEmail}
+          />
         </div>
       </div>
     </section>

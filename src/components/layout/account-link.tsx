@@ -8,8 +8,8 @@ type Session = { signedIn: boolean; isStaff: boolean };
 
 /**
  * Sign in / Account / Desk, depending on who is asking. The label is resolved
- * after hydration so the site layout can stay static; the signed-in labels are
- * the same width as "Sign in" so nothing shifts when they swap in.
+ * after hydration so the site layout can stay static. Every state keeps the
+ * same box, so the button changes colour rather than size when it swaps.
  */
 export function AccountLink({ variant = "nav" }: { variant?: "nav" | "drawer" }) {
   const pathname = usePathname();
@@ -35,19 +35,27 @@ export function AccountLink({ variant = "nav" }: { variant?: "nav" | "drawer" })
     ? "/account/sign-in"
     : `/account/sign-in?next=${encodeURIComponent(pathname)}`;
 
-  const { href, label } = session?.isStaff
-    ? { href: "/admin", label: "Desk" }
+  const { href, label, filled } = session?.isStaff
+    ? { href: "/admin", label: "Desk", filled: false }
     : session?.signedIn
-      ? { href: "/account", label: "Account" }
-      : { href: signInHref, label: "Sign in" };
+      ? { href: "/account", label: "Account", filled: false }
+      : { href: signInHref, label: "Sign in", filled: true };
+
+  const skin = filled
+    ? "bg-champagne text-espresso hover:bg-champagne-light"
+    : "border border-stone-deep text-plum hover:border-plum hover:bg-plum/5";
 
   const className =
     variant === "drawer"
-      ? "inline-flex min-h-11 items-center justify-center rounded-[2px] border border-stone-deep px-6 py-4 text-[0.8125rem] uppercase tracking-[0.18em] text-espresso transition-colors hover:border-plum hover:text-plum"
-      : "link-underline inline-flex min-h-11 min-w-[3.4rem] items-center justify-end whitespace-nowrap text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-espresso-soft transition-colors duration-300 hover:text-plum";
+      ? `inline-flex min-h-12 items-center justify-center rounded-[2px] px-6 py-4 text-[0.8125rem] font-semibold uppercase tracking-[0.18em] transition-colors duration-300 ${skin}`
+      : `inline-flex min-h-9 min-w-[5.2rem] items-center justify-center whitespace-nowrap rounded-[2px] px-2.5 text-[0.72rem] font-semibold uppercase tracking-[0.09em] transition-colors duration-300 ${skin}`;
 
   return (
-    <Link href={href} className={className} data-account-link={session?.isStaff ? "staff" : session?.signedIn ? "member" : "guest"}>
+    <Link
+      href={href}
+      className={className}
+      data-account-link={session?.isStaff ? "staff" : session?.signedIn ? "member" : "guest"}
+    >
       {label}
     </Link>
   );
