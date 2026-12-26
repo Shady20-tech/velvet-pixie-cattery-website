@@ -112,6 +112,14 @@ phase.
 - Photos are watermarked in the browser (`src/lib/watermark.ts`) before upload: diagonal tile, alpha
   0.1, long edge capped at 1600 px, WebP. Videos upload untouched. Buckets are public-read /
   staff-write; forms reject stored URLs outside our own buckets (`isOwnStorageUrl`).
+- Files travel through `POST /api/admin/media` (multipart: `file`, `bucket`, `path`), never straight
+  from the browser to Supabase. The route re-checks `getViewer().isStaff`, allowlists the bucket and
+  the path shape, caps images at 12 MB and PDFs/video at 60 MB, and only then writes to storage. This
+  keeps the service key on the server and works where the storage host is unreachable from the desk.
+- `PhotoUploader` takes several files at once, watermarks them into a preview strip, and only uploads
+  when the breeder presses save. The first photo is the lead; each saved photo can be made lead or
+  removed. Cats, kittens, litters and reviews all use it; the value is a JSON array of URLs in the
+  `photos` field and is re-filtered by `photoRows()` before it reaches the database.
 - Every optional date on a public page can be empty — a real litter with no `go_home_from` is normal.
 
 ### Gotchas
@@ -168,7 +176,10 @@ storage — so the site can be shown with working accounts before a project exis
 - Accounts: `breeder@velvetpixiecattery.com` (staff, opens `/admin`) and
   `adopter@velvetpixiecattery.com` (forms unlocked), password `VelvetPixie2026`.
 - Signup auto-confirms — there is no mailbox — so a new address can sign in straight away.
-- Photo uploads do not work in demo mode: the uploader runs in the browser and cannot reach the stub.
+- Photo uploads do work in demo mode, but not through the stub: with `DEMO_MODE=1` the media route
+  writes to `.demo-media/` on disk (gitignored) and `/api/media/<bucket>/<path>` serves it back. The
+  rest of the demo has no storage, so nothing is lost by restarting the stub, but the files stay until
+  you delete the directory.
 - `demo:build` leaves demo keys inside `.next`. Never deploy that build; `npm run build` (Vercel's
   own) has no Supabase keys and falls back to `src/data`, which is the correct production default.
 
@@ -218,6 +229,9 @@ storage — so the site can be shown with working accounts before a project exis
   and `NextResponse.redirect` in middleware are fine — they resolve against forwarded headers.
 - `eslint.config.mjs` ignores `.next-demo` as well as `.next`; without that, `npm run lint` lints the
   demo build's generated JS and reports thousands of errors.
+- The sign-in and register pages stay open for a signed-in visitor and show a notice with links to
+  the desk (staff) or account, plus a sign-out button. They used to redirect, which made `/admin`
+  sign-in feel like the only door and hid the pages from the breeder entirely.
 
 ### The desk shell
 

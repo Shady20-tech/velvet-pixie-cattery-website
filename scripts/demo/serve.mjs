@@ -17,6 +17,8 @@ const env = {
   NEXT_PUBLIC_SUPABASE_ANON_KEY: "demo-anon-key",
   SUPABASE_SERVICE_ROLE_KEY: "demo-service-role-key",
   NEXT_DIST_DIR: ".next-demo",
+  // Uploads go to .demo-media on disk and come back through /api/media.
+  DEMO_MODE: "1",
 };
 
 const args = command === "build" ? ["next", "build"] : ["next", "start", "-p", port];

@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
-
+import Link from "next/link";
 import { AuthForm } from "@/components/auth/auth-form";
 import { messageForError } from "@/lib/auth/forms";
-import { landingFor } from "@/lib/auth/routing";
+import { SignedInNotice } from "@/components/auth/signed-in-notice";
 import { getViewer } from "@/lib/auth/session";
 import { createMetadata } from "@/lib/seo";
 
@@ -31,7 +30,6 @@ export default async function SignInPage({
   const sentEmail = Array.isArray(sent) ? sent[0] : sent;
 
   const viewer = await getViewer();
-  if (viewer) redirect(landingFor(viewer.isStaff, destination));
 
   return (
     <section className="py-16 sm:py-20">
@@ -48,12 +46,21 @@ export default async function SignInPage({
           </p>
         </div>
         <div className="border border-stone bg-ivory p-6 sm:p-8">
+          {viewer ? <SignedInNotice viewer={viewer} /> : null}
           <AuthForm
             defaultMode="sign-in"
             next={destination}
             initialError={messageForError(Array.isArray(error) ? error[0] : error)}
             sentEmail={sentEmail}
           />
+          <p className="mt-6 text-[0.875rem] text-espresso-muted">
+            <Link
+              href="/account/register"
+              className="text-plum underline decoration-champagne underline-offset-4"
+            >
+              New here? Create an account →
+            </Link>
+          </p>
         </div>
       </div>
     </section>

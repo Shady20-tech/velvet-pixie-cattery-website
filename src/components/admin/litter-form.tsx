@@ -5,6 +5,7 @@ import { useActionState } from "react";
 import { saveLitter, type ActionState } from "@/app/admin/actions";
 import { FormSection, SelectField, TextAreaField, TextField } from "@/components/admin/fields";
 import { FormFeedback, SubmitButton } from "@/components/admin/form-bits";
+import { PhotoUploader } from "@/components/admin/photo-uploader";
 
 export type ParentOption = { id: string; label: string };
 
@@ -18,6 +19,7 @@ export type LitterFormValues = {
   status: string;
   description: string;
   goHomeFrom: string;
+  photos: string[];
   sortOrder: string;
 };
 
@@ -81,6 +83,19 @@ export function LitterForm({
         </div>
         <TextAreaField name="description" label="Notes for the site" rows={4} defaultValue={values.description} />
         <TextField name="sortOrder" label="Sort order" defaultValue={values.sortOrder} hint="Lower shows first." />
+      </FormSection>
+
+      <FormSection
+        title="Litter photos"
+        description="The nursery shot, the pile of kittens, the first week. The first photo leads."
+      >
+        <PhotoUploader
+          folder={`litters/${values.id || "new"}`}
+          initialUrls={values.photos}
+          max={8}
+          label="Photos of this litter"
+          hint="Watermarked on this device, then saved at 1600px wide. Add as many as you like, up to eight."
+        />
       </FormSection>
 
       <div className="flex flex-wrap items-center gap-3">

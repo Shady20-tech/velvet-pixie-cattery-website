@@ -168,6 +168,7 @@ function litterRows() {
     status: LITTER_STATUS[litter.status] ?? "current",
     description: litter.story,
     go_home_from: litter.goHomeFrom || null,
+    photos_json: litter.photos ?? [],
     sort_order: (index + 1) * 10,
     created_at: "2026-01-01T00:00:00Z",
     updated_at: "2026-01-01T00:00:00Z",

@@ -1,6 +1,5 @@
 "use client";
 
-import { getBrowserSupabase } from "@/lib/supabase/browser";
 import { watermarkImage, type WatermarkMode } from "@/lib/watermark";
 
 import { CAT_MEDIA_BUCKET, HEALTH_PDF_BUCKET, REVIEW_MEDIA_BUCKET } from "./urls";
@@ -30,24 +29,32 @@ function stamp(): string {
   return new Date().toISOString().replace(/[-:.TZ]/g, "").slice(0, 14);
 }
 
+/**
+ * The file goes to our own route, not to Supabase from the browser: the staff
+ * check runs on the server, and the storage host does not have to be reachable
+ * from wherever the breeder is working.
+ */
 async function upload(
   bucket: string,
   path: string,
   body: Blob,
   contentType: string,
 ): Promise<{ url: string; path: string; bytes: number }> {
-  const supabase = getBrowserSupabase();
-  if (!supabase) throw new Error("Storage is not connected on this deployment yet.");
+  const form = new FormData();
+  form.set("file", new File([body], path.split("/").pop() || "upload", { type: contentType }));
+  form.set("bucket", bucket);
+  form.set("path", path);
 
-  const { error } = await supabase.storage.from(bucket).upload(path, body, {
-    contentType,
-    cacheControl: "31536000",
-    upsert: false,
-  });
-  if (error) throw new Error(error.message);
+  const response = await fetch("/api/admin/media", { method: "POST", body: form });
+  const payload = (await response.json().catch(() => null)) as
+    | { url?: string; path?: string; bytes?: number; error?: string }
+    | null;
 
-  const { data } = supabase.storage.from(bucket).getPublicUrl(path);
-  return { url: data.publicUrl, path, bytes: body.size };
+  if (!response.ok || !payload?.url) {
+    throw new Error(payload?.error ?? "The upload failed. Try again in a moment.");
+  }
+
+  return { url: payload.url, path: payload.path ?? path, bytes: payload.bytes ?? body.size };
 }
 
 /** Upload an already-watermarked blob (the preview the breeder approved). */

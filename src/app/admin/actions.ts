@@ -283,6 +283,7 @@ export async function saveLitter(_prev: ActionState, formData: FormData): Promis
     status: fd(formData, "status") || "current",
     description: fd(formData, "description"),
     goHomeFrom: fd(formData, "goHomeFrom"),
+    photos: fd(formData, "photos") || "[]",
     sortOrder: fd(formData, "sortOrder") || "100",
   });
 
@@ -300,6 +301,7 @@ export async function saveLitter(_prev: ActionState, formData: FormData): Promis
     status: litter.status,
     description: nullable(litter.description),
     go_home_from: nullable(litter.goHomeFrom),
+    photos_json: photoRows(litter.photos, CAT_MEDIA_BUCKET),
     sort_order: litter.sortOrder,
   };
 

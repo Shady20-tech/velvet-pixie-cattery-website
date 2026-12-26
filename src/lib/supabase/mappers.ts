@@ -45,6 +45,7 @@ export type CatRow = {
 };
 
 export type LitterRow = {
+  photos_json?: unknown;
   id: string;
   title: string;
   breed: string;
@@ -271,6 +272,7 @@ export function mapLitter(
     damSlug: row.dam_id ? (catSlugById.get(row.dam_id) ?? "") : "",
     goHomeFrom: row.go_home_from ?? "",
     story: row.description ?? "",
+    photos: photos(row.photos_json),
     kittens: kittens.filter((kitten) => kitten.litter_id === row.id).map(mapKitten),
     reviewIds: [],
   };

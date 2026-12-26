@@ -42,3 +42,4 @@ next-env.d.ts
 
 # local staging data — invented records, never committed
 /supabase/seed.sql
+/.demo-media

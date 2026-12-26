@@ -87,6 +87,22 @@ export function LitterBlock({ litter, variant, sire, dam, reviews = [] }: Litter
         <p className="mt-5 max-w-2xl text-[0.9375rem] leading-relaxed text-espresso-muted">
           {litter.story}
         </p>
+
+        {litter.photos && litter.photos.length > 0 ? (
+          <ul className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {litter.photos.slice(0, 4).map((photo, index) => (
+              <li key={`${photo.url}-${index}`}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- photos live in storage, not the build */}
+                <img
+                  src={photo.url}
+                  alt={photo.alt ?? `${litter.name}, ${breedLabels[litter.breed]}`}
+                  className="aspect-[4/3] w-full border border-stone object-cover"
+                  loading="lazy"
+                />
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </header>
 
       <div

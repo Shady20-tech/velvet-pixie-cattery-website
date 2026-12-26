@@ -47,7 +47,7 @@ export const fetchLitters = cache(async (): Promise<Litter[] | null> => {
   const [litters, kittens, cats] = await Promise.all([
     supabase
       .from("litters")
-      .select("id,title,breed,birthdate,sire_id,dam_id,status,description,go_home_from")
+      .select("id,title,breed,birthdate,sire_id,dam_id,status,description,go_home_from,photos_json")
       .order("sort_order", { ascending: true })
       .order("birthdate", { ascending: false }),
     supabase

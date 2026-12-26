@@ -103,9 +103,13 @@ create table if not exists public.litters (
   status text not null check (status in ('current', 'past', 'planned')) default 'current',
   description text,
   go_home_from date,
+  photos_json jsonb not null default '[]'::jsonb,
   sort_order integer not null default 100,
   created_at timestamptz not null default now()
 );
+
+-- Litters gained photos after the first release; keep old databases in step.
+alter table public.litters add column if not exists photos_json jsonb not null default '[]'::jsonb;
 
 create index if not exists litters_status_idx on public.litters (status);
 create index if not exists litters_birthdate_idx on public.litters (birthdate desc);

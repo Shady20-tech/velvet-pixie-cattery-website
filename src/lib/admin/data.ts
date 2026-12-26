@@ -59,6 +59,7 @@ export type AdminLitter = {
   status: string;
   description: string | null;
   go_home_from: string | null;
+  photos_json: unknown;
   sort_order: number;
 };
 

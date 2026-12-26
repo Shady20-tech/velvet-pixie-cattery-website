@@ -77,6 +77,7 @@ export const litterSchema = z.object({
   status: z.enum(["current", "past", "planned"]).default("current"),
   description: optional(1200),
   goHomeFrom: optionalDate,
+  photos: photoList,
   sortOrder: z.coerce.number().int().min(0).max(9999).default(100),
 });
 

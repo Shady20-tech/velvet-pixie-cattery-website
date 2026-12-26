@@ -39,6 +39,7 @@ export default async function AdminLitterPage({ params }: { params: Promise<{ id
         status: litter.status,
         description: litter.description ?? "",
         goHomeFrom: litter.go_home_from ?? "",
+        photos: photoUrls(litter.photos_json),
         sortOrder: String(litter.sort_order ?? 100),
       }
     : {
@@ -51,6 +52,7 @@ export default async function AdminLitterPage({ params }: { params: Promise<{ id
         status: "current",
         description: "",
         goHomeFrom: "",
+        photos: [],
         sortOrder: "100",
       };
 

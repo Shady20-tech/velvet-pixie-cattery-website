@@ -75,6 +75,7 @@ export type Litter = {
   damSlug: string;
   goHomeFrom: string;
   story: string;
+  photos?: Photo[];
   kittens: Kitten[];
   reviewIds: string[];
 };
