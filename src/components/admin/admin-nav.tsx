@@ -16,7 +16,7 @@ export function AdminNav() {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Admin sections" className="flex gap-1 overflow-x-auto">
+    <nav aria-label="Admin sections" className="flex flex-col px-3">
       {ITEMS.map((item) => {
         const active = item.href === "/admin" ? pathname === "/admin" : pathname.startsWith(item.href);
         return (
@@ -24,10 +24,10 @@ export function AdminNav() {
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`whitespace-nowrap border-b-2 px-3 py-2.5 text-[0.6875rem] uppercase tracking-[0.16em] transition-colors ${
+            className={`border-l-2 py-2.5 pl-3 pr-3 text-[0.7rem] uppercase tracking-[0.16em] transition-colors ${
               active
-                ? "border-champagne text-ivory"
-                : "border-transparent text-ivory/70 hover:text-ivory"
+                ? "border-champagne bg-ivory/[0.07] text-ivory"
+                : "border-transparent text-ivory/60 hover:bg-ivory/[0.04] hover:text-ivory"
             }`}
           >
             {item.label}

@@ -218,3 +218,14 @@ storage — so the site can be shown with working accounts before a project exis
   and `NextResponse.redirect` in middleware are fine — they resolve against forwarded headers.
 - `eslint.config.mjs` ignores `.next-demo` as well as `.next`; without that, `npm run lint` lints the
   demo build's generated JS and reports thousands of errors.
+
+### The desk shell
+
+- The admin layout is a fixed espresso rail, 16rem from `lg` up: wordmark, `AdminNav`, then the
+  signed-in email, "View site" and sign-out pinned to its foot. Below `lg` the rail gives way to a
+  disclosure header (`AdminMobileNav`), so the sections never need a horizontal scroller.
+- Both branches render the same `AdminNav`; only one is ever displayed, so the `nav` landmark is not
+  duplicated for screen readers. The active item is a champagne left rule plus a 7% ivory wash.
+  Adding a section is one line in `ITEMS`.
+- The panel closes by comparing the route it was opened on with the current one — a `useEffect`
+  that calls `setState` trips `react-hooks/set-state-in-effect`, which this repo lints as an error.

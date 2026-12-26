@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
+import { AdminMobileNav } from "@/components/admin/admin-mobile-nav";
 import { AdminNav } from "@/components/admin/admin-nav";
 import { signOutAction } from "@/lib/auth/actions";
 import { getViewer } from "@/lib/auth/session";
@@ -81,38 +82,55 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     );
   }
 
+  const signOut = (
+    <form action={signOutAction}>
+      <button type="submit" className="uppercase tracking-[0.16em] text-ivory/70 hover:text-ivory">
+        Sign out
+      </button>
+    </form>
+  );
+
   return (
-    <div className="flex min-h-dvh flex-1 flex-col bg-alabaster">
-      <header className="sticky top-0 z-40 border-b border-espresso/20 bg-espresso text-ivory">
-        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2.5 sm:px-6">
-          <Link href="/admin" className="flex items-center gap-2.5">
-            <span className="font-display text-[1.05rem] tracking-[0.02em]">Velvet Pixie</span>
-            <span className="border border-champagne/50 px-1.5 py-0.5 text-[0.5625rem] uppercase tracking-[0.2em] text-champagne-light">
-              Desk
+    <div className="flex min-h-dvh flex-1 flex-col bg-alabaster lg:flex-row">
+      <aside className="hidden bg-espresso text-ivory lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-[16rem] lg:shrink-0 lg:flex-col lg:overflow-y-auto">
+        <div className="border-b border-ivory/10 px-5 py-6">
+          <Link href="/admin" className="flex flex-col gap-1.5">
+            <span className="font-display text-[1.35rem] leading-none tracking-[0.02em]">Velvet Pixie</span>
+            <span className="text-[0.5625rem] uppercase tracking-[0.28em] text-champagne-light">
+              Cattery desk
             </span>
           </Link>
-          <AdminNav />
-          <div className="ml-auto flex items-center gap-4 text-[0.6875rem] uppercase tracking-[0.14em]">
+        </div>
+
+        <p className="px-6 pt-6 pb-2 text-[0.5625rem] uppercase tracking-[0.24em] text-ivory/40">
+          Sections
+        </p>
+        <AdminNav />
+
+        <div className="mt-auto border-t border-ivory/10 px-5 py-5">
+          <p className="truncate text-[0.75rem] text-ivory/55">{viewer.email}</p>
+          <div className="mt-3 flex items-center justify-between gap-3 text-[0.625rem] uppercase tracking-[0.16em]">
             <Link href="/" className="text-ivory/70 hover:text-ivory">
-              View site
+              View site →
             </Link>
-            <span className="hidden text-ivory/60 sm:inline">{viewer.email}</span>
-            <form action={signOutAction}>
-              <button type="submit" className="text-ivory/70 hover:text-ivory">
-                Sign out
-              </button>
-            </form>
+            {signOut}
           </div>
         </div>
-      </header>
+      </aside>
 
-      <main id="main" className="flex-1">
-        <div className="mx-auto w-full max-w-[1400px] px-4 py-8 sm:px-6 sm:py-10">{children}</div>
-      </main>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-40 border-b border-espresso/20 bg-espresso text-ivory lg:hidden">
+          <AdminMobileNav email={viewer.email} signOut={signOut} />
+        </header>
 
-      <footer className="border-t border-stone px-4 py-4 text-center text-[0.6875rem] uppercase tracking-[0.16em] text-espresso-muted">
-        {siteConfig.name} · staff only · every photo is watermarked on upload
-      </footer>
+        <main id="main" className="flex-1">
+          <div className="w-full max-w-[1240px] px-4 py-8 sm:px-8 sm:py-10">{children}</div>
+        </main>
+
+        <footer className="border-t border-stone px-4 py-4 text-center text-[0.6875rem] uppercase tracking-[0.16em] text-espresso-muted lg:px-8 lg:text-left">
+          {siteConfig.name} · staff only · every photo is watermarked on upload
+        </footer>
+      </div>
     </div>
   );
 }
